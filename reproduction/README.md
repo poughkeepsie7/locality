@@ -83,6 +83,19 @@ The script writes the following files to `reproduction/figures/`. Pass `--output
 
    Fresh timing measurements will vary.
 
+6. To publish the new measurements, copy only the four selected job-wide logs into `reproduction/`. Run this on the machine holding those logs, after setting the job variables above.
+
+   ```bash
+   for job in "$job_4n" "$job_1n" "$job_1s" "$job_2n"; do
+     cp -n "reproduction/runs/${job}.log" "reproduction/${job}.log"
+   done
+   git add -- "reproduction/${job_4n}.log" "reproduction/${job_1n}.log" \
+     "reproduction/${job_1s}.log" "reproduction/${job_2n}.log" \
+     reproduction/figures-new/
+   ```
+
+   The ignore rule allows any `.log` directly inside `reproduction/`, so new job IDs need no rule changes. Files under `reproduction/runs/` remain ignored. Use the four selected logs explicitly when plotting each dataset to avoid combining measurements from different sweeps. The earlier command with IDs 33064, 33065, 33068 and 33069 regenerates the original saved dataset.
+
 ## Push to GitHub
 
 The WSL copy is mounted from the cluster and can report `fatal: detected dubious ownership`. If you recognize and trust this checkout, register this exact path in your WSL Git configuration before running any repository commands.
