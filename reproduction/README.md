@@ -55,12 +55,18 @@ The script writes the following files to `reproduction/figures/`. Pass `--output
 
 1. Put the checkout on the PBS cluster's shared filesystem. Use a PBS login node with Bash, `qsub`, `qstat`, compiler wrappers from the Open MPI 2.1.1 module, `setfacl`, and passwordless SSH between allocated nodes for the PBS execution account.
 2. Check the project path in `reproduction/submit.sh` and `reproduction/measure.pbs` (currently `/home/student4/BT2024135/locality`). For another cluster, also update the execution account in the ACL, the PBS node requests in `submit.sh`, and the MPI module and installation prefix in `measure.pbs`. Match the rank counts, topology and placement in the table above.
-3. From the cluster checkout root, submit the four jobs.
+3. From your laptop or WSL terminal, connect to the university login node. The prompt should change from `paul@Paul` to `student4@master`. Then submit from the cluster project directory.
 
    ```bash
+   ssh student4@172.16.201.12
+   cd /home/student4/BT2024135/locality
    bash reproduction/submit.sh 4n 1n 1s 2n
-   qstat -u "$USER"
+   qstat
    ```
+
+   The university submission wrapper routes jobs through `student3`, so `qstat` or `qstat FULL_JOB_ID` shows them more reliably than filtering by the login username. Record only the job IDs printed by your submission.
+
+
 
 4. Save the four IDs printed by `qsub`. Once the jobs finish, collect the corresponding `reproduction/runs/<job-id>.log` files. Each file has job-wide output and should contain `VERIFIED` and `DONE` records for each expected node and rank configuration. Per-configuration logs are under `reproduction/runs/<job-id>/`. PBS scheduler output goes into `reproduction/`.
 5. Copy the four job-wide logs into `reproduction/runs/` on the plotting machine, or use the Python environment on the cluster. Substitute the four full PBS job IDs in the commands below. The separate output directory preserves the saved plots.

@@ -81,7 +81,7 @@ def style(ax, ylabel):
 
 def modeled(directory):
     nodes = [2**power for power in range(1, 10)]
-    fig, ax = plt.subplots(figsize=(7.2, 4.1), layout="constrained")
+    fig, ax = plt.subplots(figsize=(7.2, 4.1), constrained_layout=True)
     rows = []
     for ppn, color in zip((4, 8, 16), ("#2473a8", "#718bb2", "#d96e20")):
         standard = [bruck(node, ppn, 4) for node in nodes]
@@ -93,7 +93,8 @@ def modeled(directory):
     handles += [Line2D([], [], color="#333", ls="-"), Line2D([], [], color="#333", ls="--")]
     ax.legend(handles, labels + ["Bruck", "Locality-aware"], ncol=2, frameon=False)
     ax.set(xlabel="Number of nodes", title="Figure 7 · Modeled scaling on Lassen")
-    ax.set_xticks(nodes, [str(node) for node in nodes])
+    ax.set_xticks(nodes)
+    ax.set_xticklabels([str(node) for node in nodes])
     style(ax, "Modeled time (s)")
     save(fig, directory, "figure7")
     write_csv(directory / "figure7.csv", ("nodes", "ppn", "bruck_s", "locality_s"), rows)
@@ -101,7 +102,7 @@ def modeled(directory):
     sizes = [2**power for power in range(100)]
     standard = [bruck(1024, 16, 4 * size) for size in sizes]
     aware = [locality(1024, 16, 4 * size) for size in sizes]
-    fig, ax = plt.subplots(figsize=(7.2, 4.1), layout="constrained")
+    fig, ax = plt.subplots(figsize=(7.2, 4.1), constrained_layout=True)
     ax.loglog(sizes, standard, color="#2473a8", label="Bruck")
     ax.loglog(sizes, aware, color="#718bb2", linestyle="--", label="Locality-aware")
     ax.legend(frameon=False)
@@ -162,7 +163,7 @@ def measured(directory, samples):
     for _, nodes, ppn, single_socket, smt, _, method, seconds in samples:
         timing[nodes, ppn, single_socket, smt, method].append(seconds * 1e6)
     for figure, configs in ((9, FIGURE9), (10, FIGURE10)):
-        fig, ax = plt.subplots(figsize=(8.2, 4.4), layout="constrained")
+        fig, ax = plt.subplots(figsize=(8.2, 4.4), constrained_layout=True)
         width = 0.16
         labels = []
         for index, (nodes, ppn) in enumerate(configs):
@@ -193,8 +194,9 @@ def measured(directory, samples):
                    for method, color in COLORS.items()]
         handles.append(Line2D([], [], color="#1d2630", ls="--", label="MPI_Allgather"))
         ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0, 1.02),
-                  ncols=5, frameon=False, fontsize=9)
-        ax.set_xticks(range(len(configs)), labels)
+                  ncol=5, frameon=False, fontsize=9)
+        ax.set_xticks(range(len(configs)))
+        ax.set_xticklabels(labels)
         ax.set_xlim(-0.5, len(configs) - 0.5)
         ax.set_ylim(bottom=0)
         topic = "Node-local regions" if figure == 9 else "Single-socket placement"

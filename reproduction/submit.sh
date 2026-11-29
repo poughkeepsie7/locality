@@ -1,5 +1,9 @@
 #!/bin/bash
 set -e
+if ! command -v qsub >/dev/null 2>&1; then
+    echo 'Run this script on the university login node after: ssh student4@172.16.201.12' >&2
+    exit 2
+fi
 cd /home/student4/BT2024135/locality
 mkdir -p reproduction/runs
 setfacl -m u:student3:rwx reproduction/runs
