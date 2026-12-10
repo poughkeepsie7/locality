@@ -7,6 +7,31 @@ The extension uses a count-specific context from `src/collective/uneven_allgathe
 
 **Current launcher:** TCP is restricted to `ib0` by default, with the original 64 KiB eager limit. See the [transport correction and separate validation results](README-uneven-ib0.md). The historical results below used automatic TCP selection and remain unchanged.
 
+## Current results: TCP over ib0
+
+Jobs [36042](36042.master.local.log), [36043](36043.master.local.log), and
+[36044](36044.master.local.log) each passed 36 correctness cases on separate
+exclusive allocations. Their plots and tables are in
+[figures-uneven-ib0/](figures-uneven-ib0/). At 16 KiB per active rank, MPI is
+fastest in all eight layouts and radix-3 is faster than the single-leader
+baseline in each. The `4+4+2+2` versus `3+3+3+3` radix-3 latency ratio is 1.47x
+with ib0, compared with 5.45x in the historical automatic-TCP cohort.
+
+Regenerate the current results from the repository root:
+
+```bash
+python reproduction/plot_uneven.py \
+  reproduction/36042.master.local.log \
+  reproduction/36043.master.local.log \
+  reproduction/36044.master.local.log
+```
+
+The [correction guide](README-uneven-ib0.md) gives the per-layout results and
+before/after comparison command. The original automatic-TCP tables below remain
+historical evidence; use the ib0 dataset when describing the current launcher.
+
+## Collect new extension measurements
+
 From the cluster checkout, submit the separate benchmark with the university PBS wrapper.
 
 ```bash
