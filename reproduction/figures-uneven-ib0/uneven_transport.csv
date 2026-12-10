@@ -1,0 +1,4 @@
+job,protocol,interface,eager_bytes,rendezvous_fragment_bytes,pml
+36042.master.local,tcp,ib0,65536,65536,ob1
+36043.master.local,tcp,ib0,65536,65536,ob1
+36044.master.local,tcp,ib0,65536,65536,ob1

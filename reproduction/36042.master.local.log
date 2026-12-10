@@ -1,0 +1,1222 @@
+Job 36042.master.local
+UNEVEN_TRANSPORT,tcp,ib0,65536,65536,ob1
+      4 compute01.local
+      4 compute02.local
+      4 compute03.local
+      4 compute04.local
+mpirun (Open MPI) 2.1.1
+
+Report bugs to http://www.open-mpi.org/community/help/
+Job Id: 36042.master.local
+    Job_Name = student4_20261211_024135_595238411
+    Job_Owner = student3@master.local
+    job_state = R
+    queue = workq
+    server = master.local
+    Checkpoint = u
+    ctime = Fri Dec 11 02:41:35 2026
+    Error_Path = master.local:/home/student4/.pbs_route/scripts/student4_202612
+	11_024135_595238411.e36042
+    exec_host = compute01/0*4+compute02/0*4+compute03/0*4+compute04/0*4
+    exec_vnode = (compute01:ncpus=4)+(compute02:ncpus=4)+(compute03:ncpus=4)+(c
+	ompute04:ncpus=4)
+    Hold_Types = n
+    Join_Path = oe
+    Keep_Files = n
+    Mail_Points = a
+    mtime = Fri Dec 11 02:41:35 2026
+    Output_Path = master.local:/home/student4/.pbs_route/scripts/student4_20261
+	211_024135_595238411.o36042
+    Priority = 0
+    qtime = Fri Dec 11 02:41:35 2026
+    Rerunable = True
+    Resource_List.mpiprocs = 16
+    Resource_List.ncpus = 16
+    Resource_List.nodect = 4
+    Resource_List.place = scatter:excl
+    Resource_List.select = 1:ncpus=4:mpiprocs=4:host=compute01+1:ncpus=4:mpipro
+	cs=4:host=compute02+1:ncpus=4:mpiprocs=4:host=compute03+1:ncpus=4:mpipr
+	ocs=4:host=compute04
+    Resource_List.walltime = 00:40:00
+    stime = Fri Dec 11 02:41:35 2026
+    substate = 41
+    Variable_List = PBS_O_HOME=/home/student3,PBS_O_LANG=en_US.UTF-8,
+	PBS_O_LOGNAME=student3,
+	PBS_O_PATH=/usr/lib64/qt-3.3/bin:/opt/apps/Komodo-Edit-11/bin:/usr/loc
+	al/bin:/usr/bin:/home/student3/bin:/opt/ibutils/bin:/opt/pbs/bin,
+	PBS_O_MAIL=/var/mail/student3,PBS_O_SHELL=/bin/bash,
+	PBS_O_WORKDIR=/home/student4/.pbs_route/scripts,PBS_O_SYSTEM=Linux,
+	PBS_O_QUEUE=workq,PBS_O_HOST=master.local
+    comment = Job run at Fri Dec 11 at 02:41 on (compute01:ncpus=4)+(compute02:
+	ncpus=4)+(compute03:ncpus=4)+(compute04:ncpus=4)
+    etime = Fri Dec 11 02:41:35 2026
+    run_count = 1
+    Submit_arguments = /home/student4/.pbs_route/scripts/student4_20261211_0241
+	35_595238411.sh
+    project = _pbs_project_default
+
+                MCA coll: tuned (MCA v2.1.0, API v2.0.0, Component v2.1.1)
+          MCA coll tuned: ---------------------------------------------------
+          MCA coll tuned: parameter "coll_tuned_priority" (current value: "30", data source: default, level: 6 tuner/all, type: int)
+                          Priority of the tuned coll component
+          MCA coll tuned: parameter "coll_tuned_init_tree_fanout" (current value: "4", data source: default, level: 6 tuner/all, type: int)
+                          Inital fanout used in the tree topologies for each communicator. This is only an initial guess, if a tuned collective needs a different fanout for an operation, it build it dynamically. This parameter is only for the first guess and might save a little time
+          MCA coll tuned: parameter "coll_tuned_init_chain_fanout" (current value: "4", data source: default, level: 6 tuner/all, type: int)
+                          Inital fanout used in the chain (fanout followed by pipeline) topologies for each communicator. This is only an initial guess, if a tuned collective needs a different fanout for an operation, it build it dynamically. This parameter is only for the first guess and might save a little time
+          MCA coll tuned: parameter "coll_tuned_alltoall_small_msg" (current value: "200", data source: default, level: 6 tuner/all, type: int)
+                          threshold (if supported) to decide if small MSGs alltoall algorithm will be used
+          MCA coll tuned: parameter "coll_tuned_alltoall_intermediate_msg" (current value: "3000", data source: default, level: 6 tuner/all, type: int)
+                          threshold (if supported) to decide if intermediate MSGs alltoall algorithm will be used
+          MCA coll tuned: parameter "coll_tuned_use_dynamic_rules" (current value: "false", data source: default, level: 6 tuner/all, type: bool)
+                          Switch used to decide if we use static (compiled/if statements) or dynamic (built at runtime) decision function rules
+                          Valid values: 0: f|false|disabled|no, 1: t|true|enabled|yes
+          MCA coll tuned: parameter "coll_tuned_dynamic_rules_filename" (current value: "", data source: default, level: 6 tuner/all, type: string)
+                          Filename of configuration file that contains the dynamic (@runtime) decision function rules
+          MCA coll tuned: informational "coll_tuned_allreduce_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of allreduce algorithms available
+          MCA coll tuned: parameter "coll_tuned_allreduce_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which allreduce algorithm is used. Can be locked down to any of: 0 ignore, 1 basic linear, 2 nonoverlapping (tuned reduce + tuned bcast), 3 recursive doubling, 4 ring, 5 segmented ring
+                          Valid values: 0:"ignore", 1:"basic_linear", 2:"nonoverlapping", 3:"recursive_doubling", 4:"ring", 5:"segmented_ring"
+          MCA coll tuned: parameter "coll_tuned_allreduce_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for allreduce algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation.
+          MCA coll tuned: parameter "coll_tuned_allreduce_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for allreduce algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation.
+          MCA coll tuned: parameter "coll_tuned_allreduce_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for allreduce algorithms. Only has meaning if algorithm is forced and supports chain topo based operation.
+          MCA coll tuned: informational "coll_tuned_alltoall_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of alltoall algorithms available
+          MCA coll tuned: parameter "coll_tuned_alltoall_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which alltoall algorithm is used. Can be locked down to choice of: 0 ignore, 1 basic linear, 2 pairwise, 3: modified bruck, 4: linear with sync, 5:two proc only.
+                          Valid values: 0:"ignore", 1:"linear", 2:"pairwise", 3:"modified_bruck", 4:"linear_sync", 5:"two_proc"
+          MCA coll tuned: parameter "coll_tuned_alltoall_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for alltoall algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation.
+          MCA coll tuned: parameter "coll_tuned_alltoall_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for alltoall algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation.
+          MCA coll tuned: parameter "coll_tuned_alltoall_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for alltoall algorithms. Only has meaning if algorithm is forced and supports chain topo based operation.
+          MCA coll tuned: parameter "coll_tuned_alltoall_algorithm_max_requests" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Maximum number of outstanding send or recv requests.  Only has meaning for synchronized algorithms.
+          MCA coll tuned: informational "coll_tuned_allgather_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of allgather algorithms available
+          MCA coll tuned: parameter "coll_tuned_allgather_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which allallgather algorithm is used. Can be locked down to choice of: 0 ignore, 1 basic linear, 2 bruck, 3 recursive doubling, 4 ring, 5 neighbor exchange, 6: two proc only.
+                          Valid values: 0:"ignore", 1:"linear", 2:"bruck", 3:"recursive_doubling", 4:"ring", 5:"neighbor", 6:"two_proc"
+          MCA coll tuned: parameter "coll_tuned_allgather_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for allgather algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation. Currently, available algorithms do not support segmentation.
+          MCA coll tuned: parameter "coll_tuned_allgather_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for allgather algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation. Currently, available algorithms do not support n-tree topologies.
+          MCA coll tuned: parameter "coll_tuned_allgather_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for allgather algorithms. Only has meaning if algorithm is forced and supports chain topo based operation. Currently, available algorithms do not support chain topologies.
+          MCA coll tuned: informational "coll_tuned_allgatherv_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of allgatherv algorithms available
+          MCA coll tuned: parameter "coll_tuned_allgatherv_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which allallgatherv algorithm is used. Can be locked down to choice of: 0 ignore, 1 default (allgathervv + bcast), 2 bruck, 3 ring, 4 neighbor exchange, 5: two proc only.
+                          Valid values: 0:"ignore", 1:"default", 2:"bruck", 3:"ring", 4:"neighbor", 5:"two_proc"
+          MCA coll tuned: parameter "coll_tuned_allgatherv_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for allgatherv algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation. Currently, available algorithms do not support segmentation.
+          MCA coll tuned: parameter "coll_tuned_allgatherv_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for allgatherv algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation. Currently, available algorithms do not support n-tree topologies.
+          MCA coll tuned: parameter "coll_tuned_allgatherv_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for allgatherv algorithms. Only has meaning if algorithm is forced and supports chain topo based operation. Currently, available algorithms do not support chain topologies.
+          MCA coll tuned: informational "coll_tuned_alltoallv_algorithm_count" (current value: "1515870810", data source: default, level: 5 tuner/detail, type: int)
+                          Number of alltoallv algorithms available
+          MCA coll tuned: parameter "coll_tuned_alltoallv_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which alltoallv algorithm is used. Can be locked down to choice of: 0 ignore, 1 basic linear, 2 pairwise.
+                          Valid values: 0:"ignore", 1:"basic_linear", 2:"pairwise"
+          MCA coll tuned: informational "coll_tuned_barrier_algorithm_count" (current value: "1515870810", data source: default, level: 5 tuner/detail, type: int)
+                          Number of barrier algorithms available
+          MCA coll tuned: parameter "coll_tuned_barrier_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which barrier algorithm is used. Can be locked down to choice of: 0 ignore, 1 linear, 2 double ring, 3: recursive doubling 4: bruck, 5: two proc only, 6: tree
+                          Valid values: 0:"ignore", 1:"linear", 2:"double_ring", 3:"recursive_doubling", 4:"bruck", 5:"two_proc", 6:"tree"
+          MCA coll tuned: informational "coll_tuned_bcast_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of bcast algorithms available
+          MCA coll tuned: parameter "coll_tuned_bcast_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which bcast algorithm is used. Can be locked down to choice of: 0 ignore, 1 basic linear, 2 chain, 3: pipeline, 4: split binary tree, 5: binary tree, 6: binomial tree.
+                          Valid values: 0:"ignore", 1:"basic_linear", 2:"chain", 3:"pipeline", 4:"split_binary_tree", 5:"binary_tree", 6:"binomial"
+          MCA coll tuned: parameter "coll_tuned_bcast_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for bcast algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation.
+          MCA coll tuned: parameter "coll_tuned_bcast_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for bcast algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation.
+          MCA coll tuned: parameter "coll_tuned_bcast_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for bcast algorithms. Only has meaning if algorithm is forced and supports chain topo based operation.
+          MCA coll tuned: informational "coll_tuned_reduce_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of reduce algorithms available
+          MCA coll tuned: parameter "coll_tuned_reduce_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which reduce algorithm is used. Can be locked down to choice of: 0 ignore, 1 linear, 2 chain, 3 pipeline, 4 binary, 5 binomial, 6 in-order binary
+                          Valid values: 0:"ignore", 1:"linear", 2:"chain", 3:"pipeline", 4:"binary", 5:"binomial", 6:"in-order_binary"
+          MCA coll tuned: parameter "coll_tuned_reduce_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for reduce algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation.
+          MCA coll tuned: parameter "coll_tuned_reduce_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for reduce algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation.
+          MCA coll tuned: parameter "coll_tuned_reduce_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for reduce algorithms. Only has meaning if algorithm is forced and supports chain topo based operation.
+          MCA coll tuned: parameter "coll_tuned_reduce_algorithm_max_requests" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Maximum number of outstanding send requests on leaf nodes. 0 means no limit.
+          MCA coll tuned: informational "coll_tuned_reduce_scatter_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of reduce_scatter algorithms available
+          MCA coll tuned: parameter "coll_tuned_reduce_scatter_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which reduce reduce_scatter algorithm is used. Can be locked down to choice of: 0 ignore, 1 non-overlapping (Reduce + Scatterv), 2 recursive halving, 3 ring
+                          Valid values: 0:"ignore", 1:"non-overlapping", 2:"recursive_halfing", 3:"ring"
+          MCA coll tuned: parameter "coll_tuned_reduce_scatter_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for reduce_scatter algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation.
+          MCA coll tuned: parameter "coll_tuned_reduce_scatter_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for reduce_scatter algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation.
+          MCA coll tuned: parameter "coll_tuned_reduce_scatter_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for reduce_scatter algorithms. Only has meaning if algorithm is forced and supports chain topo based operation.
+          MCA coll tuned: informational "coll_tuned_gather_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of gather algorithms available
+          MCA coll tuned: parameter "coll_tuned_gather_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which gather algorithm is used. Can be locked down to choice of: 0 ignore, 1 basic linear, 2 binomial, 3 linear with synchronization.
+                          Valid values: 0:"ignore", 1:"basic_linear", 2:"binomial", 3:"linear_sync"
+          MCA coll tuned: parameter "coll_tuned_gather_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for gather algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation. Currently, available algorithms do not support segmentation.
+          MCA coll tuned: parameter "coll_tuned_gather_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for gather algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation. Currently, available algorithms do not support n-tree topologies.
+          MCA coll tuned: parameter "coll_tuned_gather_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for gather algorithms. Only has meaning if algorithm is forced and supports chain topo based operation. Currently, available algorithms do not support chain topologies.
+          MCA coll tuned: informational "coll_tuned_scatter_algorithm_count" (current value: "32764", data source: default, level: 5 tuner/detail, type: int)
+                          Number of scatter algorithms available
+          MCA coll tuned: parameter "coll_tuned_scatter_algorithm" (current value: "ignore", data source: default, level: 5 tuner/detail, type: int)
+                          Which scatter algorithm is used. Can be locked down to choice of: 0 ignore, 1 basic linear, 2 binomial.
+                          Valid values: 0:"ignore", 1:"basic_linear", 2:"binomial"
+          MCA coll tuned: parameter "coll_tuned_scatter_algorithm_segmentsize" (current value: "0", data source: default, level: 5 tuner/detail, type: int)
+                          Segment size in bytes used by default for scatter algorithms. Only has meaning if algorithm is forced and supports segmenting. 0 bytes means no segmentation. Currently, available algorithms do not support segmentation.
+          MCA coll tuned: parameter "coll_tuned_scatter_algorithm_tree_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for n-tree used for scatter algorithms. Only has meaning if algorithm is forced and supports n-tree topo based operation. Currently, available algorithms do not support n-tree topologies.
+          MCA coll tuned: parameter "coll_tuned_scatter_algorithm_chain_fanout" (current value: "4", data source: default, level: 5 tuner/detail, type: int)
+                          Fanout for chains used for scatter algorithms. Only has meaning if algorithm is forced and supports chain topo based operation. Currently, available algorithms do not support chain topologies.
+                 MCA btl: tcp (MCA v2.1.0, API v3.0.0, Component v2.1.1)
+             MCA btl tcp: ---------------------------------------------------
+             MCA btl tcp: parameter "btl_tcp_links" (current value: "1", data source: default, level: 4 tuner/basic, type: unsigned_int)
+             MCA btl tcp: parameter "btl_tcp_if_include" (current value: "", data source: default, level: 1 user/basic, type: string)
+                          Comma-delimited list of devices and/or CIDR notation of networks to use for MPI communication (e.g., "eth0,192.168.0.0/16").  Mutually exclusive with btl_tcp_if_exclude.
+             MCA btl tcp: parameter "btl_tcp_if_exclude" (current value: "127.0.0.1/8,sppp", data source: default, level: 1 user/basic, type: string)
+                          Comma-delimited list of devices and/or CIDR notation of networks to NOT use for MPI communication -- all devices not matching these specifications will be used (e.g., "eth0,192.168.0.0/16").  If set to a non-default value, it is mutually exclusive with btl_tcp_if_include.
+             MCA btl tcp: parameter "btl_tcp_free_list_num" (current value: "8", data source: default, level: 5 tuner/detail, type: int)
+             MCA btl tcp: parameter "btl_tcp_free_list_max" (current value: "-1", data source: default, level: 5 tuner/detail, type: int)
+             MCA btl tcp: parameter "btl_tcp_free_list_inc" (current value: "32", data source: default, level: 5 tuner/detail, type: int)
+             MCA btl tcp: parameter "btl_tcp_sndbuf" (current value: "131072", data source: default, level: 4 tuner/basic, type: int)
+             MCA btl tcp: parameter "btl_tcp_rcvbuf" (current value: "131072", data source: default, level: 4 tuner/basic, type: int)
+             MCA btl tcp: parameter "btl_tcp_endpoint_cache" (current value: "30720", data source: default, level: 4 tuner/basic, type: int)
+                          The size of the internal cache for each TCP connection. This cache is used to reduce the number of syscalls, by replacing them with memcpy. Every read will read the expected data plus the amount of the endpoint_cache
+             MCA btl tcp: parameter "btl_tcp_use_nagle" (current value: "0", data source: default, level: 4 tuner/basic, type: int)
+                          Whether to use Nagle's algorithm or not (using Nagle's algorithm may increase short message latency)
+             MCA btl tcp: parameter "btl_tcp_port_min_v4" (current value: "1024", data source: default, level: 2 user/detail, type: int)
+                          The minimum port where the TCP BTL will try to bind (default 1024)
+             MCA btl tcp: parameter "btl_tcp_port_range_v4" (current value: "64511", data source: default, level: 2 user/detail, type: int)
+                          The number of ports where the TCP BTL will try to bind (default 64511). This parameter together with the port min, define a range of ports where Open MPI will open sockets.
+             MCA btl tcp: parameter "btl_tcp_progress_thread" (current value: "0", data source: default, level: 1 user/basic, type: int)
+             MCA btl tcp: parameter "btl_tcp_warn_all_unfound_interfaces" (current value: "false", data source: default, level: 2 user/detail, type: bool)
+                          Issue a warning for all unfound interfaces included in if_exclude
+                          Valid values: 0: f|false|disabled|no, 1: t|true|enabled|yes
+             MCA btl tcp: parameter "btl_tcp_exclusivity" (current value: "100", data source: default, level: 7 dev/basic, type: unsigned_int)
+                          BTL exclusivity (must be >= 0)
+             MCA btl tcp: parameter "btl_tcp_flags" (current value: "send,put,inplace,need-ack,need-csum,hetero-rdma", data source: default, level: 5 tuner/detail, type: unsigned_int)
+                          BTL bit flags (general flags: send, put, get, in-place, hetero-rdma, atomics, fetching-atomics)
+                          Valid values: Comma-delimited list of:  0x1:"send", 0x2:"put", 0x4:"get", 0x8:"inplace", 0x4000:"signaled", 0x8000:"atomics", 0x10000:"fetching-atomics", 0x20000:"static", 0x400:"cuda-put", 0x800:"cuda-get", 0x1000:"cuda-async-send", 0x2000:"cuda-async-recv", 0x200:"failover", 0x10:"need-ack", 0x20:"need-csum", 0x100:"hetero-rdma"
+             MCA btl tcp: informational "btl_tcp_atomic_flags" (current value: "", data source: default, level: 5 tuner/detail, type: unsigned_int)
+                          BTL atomic support flags
+                          Valid values: Comma-delimited list of:  0x1:"add", 0x200:"and", 0x400:"or", 0x800:"xor", 0x1000:"land", 0x2000:"lor", 0x4000:"lxor", 0x10000:"swap", 0x100000:"min", 0x200000:"max", 0x10000000:"compare-and-swap", 0x20000000:"global"
+             MCA btl tcp: parameter "btl_tcp_rndv_eager_limit" (current value: "65536", data source: default, level: 4 tuner/basic, type: size_t)
+                          Size (in bytes, including header) of "phase 1" fragment sent for all large messages (must be >= 0 and <= eager_limit)
+             MCA btl tcp: parameter "btl_tcp_eager_limit" (current value: "65536", data source: default, level: 4 tuner/basic, type: size_t)
+                          Maximum size (in bytes, including header) of "short" messages (must be >= 1).
+             MCA btl tcp: parameter "btl_tcp_put_limit" (current value: "18446744073709551615", data source: default, level: 4 tuner/basic, type: size_t)
+                          Maximum size (in bytes) for btl put
+             MCA btl tcp: parameter "btl_tcp_put_alignment" (current value: "0", data source: default, level: 6 tuner/all, type: size_t)
+                          Alignment required for btl put
+             MCA btl tcp: parameter "btl_tcp_max_send_size" (current value: "131072", data source: default, level: 4 tuner/basic, type: size_t)
+                          Maximum size (in bytes) of a single "phase 2" fragment of a long message when using the pipeline protocol (must be >= 1)
+             MCA btl tcp: parameter "btl_tcp_rdma_pipeline_send_length" (current value: "131072", data source: default, level: 4 tuner/basic, type: size_t)
+                          Length of the "phase 2" portion of a large message (in bytes) when using the pipeline protocol.  This part of the message will be split into fragments of size max_send_size and sent using send/receive semantics (must be >= 0; only relevant when the PUT flag is set)
+             MCA btl tcp: parameter "btl_tcp_rdma_pipeline_frag_size" (current value: "2147483647", data source: default, level: 4 tuner/basic, type: size_t)
+                          Maximum size (in bytes) of a single "phase 3" fragment from a long message when using the pipeline protocol.  These fragments will be sent using RDMA semantics (must be >= 1; only relevant when the PUT flag is set)
+             MCA btl tcp: parameter "btl_tcp_min_rdma_pipeline_size" (current value: "196608", data source: default, level: 4 tuner/basic, type: size_t)
+                          Messages smaller than this size (in bytes) will not use the RDMA pipeline protocol.  Instead, they will be split into fragments of max_send_size and sent using send/receive semantics (must be >=0, and is automatically adjusted up to at least (eager_limit+btl_rdma_pipeline_send_length); only relevant when the PUT flag is set)
+             MCA btl tcp: parameter "btl_tcp_latency" (current value: "100", data source: default, level: 5 tuner/detail, type: unsigned_int)
+                          Approximate latency of interconnect (0 = auto-detect value at run-time [not supported in all BTL modules], >= 1 = latency in microseconds)
+             MCA btl tcp: parameter "btl_tcp_bandwidth" (current value: "100", data source: default, level: 5 tuner/detail, type: unsigned_int)
+                          Approximate maximum bandwidth of interconnect (0 = auto-detect value at run-time [not supported in all BTL modules], >= 1 = bandwidth in Mbps)
+             MCA btl tcp: parameter "btl_tcp_disable_family" (current value: "0", data source: default, level: 2 user/detail, type: int)
+                 MCA btl: vader (MCA v2.1.0, API v3.0.0, Component v2.1.1)
+88fe8b0e4bf1c40e4bf03942b025c3b44716b56823adc858cff764c4b62c1ca9  /home/student4/BT2024135/locality/reproduction/runs/36042.master.local/measure_uneven.cpp
+e44f6735c008f566986d1286208651ad94b92b7bc431543f6026a09d62077c0b  /home/student4/BT2024135/locality/reproduction/runs/36042.master.local/uneven_allgather.c
+861b58833669dd906c22f04ee2453fa049d32fdfc0ffc949827480c476f41fdb  /home/student4/BT2024135/locality/reproduction/runs/36042.master.local/measure_uneven.pbs
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:133723] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:133723] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:133723] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:133723] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute04.local:149107] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute04.local:149107] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute04.local:149107] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute04.local:149107] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:168952] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:168952] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:168952] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:168952] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:169581] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:169581] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:169581] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:169581] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+UNEVEN_CONFIG,1000,25,7
+PLACEMENT_HEADER,layout,active_rank,world_rank,node,local_slot,host,current_cpu,allowed_cpus
+BATCH_HEADER,layout,bytes_per_rank,method,batch,slowest_us
+SUMMARY_HEADER,layout,bytes_per_rank,method,median_us,q1_us,q3_us
+LAYOUT,4,4,4+0+0+0
+PLACEMENT,4,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,4,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,4,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,4,3,3,0,3,compute01.local,3,"3"
+VERIFIED,4,8
+VERIFIED,4,1024
+VERIFIED,4,16384
+LAYOUT,3+1,4,3+1+0+0
+PLACEMENT,3+1,0,4,1,0,compute02.local,0,"0"
+PLACEMENT,3+1,1,0,0,0,compute01.local,0,"0"
+PLACEMENT,3+1,2,1,0,1,compute01.local,1,"1"
+PLACEMENT,3+1,3,2,0,2,compute01.local,2,"2"
+VERIFIED,3+1,8
+VERIFIED,3+1,1024
+VERIFIED,3+1,16384
+LAYOUT,4+2+3,9,4+2+3+0
+PLACEMENT,4+2+3,0,8,2,0,compute03.local,0,"0"
+PLACEMENT,4+2+3,1,4,1,0,compute02.local,0,"0"
+PLACEMENT,4+2+3,2,0,0,0,compute01.local,0,"0"
+PLACEMENT,4+2+3,3,9,2,1,compute03.local,1,"1"
+PLACEMENT,4+2+3,4,5,1,1,compute02.local,1,"1"
+PLACEMENT,4+2+3,5,1,0,1,compute01.local,1,"1"
+PLACEMENT,4+2+3,6,10,2,2,compute03.local,2,"2"
+PLACEMENT,4+2+3,7,2,0,2,compute01.local,2,"2"
+PLACEMENT,4+2+3,8,3,0,3,compute01.local,3,"3"
+VERIFIED,4+2+3,8
+VERIFIED,4+2+3,1024
+VERIFIED,4+2+3,16384
+LAYOUT,1+4+2+3,10,1+4+2+3
+PLACEMENT,1+4+2+3,0,12,3,0,compute04.local,0,"0"
+PLACEMENT,1+4+2+3,1,8,2,0,compute03.local,0,"0"
+PLACEMENT,1+4+2+3,2,4,1,0,compute02.local,0,"0"
+PLACEMENT,1+4+2+3,3,0,0,0,compute01.local,0,"0"
+PLACEMENT,1+4+2+3,4,13,3,1,compute04.local,1,"1"
+PLACEMENT,1+4+2+3,5,9,2,1,compute03.local,1,"1"
+PLACEMENT,1+4+2+3,6,5,1,1,compute02.local,1,"1"
+PLACEMENT,1+4+2+3,7,14,3,2,compute04.local,2,"2"
+PLACEMENT,1+4+2+3,8,6,1,2,compute02.local,2,"2"
+PLACEMENT,1+4+2+3,9,7,1,3,compute02.local,3,"3"
+VERIFIED,1+4+2+3,8
+VERIFIED,1+4+2+3,1024
+VERIFIED,1+4+2+3,16384
+LAYOUT,3+3+3+3,12,3+3+3+3
+PLACEMENT,3+3+3+3,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,3+3+3+3,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,3+3+3+3,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,3+3+3+3,3,4,1,0,compute02.local,0,"0"
+PLACEMENT,3+3+3+3,4,5,1,1,compute02.local,1,"1"
+PLACEMENT,3+3+3+3,5,6,1,2,compute02.local,2,"2"
+PLACEMENT,3+3+3+3,6,8,2,0,compute03.local,0,"0"
+PLACEMENT,3+3+3+3,7,9,2,1,compute03.local,1,"1"
+PLACEMENT,3+3+3+3,8,10,2,2,compute03.local,2,"2"
+PLACEMENT,3+3+3+3,9,12,3,0,compute04.local,0,"0"
+PLACEMENT,3+3+3+3,10,13,3,1,compute04.local,1,"1"
+PLACEMENT,3+3+3+3,11,14,3,2,compute04.local,2,"2"
+BATCH,3+3+3+3,8,Setup,1,1328.296959
+BATCH,3+3+3+3,8,Setup,2,1103.468239
+BATCH,3+3+3+3,8,Setup,3,1056.050882
+BATCH,3+3+3+3,8,Setup,4,1059.608534
+BATCH,3+3+3+3,8,Setup,5,1047.749072
+BATCH,3+3+3+3,8,Setup,6,1068.305224
+BATCH,3+3+3+3,8,Setup,7,1056.347042
+VERIFIED,3+3+3+3,8
+BATCH,3+3+3+3,8,Bruck,1,44.951573
+BATCH,3+3+3+3,8,Leader,1,36.848495
+BATCH,3+3+3+3,8,MPI,1,57.785938
+BATCH,3+3+3+3,8,Leader,2,37.721079
+BATCH,3+3+3+3,8,MPI,2,57.806537
+BATCH,3+3+3+3,8,Bruck,2,45.812411
+BATCH,3+3+3+3,8,MPI,3,57.789221
+BATCH,3+3+3+3,8,Bruck,3,47.406109
+BATCH,3+3+3+3,8,Leader,3,38.155565
+BATCH,3+3+3+3,8,Bruck,4,47.374668
+BATCH,3+3+3+3,8,Leader,4,37.999434
+BATCH,3+3+3+3,8,MPI,4,57.508098
+BATCH,3+3+3+3,8,Leader,5,38.201001
+BATCH,3+3+3+3,8,MPI,5,57.818074
+BATCH,3+3+3+3,8,Bruck,5,47.563327
+BATCH,3+3+3+3,8,MPI,6,58.494721
+BATCH,3+3+3+3,8,Bruck,6,47.474546
+BATCH,3+3+3+3,8,Leader,6,37.867414
+BATCH,3+3+3+3,8,Bruck,7,47.363903
+BATCH,3+3+3+3,8,Leader,7,37.766049
+BATCH,3+3+3+3,8,MPI,7,57.899453
+SUMMARY,3+3+3+3,8,Setup,1059.608534,1056.198962,1085.886732
+SUMMARY,3+3+3+3,8,Bruck,47.374668,46.588157,47.440328
+SUMMARY,3+3+3+3,8,Leader,37.867414,37.743564,38.077500
+SUMMARY,3+3+3+3,8,MPI,57.806537,57.787579,57.858763
+BATCH,3+3+3+3,1024,Setup,1,1067.787409
+BATCH,3+3+3+3,1024,Setup,2,1043.746248
+BATCH,3+3+3+3,1024,Setup,3,1028.878614
+BATCH,3+3+3+3,1024,Setup,4,1021.422446
+BATCH,3+3+3+3,1024,Setup,5,1036.582515
+BATCH,3+3+3+3,1024,Setup,6,1031.585038
+BATCH,3+3+3+3,1024,Setup,7,1040.644944
+VERIFIED,3+3+3+3,1024
+BATCH,3+3+3+3,1024,Bruck,1,63.203691
+BATCH,3+3+3+3,1024,Leader,1,65.764695
+BATCH,3+3+3+3,1024,MPI,1,80.911590
+BATCH,3+3+3+3,1024,Leader,2,65.604156
+BATCH,3+3+3+3,1024,MPI,2,81.514591
+BATCH,3+3+3+3,1024,Bruck,2,62.471233
+BATCH,3+3+3+3,1024,MPI,3,80.886399
+BATCH,3+3+3+3,1024,Bruck,3,63.032664
+BATCH,3+3+3+3,1024,Leader,3,64.988639
+BATCH,3+3+3+3,1024,Bruck,4,63.132875
+BATCH,3+3+3+3,1024,Leader,4,65.700373
+BATCH,3+3+3+3,1024,MPI,4,81.348874
+BATCH,3+3+3+3,1024,Leader,5,66.024175
+BATCH,3+3+3+3,1024,MPI,5,81.213485
+BATCH,3+3+3+3,1024,Bruck,5,62.091190
+BATCH,3+3+3+3,1024,MPI,6,80.692755
+BATCH,3+3+3+3,1024,Bruck,6,63.089352
+BATCH,3+3+3+3,1024,Leader,6,65.362416
+BATCH,3+3+3+3,1024,Bruck,7,62.775355
+BATCH,3+3+3+3,1024,Leader,7,65.297704
+BATCH,3+3+3+3,1024,MPI,7,80.681248
+SUMMARY,3+3+3+3,1024,Setup,1036.582515,1030.231826,1042.195596
+SUMMARY,3+3+3+3,1024,Bruck,63.032664,62.623294,63.111113
+SUMMARY,3+3+3+3,1024,Leader,65.604156,65.330060,65.732534
+SUMMARY,3+3+3+3,1024,MPI,80.911590,80.789577,81.281180
+BATCH,3+3+3+3,16384,Setup,1,1081.038266
+BATCH,3+3+3+3,16384,Setup,2,1054.249704
+BATCH,3+3+3+3,16384,Setup,3,1032.460481
+BATCH,3+3+3+3,16384,Setup,4,1031.998545
+BATCH,3+3+3+3,16384,Setup,5,1014.482230
+BATCH,3+3+3+3,16384,Setup,6,1025.609672
+BATCH,3+3+3+3,16384,Setup,7,1031.350344
+VERIFIED,3+3+3+3,16384
+BATCH,3+3+3+3,16384,Bruck,1,308.045050
+BATCH,3+3+3+3,16384,Leader,1,541.434564
+BATCH,3+3+3+3,16384,MPI,1,290.163266
+BATCH,3+3+3+3,16384,Leader,2,542.313658
+BATCH,3+3+3+3,16384,MPI,2,291.065667
+BATCH,3+3+3+3,16384,Bruck,2,306.280011
+BATCH,3+3+3+3,16384,MPI,3,299.912976
+BATCH,3+3+3+3,16384,Bruck,3,306.782700
+BATCH,3+3+3+3,16384,Leader,3,541.953228
+BATCH,3+3+3+3,16384,Bruck,4,318.405429
+BATCH,3+3+3+3,16384,Leader,4,541.622683
+BATCH,3+3+3+3,16384,MPI,4,296.676632
+BATCH,3+3+3+3,16384,Leader,5,542.921780
+BATCH,3+3+3+3,16384,MPI,5,289.871594
+BATCH,3+3+3+3,16384,Bruck,5,305.896314
+BATCH,3+3+3+3,16384,MPI,6,299.527656
+BATCH,3+3+3+3,16384,Bruck,6,305.328457
+BATCH,3+3+3+3,16384,Leader,6,540.160967
+BATCH,3+3+3+3,16384,Bruck,7,306.551112
+BATCH,3+3+3+3,16384,Leader,7,540.722232
+BATCH,3+3+3+3,16384,MPI,7,295.456590
+SUMMARY,3+3+3+3,16384,Setup,1031.998545,1028.480008,1043.355092
+SUMMARY,3+3+3+3,16384,Bruck,306.551112,306.088163,307.413875
+SUMMARY,3+3+3+3,16384,Leader,541.622683,541.078398,542.133443
+SUMMARY,3+3+3+3,16384,MPI,295.456590,290.614466,298.102144
+LAYOUT,4+3+3+2,12,4+3+3+2
+PLACEMENT,4+3+3+2,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,4+3+3+2,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,4+3+3+2,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,4+3+3+2,3,3,0,3,compute01.local,3,"3"
+PLACEMENT,4+3+3+2,4,4,1,0,compute02.local,0,"0"
+PLACEMENT,4+3+3+2,5,5,1,1,compute02.local,1,"1"
+PLACEMENT,4+3+3+2,6,6,1,2,compute02.local,2,"2"
+PLACEMENT,4+3+3+2,7,8,2,0,compute03.local,0,"0"
+PLACEMENT,4+3+3+2,8,9,2,1,compute03.local,1,"1"
+PLACEMENT,4+3+3+2,9,10,2,2,compute03.local,2,"2"
+PLACEMENT,4+3+3+2,10,12,3,0,compute04.local,0,"0"
+PLACEMENT,4+3+3+2,11,13,3,1,compute04.local,1,"1"
+BATCH,4+3+3+2,8,Setup,1,2432.905138
+BATCH,4+3+3+2,8,Setup,2,1144.872978
+BATCH,4+3+3+2,8,Setup,3,1019.302756
+BATCH,4+3+3+2,8,Setup,4,1010.568812
+BATCH,4+3+3+2,8,Setup,5,1145.029441
+BATCH,4+3+3+2,8,Setup,6,1118.890941
+BATCH,4+3+3+2,8,Setup,7,988.531858
+VERIFIED,4+3+3+2,8
+BATCH,4+3+3+2,8,Bruck,1,48.418581
+BATCH,4+3+3+2,8,Leader,1,37.785426
+BATCH,4+3+3+2,8,MPI,1,60.768547
+BATCH,4+3+3+2,8,Leader,2,37.095634
+BATCH,4+3+3+2,8,MPI,2,60.520006
+BATCH,4+3+3+2,8,Bruck,2,50.546413
+BATCH,4+3+3+2,8,MPI,3,60.632644
+BATCH,4+3+3+2,8,Bruck,3,50.279286
+BATCH,4+3+3+2,8,Leader,3,37.777880
+BATCH,4+3+3+2,8,Bruck,4,50.328899
+BATCH,4+3+3+2,8,Leader,4,37.613070
+BATCH,4+3+3+2,8,MPI,4,60.487261
+BATCH,4+3+3+2,8,Leader,5,37.575444
+BATCH,4+3+3+2,8,MPI,5,60.795648
+BATCH,4+3+3+2,8,Bruck,5,50.381580
+BATCH,4+3+3+2,8,MPI,6,60.459148
+BATCH,4+3+3+2,8,Bruck,6,50.317446
+BATCH,4+3+3+2,8,Leader,6,37.537204
+BATCH,4+3+3+2,8,Bruck,7,50.139055
+BATCH,4+3+3+2,8,Leader,7,37.569944
+BATCH,4+3+3+2,8,MPI,7,60.813807
+SUMMARY,4+3+3+2,8,Setup,1118.890941,1014.935784,1144.951209
+SUMMARY,4+3+3+2,8,Bruck,50.317446,50.209170,50.355240
+SUMMARY,4+3+3+2,8,Leader,37.575444,37.553574,37.695475
+SUMMARY,4+3+3+2,8,MPI,60.632644,60.503634,60.782097
+BATCH,4+3+3+2,1024,Setup,1,1005.619764
+BATCH,4+3+3+2,1024,Setup,2,985.981897
+BATCH,4+3+3+2,1024,Setup,3,967.063010
+BATCH,4+3+3+2,1024,Setup,4,985.635445
+BATCH,4+3+3+2,1024,Setup,5,981.427729
+BATCH,4+3+3+2,1024,Setup,6,997.921452
+BATCH,4+3+3+2,1024,Setup,7,987.065956
+VERIFIED,4+3+3+2,1024
+BATCH,4+3+3+2,1024,Bruck,1,78.842729
+BATCH,4+3+3+2,1024,Leader,1,65.972675
+BATCH,4+3+3+2,1024,MPI,1,85.020302
+BATCH,4+3+3+2,1024,Leader,2,65.810844
+BATCH,4+3+3+2,1024,MPI,2,84.609272
+BATCH,4+3+3+2,1024,Bruck,2,78.230938
+BATCH,4+3+3+2,1024,MPI,3,84.490757
+BATCH,4+3+3+2,1024,Bruck,3,78.413861
+BATCH,4+3+3+2,1024,Leader,3,66.578899
+BATCH,4+3+3+2,1024,Bruck,4,78.278789
+BATCH,4+3+3+2,1024,Leader,4,66.822061
+BATCH,4+3+3+2,1024,MPI,4,84.924763
+BATCH,4+3+3+2,1024,Leader,5,65.873861
+BATCH,4+3+3+2,1024,MPI,5,84.568916
+BATCH,4+3+3+2,1024,Bruck,5,78.674523
+BATCH,4+3+3+2,1024,MPI,6,87.048838
+BATCH,4+3+3+2,1024,Bruck,6,78.405317
+BATCH,4+3+3+2,1024,Leader,6,66.502310
+BATCH,4+3+3+2,1024,Bruck,7,78.648811
+BATCH,4+3+3+2,1024,Leader,7,67.389959
+BATCH,4+3+3+2,1024,MPI,7,85.492510
+SUMMARY,4+3+3+2,1024,Setup,985.981897,983.531587,992.493704
+SUMMARY,4+3+3+2,1024,Bruck,78.413861,78.342053,78.661667
+SUMMARY,4+3+3+2,1024,Leader,66.502310,65.923268,66.700480
+SUMMARY,4+3+3+2,1024,MPI,84.924763,84.589094,85.256406
+BATCH,4+3+3+2,16384,Setup,1,1029.605046
+BATCH,4+3+3+2,16384,Setup,2,1060.629264
+BATCH,4+3+3+2,16384,Setup,3,1007.599756
+BATCH,4+3+3+2,16384,Setup,4,1011.343673
+BATCH,4+3+3+2,16384,Setup,5,975.379720
+BATCH,4+3+3+2,16384,Setup,6,980.220735
+BATCH,4+3+3+2,16384,Setup,7,977.439806
+VERIFIED,4+3+3+2,16384
+BATCH,4+3+3+2,16384,Bruck,1,402.945817
+BATCH,4+3+3+2,16384,Leader,1,533.408659
+BATCH,4+3+3+2,16384,MPI,1,277.756432
+BATCH,4+3+3+2,16384,Leader,2,532.556305
+BATCH,4+3+3+2,16384,MPI,2,269.417042
+BATCH,4+3+3+2,16384,Bruck,2,397.605043
+BATCH,4+3+3+2,16384,MPI,3,272.864528
+BATCH,4+3+3+2,16384,Bruck,3,391.583489
+BATCH,4+3+3+2,16384,Leader,3,534.200413
+BATCH,4+3+3+2,16384,Bruck,4,385.250920
+BATCH,4+3+3+2,16384,Leader,4,534.032339
+BATCH,4+3+3+2,16384,MPI,4,270.063719
+BATCH,4+3+3+2,16384,Leader,5,533.500729
+BATCH,4+3+3+2,16384,MPI,5,267.410740
+BATCH,4+3+3+2,16384,Bruck,5,393.585797
+BATCH,4+3+3+2,16384,MPI,6,265.253941
+BATCH,4+3+3+2,16384,Bruck,6,381.150380
+BATCH,4+3+3+2,16384,Leader,6,533.737930
+BATCH,4+3+3+2,16384,Bruck,7,386.564745
+BATCH,4+3+3+2,16384,Leader,7,533.622440
+BATCH,4+3+3+2,16384,MPI,7,270.329153
+SUMMARY,4+3+3+2,16384,Setup,1007.599756,978.830270,1020.474359
+SUMMARY,4+3+3+2,16384,Bruck,391.583489,385.907833,395.595420
+SUMMARY,4+3+3+2,16384,Leader,533.622440,533.454694,533.885134
+SUMMARY,4+3+3+2,16384,MPI,270.063719,268.413891,271.596841
+LAYOUT,4+4+2+2,12,4+4+2+2
+PLACEMENT,4+4+2+2,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,4+4+2+2,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,4+4+2+2,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,4+4+2+2,3,3,0,3,compute01.local,3,"3"
+PLACEMENT,4+4+2+2,4,4,1,0,compute02.local,0,"0"
+PLACEMENT,4+4+2+2,5,5,1,1,compute02.local,1,"1"
+PLACEMENT,4+4+2+2,6,6,1,2,compute02.local,2,"2"
+PLACEMENT,4+4+2+2,7,7,1,3,compute02.local,3,"3"
+PLACEMENT,4+4+2+2,8,8,2,0,compute03.local,0,"0"
+PLACEMENT,4+4+2+2,9,9,2,1,compute03.local,1,"1"
+PLACEMENT,4+4+2+2,10,12,3,0,compute04.local,0,"0"
+PLACEMENT,4+4+2+2,11,13,3,1,compute04.local,1,"1"
+BATCH,4+4+2+2,8,Setup,1,1008.465886
+BATCH,4+4+2+2,8,Setup,2,981.066376
+BATCH,4+4+2+2,8,Setup,3,959.033147
+BATCH,4+4+2+2,8,Setup,4,953.981653
+BATCH,4+4+2+2,8,Setup,5,928.284600
+BATCH,4+4+2+2,8,Setup,6,921.146944
+BATCH,4+4+2+2,8,Setup,7,902.803615
+VERIFIED,4+4+2+2,8
+BATCH,4+4+2+2,8,Bruck,1,47.660474
+BATCH,4+4+2+2,8,Leader,1,37.115585
+BATCH,4+4+2+2,8,MPI,1,61.866246
+BATCH,4+4+2+2,8,Leader,2,37.149232
+BATCH,4+4+2+2,8,MPI,2,61.801683
+BATCH,4+4+2+2,8,Bruck,2,47.556657
+BATCH,4+4+2+2,8,MPI,3,61.942365
+BATCH,4+4+2+2,8,Bruck,3,47.605794
+BATCH,4+4+2+2,8,Leader,3,37.096748
+BATCH,4+4+2+2,8,Bruck,4,47.689961
+BATCH,4+4+2+2,8,Leader,4,37.228795
+BATCH,4+4+2+2,8,MPI,4,61.655233
+BATCH,4+4+2+2,8,Leader,5,37.464367
+BATCH,4+4+2+2,8,MPI,5,61.781531
+BATCH,4+4+2+2,8,Bruck,5,47.520302
+BATCH,4+4+2+2,8,MPI,6,61.744623
+BATCH,4+4+2+2,8,Bruck,6,49.823383
+BATCH,4+4+2+2,8,Leader,6,37.173312
+BATCH,4+4+2+2,8,Bruck,7,47.701081
+BATCH,4+4+2+2,8,Leader,7,37.009234
+BATCH,4+4+2+2,8,MPI,7,61.759850
+SUMMARY,4+4+2+2,8,Setup,953.981653,924.715772,970.049761
+SUMMARY,4+4+2+2,8,Bruck,47.660474,47.581226,47.695521
+SUMMARY,4+4+2+2,8,Leader,37.149232,37.106167,37.201053
+SUMMARY,4+4+2+2,8,MPI,61.781531,61.752236,61.833965
+BATCH,4+4+2+2,1024,Setup,1,929.027796
+BATCH,4+4+2+2,1024,Setup,2,883.646309
+BATCH,4+4+2+2,1024,Setup,3,878.844410
+BATCH,4+4+2+2,1024,Setup,4,917.470083
+BATCH,4+4+2+2,1024,Setup,5,900.734216
+BATCH,4+4+2+2,1024,Setup,6,922.882929
+BATCH,4+4+2+2,1024,Setup,7,930.685550
+VERIFIED,4+4+2+2,1024
+BATCH,4+4+2+2,1024,Bruck,1,83.271889
+BATCH,4+4+2+2,1024,Leader,1,68.204055
+BATCH,4+4+2+2,1024,MPI,1,85.447533
+BATCH,4+4+2+2,1024,Leader,2,68.327753
+BATCH,4+4+2+2,1024,MPI,2,85.572392
+BATCH,4+4+2+2,1024,Bruck,2,83.179038
+BATCH,4+4+2+2,1024,MPI,3,85.113512
+BATCH,4+4+2+2,1024,Bruck,3,82.882224
+BATCH,4+4+2+2,1024,Leader,3,68.295959
+BATCH,4+4+2+2,1024,Bruck,4,82.231175
+BATCH,4+4+2+2,1024,Leader,4,68.213508
+BATCH,4+4+2+2,1024,MPI,4,85.404860
+BATCH,4+4+2+2,1024,Leader,5,68.314739
+BATCH,4+4+2+2,1024,MPI,5,85.244376
+BATCH,4+4+2+2,1024,Bruck,5,82.414556
+BATCH,4+4+2+2,1024,MPI,6,85.726023
+BATCH,4+4+2+2,1024,Bruck,6,82.500208
+BATCH,4+4+2+2,1024,Leader,6,67.982281
+BATCH,4+4+2+2,1024,Bruck,7,81.923433
+BATCH,4+4+2+2,1024,Leader,7,68.112947
+BATCH,4+4+2+2,1024,MPI,7,84.977152
+SUMMARY,4+4+2+2,1024,Setup,917.470083,892.190263,925.955363
+SUMMARY,4+4+2+2,1024,Bruck,82.500208,82.322866,83.030631
+SUMMARY,4+4+2+2,1024,Leader,68.213508,68.158501,68.305349
+SUMMARY,4+4+2+2,1024,MPI,85.404860,85.178944,85.509962
+BATCH,4+4+2+2,16384,Setup,1,938.206911
+BATCH,4+4+2+2,16384,Setup,2,913.800672
+BATCH,4+4+2+2,16384,Setup,3,919.669867
+BATCH,4+4+2+2,16384,Setup,4,874.314457
+BATCH,4+4+2+2,16384,Setup,5,876.775011
+BATCH,4+4+2+2,16384,Setup,6,916.771591
+BATCH,4+4+2+2,16384,Setup,7,899.210572
+VERIFIED,4+4+2+2,16384
+BATCH,4+4+2+2,16384,Bruck,1,486.955823
+BATCH,4+4+2+2,16384,Leader,1,636.187371
+BATCH,4+4+2+2,16384,MPI,1,304.643802
+BATCH,4+4+2+2,16384,Leader,2,633.683272
+BATCH,4+4+2+2,16384,MPI,2,304.739987
+BATCH,4+4+2+2,16384,Bruck,2,438.364627
+BATCH,4+4+2+2,16384,MPI,3,302.669097
+BATCH,4+4+2+2,16384,Bruck,3,434.531955
+BATCH,4+4+2+2,16384,Leader,3,638.434809
+BATCH,4+4+2+2,16384,Bruck,4,462.166017
+BATCH,4+4+2+2,16384,Leader,4,630.119339
+BATCH,4+4+2+2,16384,MPI,4,301.437475
+BATCH,4+4+2+2,16384,Leader,5,639.886415
+BATCH,4+4+2+2,16384,MPI,5,300.925329
+BATCH,4+4+2+2,16384,Bruck,5,448.245294
+BATCH,4+4+2+2,16384,MPI,6,300.590128
+BATCH,4+4+2+2,16384,Bruck,6,438.863549
+BATCH,4+4+2+2,16384,Leader,6,638.208758
+BATCH,4+4+2+2,16384,Bruck,7,459.741944
+BATCH,4+4+2+2,16384,Leader,7,628.409531
+BATCH,4+4+2+2,16384,MPI,7,303.593971
+SUMMARY,4+4+2+2,16384,Setup,913.800672,887.992792,918.220729
+SUMMARY,4+4+2+2,16384,Bruck,448.245294,438.614088,460.953981
+SUMMARY,4+4+2+2,16384,Leader,636.187371,631.901305,638.321783
+SUMMARY,4+4+2+2,16384,MPI,302.669097,301.181402,304.118887
+LAYOUT,4+4+3+1,12,4+4+3+1
+PLACEMENT,4+4+3+1,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,4+4+3+1,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,4+4+3+1,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,4+4+3+1,3,3,0,3,compute01.local,3,"3"
+PLACEMENT,4+4+3+1,4,4,1,0,compute02.local,0,"0"
+PLACEMENT,4+4+3+1,5,5,1,1,compute02.local,1,"1"
+PLACEMENT,4+4+3+1,6,6,1,2,compute02.local,2,"2"
+PLACEMENT,4+4+3+1,7,7,1,3,compute02.local,3,"3"
+PLACEMENT,4+4+3+1,8,8,2,0,compute03.local,0,"0"
+PLACEMENT,4+4+3+1,9,9,2,1,compute03.local,1,"1"
+PLACEMENT,4+4+3+1,10,10,2,2,compute03.local,2,"2"
+PLACEMENT,4+4+3+1,11,12,3,0,compute04.local,0,"0"
+BATCH,4+4+3+1,8,Setup,1,2015.735954
+BATCH,4+4+3+1,8,Setup,2,1115.854830
+BATCH,4+4+3+1,8,Setup,3,1025.345176
+BATCH,4+4+3+1,8,Setup,4,1122.612506
+BATCH,4+4+3+1,8,Setup,5,997.662544
+BATCH,4+4+3+1,8,Setup,6,1028.697938
+BATCH,4+4+3+1,8,Setup,7,935.798511
+VERIFIED,4+4+3+1,8
+BATCH,4+4+3+1,8,Bruck,1,47.753628
+BATCH,4+4+3+1,8,Leader,1,36.842739
+BATCH,4+4+3+1,8,MPI,1,60.126418
+BATCH,4+4+3+1,8,Leader,2,37.171787
+BATCH,4+4+3+1,8,MPI,2,60.082993
+BATCH,4+4+3+1,8,Bruck,2,48.154473
+BATCH,4+4+3+1,8,MPI,3,60.337426
+BATCH,4+4+3+1,8,Bruck,3,48.084365
+BATCH,4+4+3+1,8,Leader,3,37.097771
+BATCH,4+4+3+1,8,Bruck,4,48.093334
+BATCH,4+4+3+1,8,Leader,4,37.090112
+BATCH,4+4+3+1,8,MPI,4,60.113650
+BATCH,4+4+3+1,8,Leader,5,37.272807
+BATCH,4+4+3+1,8,MPI,5,60.190305
+BATCH,4+4+3+1,8,Bruck,5,48.083672
+BATCH,4+4+3+1,8,MPI,6,60.009936
+BATCH,4+4+3+1,8,Bruck,6,48.170142
+BATCH,4+4+3+1,8,Leader,6,37.250604
+BATCH,4+4+3+1,8,Bruck,7,48.255729
+BATCH,4+4+3+1,8,Leader,7,37.006464
+BATCH,4+4+3+1,8,MPI,7,60.162464
+SUMMARY,4+4+3+1,8,Setup,1028.697938,1011.503860,1119.233668
+SUMMARY,4+4+3+1,8,Bruck,48.093334,48.084019,48.162308
+SUMMARY,4+4+3+1,8,Leader,37.097771,37.048288,37.211196
+SUMMARY,4+4+3+1,8,MPI,60.126418,60.098321,60.176385
+BATCH,4+4+3+1,1024,Setup,1,945.284963
+BATCH,4+4+3+1,1024,Setup,2,926.358625
+BATCH,4+4+3+1,1024,Setup,3,923.998654
+BATCH,4+4+3+1,1024,Setup,4,912.392512
+BATCH,4+4+3+1,1024,Setup,5,905.783847
+BATCH,4+4+3+1,1024,Setup,6,943.949446
+BATCH,4+4+3+1,1024,Setup,7,919.744372
+VERIFIED,4+4+3+1,1024
+BATCH,4+4+3+1,1024,Bruck,1,84.005816
+BATCH,4+4+3+1,1024,Leader,1,69.849577
+BATCH,4+4+3+1,1024,MPI,1,84.365677
+BATCH,4+4+3+1,1024,Leader,2,70.049671
+BATCH,4+4+3+1,1024,MPI,2,84.073437
+BATCH,4+4+3+1,1024,Bruck,2,83.744381
+BATCH,4+4+3+1,1024,MPI,3,83.823523
+BATCH,4+4+3+1,1024,Bruck,3,84.175529
+BATCH,4+4+3+1,1024,Leader,3,70.493916
+BATCH,4+4+3+1,1024,Bruck,4,84.555015
+BATCH,4+4+3+1,1024,Leader,4,70.420755
+BATCH,4+4+3+1,1024,MPI,4,83.986023
+BATCH,4+4+3+1,1024,Leader,5,69.765585
+BATCH,4+4+3+1,1024,MPI,5,84.013263
+BATCH,4+4+3+1,1024,Bruck,5,83.648998
+BATCH,4+4+3+1,1024,MPI,6,83.764283
+BATCH,4+4+3+1,1024,Bruck,6,83.827103
+BATCH,4+4+3+1,1024,Leader,6,70.561098
+BATCH,4+4+3+1,1024,Bruck,7,83.863134
+BATCH,4+4+3+1,1024,Leader,7,70.774447
+BATCH,4+4+3+1,1024,MPI,7,84.206212
+SUMMARY,4+4+3+1,1024,Setup,923.998654,916.068442,935.154036
+SUMMARY,4+4+3+1,1024,Bruck,83.863134,83.785742,84.090672
+SUMMARY,4+4+3+1,1024,Leader,70.420755,69.949624,70.527507
+SUMMARY,4+4+3+1,1024,MPI,84.013263,83.904773,84.139825
+BATCH,4+4+3+1,16384,Setup,1,971.436501
+BATCH,4+4+3+1,16384,Setup,2,927.142799
+BATCH,4+4+3+1,16384,Setup,3,918.813050
+BATCH,4+4+3+1,16384,Setup,4,929.715112
+BATCH,4+4+3+1,16384,Setup,5,913.012773
+BATCH,4+4+3+1,16384,Setup,6,939.451158
+BATCH,4+4+3+1,16384,Setup,7,919.818878
+VERIFIED,4+4+3+1,16384
+BATCH,4+4+3+1,16384,Bruck,1,483.975995
+BATCH,4+4+3+1,16384,Leader,1,627.005229
+BATCH,4+4+3+1,16384,MPI,1,293.483702
+BATCH,4+4+3+1,16384,Leader,2,636.960823
+BATCH,4+4+3+1,16384,MPI,2,297.971789
+BATCH,4+4+3+1,16384,Bruck,2,454.002459
+BATCH,4+4+3+1,16384,MPI,3,293.144763
+BATCH,4+4+3+1,16384,Bruck,3,457.221953
+BATCH,4+4+3+1,16384,Leader,3,632.373614
+BATCH,4+4+3+1,16384,Bruck,4,471.819049
+BATCH,4+4+3+1,16384,Leader,4,627.712689
+BATCH,4+4+3+1,16384,MPI,4,294.095069
+BATCH,4+4+3+1,16384,Leader,5,629.576797
+BATCH,4+4+3+1,16384,MPI,5,295.103353
+BATCH,4+4+3+1,16384,Bruck,5,458.920591
+BATCH,4+4+3+1,16384,MPI,6,293.541949
+BATCH,4+4+3+1,16384,Bruck,6,459.758086
+BATCH,4+4+3+1,16384,Leader,6,631.838594
+BATCH,4+4+3+1,16384,Bruck,7,462.621946
+BATCH,4+4+3+1,16384,Leader,7,637.394609
+BATCH,4+4+3+1,16384,MPI,7,295.998149
+SUMMARY,4+4+3+1,16384,Setup,927.142799,919.315964,934.583135
+SUMMARY,4+4+3+1,16384,Bruck,459.758086,458.071272,467.220497
+SUMMARY,4+4+3+1,16384,Leader,631.838594,628.644743,634.667219
+SUMMARY,4+4+3+1,16384,MPI,294.095069,293.512826,295.550751
+LAYOUT,2+2+2+2,8,2+2+2+2
+PLACEMENT,2+2+2+2,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,2+2+2+2,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,2+2+2+2,2,4,1,0,compute02.local,0,"0"
+PLACEMENT,2+2+2+2,3,5,1,1,compute02.local,1,"1"
+PLACEMENT,2+2+2+2,4,8,2,0,compute03.local,0,"0"
+PLACEMENT,2+2+2+2,5,9,2,1,compute03.local,1,"1"
+PLACEMENT,2+2+2+2,6,12,3,0,compute04.local,0,"0"
+PLACEMENT,2+2+2+2,7,13,3,1,compute04.local,1,"1"
+BATCH,2+2+2+2,8,Setup,1,974.874943
+BATCH,2+2+2+2,8,Setup,2,917.453319
+BATCH,2+2+2+2,8,Setup,3,882.441178
+BATCH,2+2+2+2,8,Setup,4,890.491530
+BATCH,2+2+2+2,8,Setup,5,894.026831
+BATCH,2+2+2+2,8,Setup,6,888.328999
+BATCH,2+2+2+2,8,Setup,7,877.225772
+VERIFIED,2+2+2+2,8
+BATCH,2+2+2+2,8,Bruck,1,34.688478
+BATCH,2+2+2+2,8,Leader,1,35.957454
+BATCH,2+2+2+2,8,MPI,1,34.179796
+BATCH,2+2+2+2,8,Leader,2,36.521927
+BATCH,2+2+2+2,8,MPI,2,34.305047
+BATCH,2+2+2+2,8,Bruck,2,34.658777
+BATCH,2+2+2+2,8,MPI,3,34.177465
+BATCH,2+2+2+2,8,Bruck,3,34.651181
+BATCH,2+2+2+2,8,Leader,3,36.079952
+BATCH,2+2+2+2,8,Bruck,4,34.750327
+BATCH,2+2+2+2,8,Leader,4,36.055926
+BATCH,2+2+2+2,8,MPI,4,34.077844
+BATCH,2+2+2+2,8,Leader,5,37.119251
+BATCH,2+2+2+2,8,MPI,5,34.046693
+BATCH,2+2+2+2,8,Bruck,5,34.582915
+BATCH,2+2+2+2,8,MPI,6,34.152653
+BATCH,2+2+2+2,8,Bruck,6,34.660768
+BATCH,2+2+2+2,8,Leader,6,35.803480
+BATCH,2+2+2+2,8,Bruck,7,34.580722
+BATCH,2+2+2+2,8,Leader,7,35.646521
+BATCH,2+2+2+2,8,MPI,7,34.258613
+SUMMARY,2+2+2+2,8,Setup,890.491530,885.385089,905.740075
+SUMMARY,2+2+2+2,8,Bruck,34.658777,34.617048,34.674623
+SUMMARY,2+2+2+2,8,Leader,36.055926,35.880467,36.300940
+SUMMARY,2+2+2+2,8,MPI,34.177465,34.115248,34.219204
+BATCH,2+2+2+2,1024,Setup,1,921.903178
+BATCH,2+2+2+2,1024,Setup,2,892.933458
+BATCH,2+2+2+2,1024,Setup,3,866.118819
+BATCH,2+2+2+2,1024,Setup,4,877.404585
+BATCH,2+2+2+2,1024,Setup,5,874.018297
+BATCH,2+2+2+2,1024,Setup,6,892.061740
+BATCH,2+2+2+2,1024,Setup,7,892.670825
+VERIFIED,2+2+2+2,1024
+BATCH,2+2+2+2,1024,Bruck,1,47.676515
+BATCH,2+2+2+2,1024,Leader,1,53.965930
+BATCH,2+2+2+2,1024,MPI,1,48.813386
+BATCH,2+2+2+2,1024,Leader,2,53.717133
+BATCH,2+2+2+2,1024,MPI,2,50.260710
+BATCH,2+2+2+2,1024,Bruck,2,47.260541
+BATCH,2+2+2+2,1024,MPI,3,48.045866
+BATCH,2+2+2+2,1024,Bruck,3,47.698686
+BATCH,2+2+2+2,1024,Leader,3,53.934738
+BATCH,2+2+2+2,1024,Bruck,4,46.729784
+BATCH,2+2+2+2,1024,Leader,4,53.676784
+BATCH,2+2+2+2,1024,MPI,4,48.489077
+BATCH,2+2+2+2,1024,Leader,5,53.780247
+BATCH,2+2+2+2,1024,MPI,5,48.820581
+BATCH,2+2+2+2,1024,Bruck,5,46.915630
+BATCH,2+2+2+2,1024,MPI,6,48.188703
+BATCH,2+2+2+2,1024,Bruck,6,47.530258
+BATCH,2+2+2+2,1024,Leader,6,53.767098
+BATCH,2+2+2+2,1024,Bruck,7,46.917383
+BATCH,2+2+2+2,1024,Leader,7,53.325284
+BATCH,2+2+2+2,1024,MPI,7,47.963925
+SUMMARY,2+2+2+2,1024,Setup,892.061740,875.711441,892.802142
+SUMMARY,2+2+2+2,1024,Bruck,47.260541,46.916506,47.603386
+SUMMARY,2+2+2+2,1024,Leader,53.767098,53.696958,53.857492
+SUMMARY,2+2+2+2,1024,MPI,48.489077,48.117285,48.816984
+BATCH,2+2+2+2,16384,Setup,1,910.999253
+BATCH,2+2+2+2,16384,Setup,2,888.422132
+BATCH,2+2+2+2,16384,Setup,3,872.438774
+BATCH,2+2+2+2,16384,Setup,4,866.198912
+BATCH,2+2+2+2,16384,Setup,5,898.903236
+BATCH,2+2+2+2,16384,Setup,6,896.163285
+BATCH,2+2+2+2,16384,Setup,7,888.478011
+VERIFIED,2+2+2+2,16384
+BATCH,2+2+2+2,16384,Bruck,1,188.085642
+BATCH,2+2+2+2,16384,Leader,1,348.133367
+BATCH,2+2+2+2,16384,MPI,1,204.970280
+BATCH,2+2+2+2,16384,Leader,2,348.335380
+BATCH,2+2+2+2,16384,MPI,2,204.182133
+BATCH,2+2+2+2,16384,Bruck,2,186.840912
+BATCH,2+2+2+2,16384,MPI,3,202.746503
+BATCH,2+2+2+2,16384,Bruck,3,186.265480
+BATCH,2+2+2+2,16384,Leader,3,348.988086
+BATCH,2+2+2+2,16384,Bruck,4,186.908981
+BATCH,2+2+2+2,16384,Leader,4,346.481310
+BATCH,2+2+2+2,16384,MPI,4,211.420970
+BATCH,2+2+2+2,16384,Leader,5,347.339759
+BATCH,2+2+2+2,16384,MPI,5,202.562029
+BATCH,2+2+2+2,16384,Bruck,5,186.267514
+BATCH,2+2+2+2,16384,MPI,6,203.857560
+BATCH,2+2+2+2,16384,Bruck,6,187.301345
+BATCH,2+2+2+2,16384,Leader,6,348.017463
+BATCH,2+2+2+2,16384,Bruck,7,187.269861
+BATCH,2+2+2+2,16384,Leader,7,349.055745
+BATCH,2+2+2+2,16384,MPI,7,208.824532
+SUMMARY,2+2+2+2,16384,Setup,888.478011,880.430453,897.533260
+SUMMARY,2+2+2+2,16384,Bruck,186.908981,186.554213,187.285603
+SUMMARY,2+2+2+2,16384,Leader,348.133367,347.678611,348.661733
+SUMMARY,2+2+2+2,16384,MPI,204.182133,203.302031,206.897406
+LAYOUT,3+2+2+1,8,3+2+2+1
+PLACEMENT,3+2+2+1,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,3+2+2+1,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,3+2+2+1,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,3+2+2+1,3,4,1,0,compute02.local,0,"0"
+PLACEMENT,3+2+2+1,4,5,1,1,compute02.local,1,"1"
+PLACEMENT,3+2+2+1,5,8,2,0,compute03.local,0,"0"
+PLACEMENT,3+2+2+1,6,9,2,1,compute03.local,1,"1"
+PLACEMENT,3+2+2+1,7,12,3,0,compute04.local,0,"0"
+BATCH,3+2+2+1,8,Setup,1,1248.283312
+BATCH,3+2+2+1,8,Setup,2,1203.391701
+BATCH,3+2+2+1,8,Setup,3,1123.651862
+BATCH,3+2+2+1,8,Setup,4,1136.545092
+BATCH,3+2+2+1,8,Setup,5,1121.431589
+BATCH,3+2+2+1,8,Setup,6,1114.303246
+BATCH,3+2+2+1,8,Setup,7,1138.843596
+VERIFIED,3+2+2+1,8
+BATCH,3+2+2+1,8,Bruck,1,38.826521
+BATCH,3+2+2+1,8,Leader,1,35.514250
+BATCH,3+2+2+1,8,MPI,1,51.953975
+BATCH,3+2+2+1,8,Leader,2,36.104657
+BATCH,3+2+2+1,8,MPI,2,52.044714
+BATCH,3+2+2+1,8,Bruck,2,39.833950
+BATCH,3+2+2+1,8,MPI,3,51.972115
+BATCH,3+2+2+1,8,Bruck,3,40.151944
+BATCH,3+2+2+1,8,Leader,3,36.954677
+BATCH,3+2+2+1,8,Bruck,4,39.973408
+BATCH,3+2+2+1,8,Leader,4,37.694089
+BATCH,3+2+2+1,8,MPI,4,52.008750
+BATCH,3+2+2+1,8,Leader,5,36.506770
+BATCH,3+2+2+1,8,MPI,5,51.992405
+BATCH,3+2+2+1,8,Bruck,5,40.202724
+BATCH,3+2+2+1,8,MPI,6,52.140905
+BATCH,3+2+2+1,8,Bruck,6,40.079065
+BATCH,3+2+2+1,8,Leader,6,37.143467
+BATCH,3+2+2+1,8,Bruck,7,39.796473
+BATCH,3+2+2+1,8,Leader,7,37.099026
+BATCH,3+2+2+1,8,MPI,7,51.976496
+SUMMARY,3+2+2+1,8,Setup,1136.545092,1122.541726,1171.117648
+SUMMARY,3+2+2+1,8,Bruck,39.973408,39.815212,40.115505
+SUMMARY,3+2+2+1,8,Leader,36.954677,36.305713,37.121247
+SUMMARY,3+2+2+1,8,MPI,51.992405,51.974306,52.026732
+BATCH,3+2+2+1,1024,Setup,1,1084.921882
+BATCH,3+2+2+1,1024,Setup,2,1073.831692
+BATCH,3+2+2+1,1024,Setup,3,1075.614244
+BATCH,3+2+2+1,1024,Setup,4,1054.566354
+BATCH,3+2+2+1,1024,Setup,5,1068.605110
+BATCH,3+2+2+1,1024,Setup,6,1068.411395
+BATCH,3+2+2+1,1024,Setup,7,1072.429121
+VERIFIED,3+2+2+1,1024
+BATCH,3+2+2+1,1024,Bruck,1,53.755084
+BATCH,3+2+2+1,1024,Leader,1,54.592526
+BATCH,3+2+2+1,1024,MPI,1,68.707187
+BATCH,3+2+2+1,1024,Leader,2,54.185787
+BATCH,3+2+2+1,1024,MPI,2,69.099106
+BATCH,3+2+2+1,1024,Bruck,2,55.278927
+BATCH,3+2+2+1,1024,MPI,3,68.937642
+BATCH,3+2+2+1,1024,Bruck,3,53.837040
+BATCH,3+2+2+1,1024,Leader,3,54.294705
+BATCH,3+2+2+1,1024,Bruck,4,54.673430
+BATCH,3+2+2+1,1024,Leader,4,54.964060
+BATCH,3+2+2+1,1024,MPI,4,69.413014
+BATCH,3+2+2+1,1024,Leader,5,54.122433
+BATCH,3+2+2+1,1024,MPI,5,68.936426
+BATCH,3+2+2+1,1024,Bruck,5,54.816000
+BATCH,3+2+2+1,1024,MPI,6,69.033870
+BATCH,3+2+2+1,1024,Bruck,6,53.657603
+BATCH,3+2+2+1,1024,Leader,6,55.199567
+BATCH,3+2+2+1,1024,Bruck,7,54.360975
+BATCH,3+2+2+1,1024,Leader,7,54.664986
+BATCH,3+2+2+1,1024,MPI,7,68.620931
+SUMMARY,3+2+2+1,1024,Setup,1072.429121,1068.508253,1074.722968
+SUMMARY,3+2+2+1,1024,Bruck,54.360975,53.796062,54.744715
+SUMMARY,3+2+2+1,1024,Leader,54.592526,54.240246,54.814523
+SUMMARY,3+2+2+1,1024,MPI,68.937642,68.821806,69.066488
+BATCH,3+2+2+1,16384,Setup,1,1114.163548
+BATCH,3+2+2+1,16384,Setup,2,1073.464751
+BATCH,3+2+2+1,16384,Setup,3,1067.031175
+BATCH,3+2+2+1,16384,Setup,4,1079.937443
+BATCH,3+2+2+1,16384,Setup,5,1078.277826
+BATCH,3+2+2+1,16384,Setup,6,1074.468717
+BATCH,3+2+2+1,16384,Setup,7,1080.736518
+VERIFIED,3+2+2+1,16384
+BATCH,3+2+2+1,16384,Bruck,1,232.727353
+BATCH,3+2+2+1,16384,Leader,1,306.625240
+BATCH,3+2+2+1,16384,MPI,1,168.318838
+BATCH,3+2+2+1,16384,Leader,2,303.289279
+BATCH,3+2+2+1,16384,MPI,2,178.351663
+BATCH,3+2+2+1,16384,Bruck,2,247.085411
+BATCH,3+2+2+1,16384,MPI,3,169.692947
+BATCH,3+2+2+1,16384,Bruck,3,247.248115
+BATCH,3+2+2+1,16384,Leader,3,299.317341
+BATCH,3+2+2+1,16384,Bruck,4,233.016813
+BATCH,3+2+2+1,16384,Leader,4,297.700519
+BATCH,3+2+2+1,16384,MPI,4,162.348462
+BATCH,3+2+2+1,16384,Leader,5,296.057047
+BATCH,3+2+2+1,16384,MPI,5,158.823140
+BATCH,3+2+2+1,16384,Bruck,5,251.577990
+BATCH,3+2+2+1,16384,MPI,6,169.518685
+BATCH,3+2+2+1,16384,Bruck,6,247.299183
+BATCH,3+2+2+1,16384,Leader,6,298.591897
+BATCH,3+2+2+1,16384,Bruck,7,248.406600
+BATCH,3+2+2+1,16384,Leader,7,296.351479
+BATCH,3+2+2+1,16384,MPI,7,186.942700
+SUMMARY,3+2+2+1,16384,Setup,1078.277826,1073.966734,1080.336981
+SUMMARY,3+2+2+1,16384,Bruck,247.248115,240.051112,247.852892
+SUMMARY,3+2+2+1,16384,Leader,298.591897,297.025999,301.303310
+SUMMARY,3+2+2+1,16384,MPI,169.518685,165.333650,174.022305
+LAYOUT,3+3+1+1,8,3+3+1+1
+PLACEMENT,3+3+1+1,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,3+3+1+1,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,3+3+1+1,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,3+3+1+1,3,4,1,0,compute02.local,0,"0"
+PLACEMENT,3+3+1+1,4,5,1,1,compute02.local,1,"1"
+PLACEMENT,3+3+1+1,5,6,1,2,compute02.local,2,"2"
+PLACEMENT,3+3+1+1,6,8,2,0,compute03.local,0,"0"
+PLACEMENT,3+3+1+1,7,12,3,0,compute04.local,0,"0"
+BATCH,3+3+1+1,8,Setup,1,1174.155623
+BATCH,3+3+1+1,8,Setup,2,1180.825755
+BATCH,3+3+1+1,8,Setup,3,1103.432849
+BATCH,3+3+1+1,8,Setup,4,1145.614311
+BATCH,3+3+1+1,8,Setup,5,1092.078164
+BATCH,3+3+1+1,8,Setup,6,1078.387722
+BATCH,3+3+1+1,8,Setup,7,1094.926149
+VERIFIED,3+3+1+1,8
+BATCH,3+3+1+1,8,Bruck,1,47.106383
+BATCH,3+3+1+1,8,Leader,1,35.897607
+BATCH,3+3+1+1,8,MPI,1,56.569459
+BATCH,3+3+1+1,8,Leader,2,35.958538
+BATCH,3+3+1+1,8,MPI,2,56.764727
+BATCH,3+3+1+1,8,Bruck,2,49.404487
+BATCH,3+3+1+1,8,MPI,3,53.022344
+BATCH,3+3+1+1,8,Bruck,3,49.947942
+BATCH,3+3+1+1,8,Leader,3,36.521588
+BATCH,3+3+1+1,8,Bruck,4,49.761442
+BATCH,3+3+1+1,8,Leader,4,36.342921
+BATCH,3+3+1+1,8,MPI,4,52.803861
+BATCH,3+3+1+1,8,Leader,5,36.383510
+BATCH,3+3+1+1,8,MPI,5,53.031165
+BATCH,3+3+1+1,8,Bruck,5,50.053507
+BATCH,3+3+1+1,8,MPI,6,53.175684
+BATCH,3+3+1+1,8,Bruck,6,49.822098
+BATCH,3+3+1+1,8,Leader,6,36.290523
+BATCH,3+3+1+1,8,Bruck,7,49.949314
+BATCH,3+3+1+1,8,Leader,7,36.331935
+BATCH,3+3+1+1,8,MPI,7,53.080434
+SUMMARY,3+3+1+1,8,Setup,1103.432849,1093.502156,1159.884967
+SUMMARY,3+3+1+1,8,Bruck,49.822098,49.582965,49.948628
+SUMMARY,3+3+1+1,8,Leader,36.331935,36.124530,36.363215
+SUMMARY,3+3+1+1,8,MPI,53.080434,53.026754,54.872571
+BATCH,3+3+1+1,1024,Setup,1,1087.283716
+BATCH,3+3+1+1,1024,Setup,2,1050.557941
+BATCH,3+3+1+1,1024,Setup,3,1066.571102
+BATCH,3+3+1+1,1024,Setup,4,1063.296571
+BATCH,3+3+1+1,1024,Setup,5,1081.742346
+BATCH,3+3+1+1,1024,Setup,6,1064.075157
+BATCH,3+3+1+1,1024,Setup,7,1068.100333
+VERIFIED,3+3+1+1,1024
+BATCH,3+3+1+1,1024,Bruck,1,63.963138
+BATCH,3+3+1+1,1024,Leader,1,56.552876
+BATCH,3+3+1+1,1024,MPI,1,70.506649
+BATCH,3+3+1+1,1024,Leader,2,56.168955
+BATCH,3+3+1+1,1024,MPI,2,70.752133
+BATCH,3+3+1+1,1024,Bruck,2,63.105833
+BATCH,3+3+1+1,1024,MPI,3,69.568798
+BATCH,3+3+1+1,1024,Bruck,3,63.590575
+BATCH,3+3+1+1,1024,Leader,3,56.175865
+BATCH,3+3+1+1,1024,Bruck,4,63.782612
+BATCH,3+3+1+1,1024,Leader,4,56.196226
+BATCH,3+3+1+1,1024,MPI,4,70.864638
+BATCH,3+3+1+1,1024,Leader,5,56.520695
+BATCH,3+3+1+1,1024,MPI,5,70.733441
+BATCH,3+3+1+1,1024,Bruck,5,62.970905
+BATCH,3+3+1+1,1024,MPI,6,70.154844
+BATCH,3+3+1+1,1024,Bruck,6,63.623855
+BATCH,3+3+1+1,1024,Leader,6,56.612618
+BATCH,3+3+1+1,1024,Bruck,7,63.617580
+BATCH,3+3+1+1,1024,Leader,7,56.264902
+BATCH,3+3+1+1,1024,MPI,7,73.477618
+SUMMARY,3+3+1+1,1024,Setup,1066.571102,1063.685864,1074.921340
+SUMMARY,3+3+1+1,1024,Bruck,63.617580,63.348204,63.703233
+SUMMARY,3+3+1+1,1024,Leader,56.264902,56.186046,56.536785
+SUMMARY,3+3+1+1,1024,MPI,70.733441,70.330746,70.808385
+BATCH,3+3+1+1,16384,Setup,1,1128.129661
+BATCH,3+3+1+1,16384,Setup,2,1102.412120
+BATCH,3+3+1+1,16384,Setup,3,1095.479354
+BATCH,3+3+1+1,16384,Setup,4,1093.164086
+BATCH,3+3+1+1,16384,Setup,5,1079.374924
+BATCH,3+3+1+1,16384,Setup,6,1085.270196
+BATCH,3+3+1+1,16384,Setup,7,1080.580056
+VERIFIED,3+3+1+1,16384
+BATCH,3+3+1+1,16384,Bruck,1,274.852429
+BATCH,3+3+1+1,16384,Leader,1,278.641719
+BATCH,3+3+1+1,16384,MPI,1,227.661913
+BATCH,3+3+1+1,16384,Leader,2,279.096469
+BATCH,3+3+1+1,16384,MPI,2,224.930305
+BATCH,3+3+1+1,16384,Bruck,2,274.183605
+BATCH,3+3+1+1,16384,MPI,3,235.501405
+BATCH,3+3+1+1,16384,Bruck,3,274.109524
+BATCH,3+3+1+1,16384,Leader,3,280.716307
+BATCH,3+3+1+1,16384,Bruck,4,266.026026
+BATCH,3+3+1+1,16384,Leader,4,276.456740
+BATCH,3+3+1+1,16384,MPI,4,228.184918
+BATCH,3+3+1+1,16384,Leader,5,276.783003
+BATCH,3+3+1+1,16384,MPI,5,227.780646
+BATCH,3+3+1+1,16384,Bruck,5,273.033857
+BATCH,3+3+1+1,16384,MPI,6,225.624837
+BATCH,3+3+1+1,16384,Bruck,6,260.216426
+BATCH,3+3+1+1,16384,Leader,6,277.592493
+BATCH,3+3+1+1,16384,Bruck,7,267.351625
+BATCH,3+3+1+1,16384,Leader,7,279.738031
+BATCH,3+3+1+1,16384,MPI,7,228.368266
+SUMMARY,3+3+1+1,16384,Setup,1093.164086,1082.925126,1098.945737
+SUMMARY,3+3+1+1,16384,Bruck,273.033857,266.688826,274.146564
+SUMMARY,3+3+1+1,16384,Leader,278.641719,277.187748,279.417250
+SUMMARY,3+3+1+1,16384,MPI,227.780646,226.643375,228.276592
+LAYOUT,4+2+1+1,8,4+2+1+1
+PLACEMENT,4+2+1+1,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,4+2+1+1,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,4+2+1+1,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,4+2+1+1,3,3,0,3,compute01.local,3,"3"
+PLACEMENT,4+2+1+1,4,4,1,0,compute02.local,0,"0"
+PLACEMENT,4+2+1+1,5,5,1,1,compute02.local,1,"1"
+PLACEMENT,4+2+1+1,6,8,2,0,compute03.local,0,"0"
+PLACEMENT,4+2+1+1,7,12,3,0,compute04.local,0,"0"
+BATCH,4+2+1+1,8,Setup,1,1144.036651
+BATCH,4+2+1+1,8,Setup,2,902.328640
+BATCH,4+2+1+1,8,Setup,3,874.802470
+BATCH,4+2+1+1,8,Setup,4,896.379352
+BATCH,4+2+1+1,8,Setup,5,890.227035
+BATCH,4+2+1+1,8,Setup,6,908.754766
+BATCH,4+2+1+1,8,Setup,7,875.748694
+VERIFIED,4+2+1+1,8
+BATCH,4+2+1+1,8,Bruck,1,42.554127
+BATCH,4+2+1+1,8,Leader,1,35.335626
+BATCH,4+2+1+1,8,MPI,1,35.272952
+BATCH,4+2+1+1,8,Leader,2,35.409922
+BATCH,4+2+1+1,8,MPI,2,35.179187
+BATCH,4+2+1+1,8,Bruck,2,42.833466
+BATCH,4+2+1+1,8,MPI,3,35.195801
+BATCH,4+2+1+1,8,Bruck,3,43.061636
+BATCH,4+2+1+1,8,Leader,3,35.100188
+BATCH,4+2+1+1,8,Bruck,4,42.826416
+BATCH,4+2+1+1,8,Leader,4,35.255184
+BATCH,4+2+1+1,8,MPI,4,35.143899
+BATCH,4+2+1+1,8,Leader,5,35.138223
+BATCH,4+2+1+1,8,MPI,5,35.298651
+BATCH,4+2+1+1,8,Bruck,5,44.411303
+BATCH,4+2+1+1,8,MPI,6,35.194129
+BATCH,4+2+1+1,8,Bruck,6,44.583006
+BATCH,4+2+1+1,8,Leader,6,35.417095
+BATCH,4+2+1+1,8,Bruck,7,44.282196
+BATCH,4+2+1+1,8,Leader,7,35.175866
+BATCH,4+2+1+1,8,MPI,7,35.353974
+SUMMARY,4+2+1+1,8,Setup,896.379352,882.987864,905.541703
+SUMMARY,4+2+1+1,8,Bruck,43.061636,42.829941,44.346750
+SUMMARY,4+2+1+1,8,Leader,35.255184,35.157044,35.372774
+SUMMARY,4+2+1+1,8,MPI,35.195801,35.186658,35.285802
+BATCH,4+2+1+1,1024,Setup,1,914.216042
+BATCH,4+2+1+1,1024,Setup,2,892.801210
+BATCH,4+2+1+1,1024,Setup,3,902.809203
+BATCH,4+2+1+1,1024,Setup,4,898.435712
+BATCH,4+2+1+1,1024,Setup,5,878.788531
+BATCH,4+2+1+1,1024,Setup,6,865.044072
+BATCH,4+2+1+1,1024,Setup,7,885.179266
+VERIFIED,4+2+1+1,1024
+BATCH,4+2+1+1,1024,Bruck,1,63.803444
+BATCH,4+2+1+1,1024,Leader,1,55.605303
+BATCH,4+2+1+1,1024,MPI,1,47.870167
+BATCH,4+2+1+1,1024,Leader,2,54.847166
+BATCH,4+2+1+1,1024,MPI,2,47.781257
+BATCH,4+2+1+1,1024,Bruck,2,62.082410
+BATCH,4+2+1+1,1024,MPI,3,47.639158
+BATCH,4+2+1+1,1024,Bruck,3,62.547034
+BATCH,4+2+1+1,1024,Leader,3,56.355638
+BATCH,4+2+1+1,1024,Bruck,4,63.489243
+BATCH,4+2+1+1,1024,Leader,4,55.210555
+BATCH,4+2+1+1,1024,MPI,4,47.446370
+BATCH,4+2+1+1,1024,Leader,5,54.520246
+BATCH,4+2+1+1,1024,MPI,5,47.811508
+BATCH,4+2+1+1,1024,Bruck,5,62.898271
+BATCH,4+2+1+1,1024,MPI,6,47.821222
+BATCH,4+2+1+1,1024,Bruck,6,63.245242
+BATCH,4+2+1+1,1024,Leader,6,55.917663
+BATCH,4+2+1+1,1024,Bruck,7,63.480126
+BATCH,4+2+1+1,1024,Leader,7,56.080759
+BATCH,4+2+1+1,1024,MPI,7,47.826365
+SUMMARY,4+2+1+1,1024,Setup,892.801210,881.983899,900.622457
+SUMMARY,4+2+1+1,1024,Bruck,63.245242,62.722652,63.484685
+SUMMARY,4+2+1+1,1024,Leader,55.605303,55.028860,55.999211
+SUMMARY,4+2+1+1,1024,MPI,47.811508,47.710207,47.823793
+BATCH,4+2+1+1,16384,Setup,1,915.262848
+BATCH,4+2+1+1,16384,Setup,2,892.097130
+BATCH,4+2+1+1,16384,Setup,3,877.616927
+BATCH,4+2+1+1,16384,Setup,4,893.812627
+BATCH,4+2+1+1,16384,Setup,5,873.317942
+BATCH,4+2+1+1,16384,Setup,6,882.659107
+BATCH,4+2+1+1,16384,Setup,7,878.961757
+VERIFIED,4+2+1+1,16384
+BATCH,4+2+1+1,16384,Bruck,1,311.107686
+BATCH,4+2+1+1,16384,Leader,1,328.742053
+BATCH,4+2+1+1,16384,MPI,1,214.143550
+BATCH,4+2+1+1,16384,Leader,2,325.645456
+BATCH,4+2+1+1,16384,MPI,2,213.739265
+BATCH,4+2+1+1,16384,Bruck,2,294.241169
+BATCH,4+2+1+1,16384,MPI,3,217.099549
+BATCH,4+2+1+1,16384,Bruck,3,293.921838
+BATCH,4+2+1+1,16384,Leader,3,366.116675
+BATCH,4+2+1+1,16384,Bruck,4,292.726101
+BATCH,4+2+1+1,16384,Leader,4,326.272430
+BATCH,4+2+1+1,16384,MPI,4,215.440826
+BATCH,4+2+1+1,16384,Leader,5,344.915608
+BATCH,4+2+1+1,16384,MPI,5,214.700665
+BATCH,4+2+1+1,16384,Bruck,5,308.443563
+BATCH,4+2+1+1,16384,MPI,6,213.446468
+BATCH,4+2+1+1,16384,Bruck,6,294.623028
+BATCH,4+2+1+1,16384,Leader,6,365.158614
+BATCH,4+2+1+1,16384,Bruck,7,300.242865
+BATCH,4+2+1+1,16384,Leader,7,368.932001
+BATCH,4+2+1+1,16384,MPI,7,221.707754
+SUMMARY,4+2+1+1,16384,Setup,882.659107,878.289342,892.954879
+SUMMARY,4+2+1+1,16384,Bruck,294.623028,294.081504,304.343214
+SUMMARY,4+2+1+1,16384,Leader,344.915608,327.507242,365.637644
+SUMMARY,4+2+1+1,16384,MPI,214.700665,213.941407,216.270188
+UNEVEN_COMPLETE

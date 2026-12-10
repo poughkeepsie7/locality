@@ -26,6 +26,12 @@ EXPERIMENTS = (
         "36034.master.local.netcliffs.log",)),
     ("figures-uneven-diagnostic", "analyze_uneven_diagnostic.py", (), (
         "36038.master.local.uneven-diag.log",)),
+    ("figures-uneven-ib0", "plot_uneven.py", (), (
+        "36042.master.local.log", "36043.master.local.log", "36044.master.local.log")),
+    ("figures-uneven-transport", "compare_uneven_transport.py", (
+        "--baseline", REPRO / "35660.master.local.log", REPRO / "35661.master.local.log",
+        REPRO / "35662.master.local.log", "--ib0"), (
+        "36042.master.local.log", "36043.master.local.log", "36044.master.local.log")),
 )
 
 
@@ -40,6 +46,7 @@ def read_csv(path):
 
 def main():
     run(REPRO / "test_uneven_diagnostic.py")
+    run(REPRO / "test_uneven_transport.py")
     tables = 0
     with tempfile.TemporaryDirectory(prefix="locality-validation-") as scratch:
         for directory, script, flags, logs in EXPERIMENTS:
@@ -55,7 +62,7 @@ def main():
                     raise ValueError(f"{directory}/{name}: regenerated CSV differs")
                 tables += 1
             print(f"PASS {directory}: {len(saved)} CSV tables match", flush=True)
-    print(f"PASS: six validator tests and {len(EXPERIMENTS)} saved datasets; "
+    print(f"PASS: eleven validator tests and {len(EXPERIMENTS)} saved datasets; "
           f"{tables} CSV tables match. No new MPI measurements were collected.")
 
 

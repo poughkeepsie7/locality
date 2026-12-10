@@ -79,6 +79,22 @@ def read_job(path):
     return samples, layouts, config, hosts, exclusive, hashes
 
 
+def read_transport(path):
+    """Legacy saved jobs used automatic TCP and the original 64 KiB limits."""
+    rows = [row for row in csv.reader(path.read_text().splitlines())
+            if row and row[0] == "UNEVEN_TRANSPORT"]
+    if not rows:
+        return ("tcp", "auto", "65536", "65536", "ob1"), False
+    if len(rows) != 1 or len(rows[0]) != 6:
+        raise ValueError(f"{path}: missing or duplicate transport fields")
+    _, protocol, interface, eager, rendezvous, pml = rows[0]
+    if protocol != "tcp" or not re.fullmatch(r"[a-zA-Z0-9_.:-]+", interface):
+        raise ValueError(f"{path}: invalid TCP transport")
+    if int(eager) <= 0 or int(rendezvous) < 0 or pml != "ob1":
+        raise ValueError(f"{path}: invalid transport limits or PML")
+    return (protocol, interface, eager, rendezvous, pml), True
+
+
 def summarize(values):
     q1, q3 = np.percentile(values, [25, 75])
     return median(values), float(q1), float(q3)
@@ -88,14 +104,19 @@ def plot_jobs(paths, output):
     timings, per_job, speedups = defaultdict(list), defaultdict(list), defaultdict(list)
     raw, job_rows = [], []
     reference = None
+    transport_rows = []
+    explicit_transport = False
     for path in paths:
         samples, layouts, config, hosts, exclusive, hashes = read_job(path)
         timed = tuple(layout for layout in layouts if any(key[0] == layout for key in samples))
-        signature = (timed, config, hosts, hashes)
+        transport, recorded = read_transport(path)
+        explicit_transport |= recorded
+        signature = (timed, config, hosts, hashes, transport)
         if reference is not None and signature != reference:
-            raise ValueError(f"{path}: layouts, settings, hosts, or source hashes differ between jobs")
+            raise ValueError(f"{path}: layouts, settings, hosts, source hashes, or TCP transports differ between jobs")
         reference = signature
         job = path.stem
+        transport_rows.append((job, *transport))
         job_rows.append((job, "+".join(hosts), exclusive, *config,
                          hashes.get("measure_uneven.cpp", ""), hashes.get("uneven_allgather.c", "")))
         for (layout, payload, method, batch), value in samples.items():
@@ -155,7 +176,8 @@ def plot_jobs(paths, output):
         handles, labels = axes[0, 0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.94), ncol=3, frameon=False)
         allocation_label = "allocation" if len(paths) == 1 else "allocations"
-        fig.suptitle(f"Uneven-rank Allgather across {len(paths)} {allocation_label}", fontsize=16)
+        transport_label = f" · TCP {transport[1]}" if explicit_transport else ""
+        fig.suptitle(f"Uneven-rank Allgather across {len(paths)} {allocation_label}{transport_label}", fontsize=16)
         caption = "Latency axes use log scales. Whiskers show batch quartiles; dots show allocation medians."
         if kind == "speedup":
             caption = "Ratios pair methods within each allocation and batch; shading shows batch quartiles."
@@ -177,15 +199,23 @@ def plot_jobs(paths, output):
     write_csv(output / "uneven_jobs.csv",
               ("job", "hosts", "exclusive", "iterations", "warmups", "batches", "driver_sha256", "collective_sha256"), job_rows)
 
+    if explicit_transport:
+        write_csv(output / "uneven_transport.csv",
+                  ("job", "protocol", "interface", "eager_bytes", "rendezvous_fragment_bytes", "pml"), transport_rows)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("logs", type=Path, nargs="+")
-    parser.add_argument("--output", type=Path, default=Path(__file__).parent / "figures-uneven")
+    parser.add_argument("--output", type=Path, help="Defaults to a separate directory for explicitly recorded transports")
     args = parser.parse_args()
     if len({path.stem for path in args.logs}) != len(args.logs):
         parser.error("Each allocation may only be supplied once")
     try:
+        transport, recorded = read_transport(args.logs[0])
+        if args.output is None:
+            suffix = f"-{transport[1]}" if recorded else ""
+            args.output = Path(__file__).parent / f"figures-uneven{suffix}"
         plot_jobs(args.logs, args.output)
     except (OSError, ValueError, KeyError) as error:
         parser.error(str(error))

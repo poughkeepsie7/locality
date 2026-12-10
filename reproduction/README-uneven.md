@@ -5,6 +5,8 @@ correctness checks, saved evidence, and commands to repeat both experiments.
 
 The extension uses a count-specific context from `src/collective/uneven_allgather.h` for up to four shared-memory nodes. It assigns node IDs in order of the lowest active communicator rank on each node. Radix-3 Bruck starts with a node-local allgather, exchanges with node offsets 1 and 2 in round one, and exchanges with offset 3 in round two when there are four nodes. Each endpoint assigns the exchange index modulo its own node size. After each round, an in-place local `MPI_Allgatherv` shares exactly the newly received elements. The single-leader baseline uses a local gather, a leaders' `MPI_Allgatherv`, and a local broadcast. Both methods restore active communicator rank order before returning.
 
+**Current launcher:** TCP is restricted to `ib0` by default, with the original 64 KiB eager limit. See the [transport correction and separate validation results](README-uneven-ib0.md). The historical results below used automatic TCP selection and remain unchanged.
+
 From the cluster checkout, submit the separate benchmark with the university PBS wrapper.
 
 ```bash
@@ -42,7 +44,7 @@ python reproduction/plot_uneven.py \
   reproduction/runs/THIRD_JOB_ID.log
 ```
 
-The default output directory is `reproduction/figures-uneven/`. `uneven-latency.png` and `.pdf` compare algorithms within the 8-rank and 12-rank groups. Bars show pooled batch medians, whiskers show batch quartiles, and dots show each allocation's median. `uneven-speedup.png` and `.pdf` show ratios paired within each allocation, layout, payload, and batch. Values greater than one favor radix-3 Bruck. Both figures have separate panels for the three payload sizes.
+Historical logs default to `reproduction/figures-uneven/`; new ib0 logs default to `reproduction/figures-uneven-ib0/`. Explicit transport metadata prevents pooling different interface settings. `uneven-latency.png` and `.pdf` compare algorithms within the 8-rank and 12-rank groups. Bars show pooled batch medians, whiskers show batch quartiles, and dots show each allocation's median. `uneven-speedup.png` and `.pdf` show ratios paired within each allocation, layout, payload, and batch. Values greater than one favor radix-3 Bruck. Both figures have separate panels for the three payload sizes.
 
 The CSVs retain individual batches, aggregate medians and quartiles, per-allocation medians, paired speedups, and job metadata. Setup samples are included as a separate method in the CSVs. Three allocations provide 21 batches per layout, payload, and method. Those batches represent three independent allocation runs. The plotter also supports the original two-layout dataset, and rejects incomplete logs, duplicate job IDs, or mismatched layout sets, iteration settings, source hashes, and hosts.
 

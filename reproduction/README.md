@@ -35,7 +35,23 @@ For the uneven-rank extension, run:
 python reproduction/plot_uneven.py reproduction/356{60,61,62}.master.local.log
 ```
 
-See [README-uneven.md](README-uneven.md) for the extension's layouts, correctness checks, measurements, and cluster submission instructions.
+The command above regenerates the **original automatic-TCP extension baseline**. The current extension launcher restricts TCP to `ib0` and keeps the original 64 KiB eager limit. Its independently validated results are saved separately:
+
+| Dataset | Saved inputs | Output directory |
+| --- | --- | --- |
+| Original extension baseline, automatic TCP | Jobs 35660, 35661, 35662 | `figures-uneven/` |
+| Corrected extension, TCP over ib0 | Jobs 36042, 36043, 36044 | `figures-uneven-ib0/` |
+| Historical baseline versus corrected extension | Both sets above | `figures-uneven-transport/` |
+
+Regenerate the corrected extension graphs with:
+
+```bash
+python reproduction/plot_uneven.py reproduction/360{42,43,44}.master.local.log
+```
+
+The plotter records the interface in the new outputs and rejects pooling different transports. The four-node, four-process message-size reproduction remains in `figures-size/` with its original measurements.
+
+See [README-uneven.md](README-uneven.md) for layouts and benchmark details, and the [ib0 correction guide](README-uneven-ib0.md) for the measured improvement, before/after plotting command, cluster submissions, and instructions to rerun the automatic-TCP baseline.
 
 ## Collect measurements
 
@@ -70,4 +86,4 @@ Further controls identify unrestricted TCP selection across 1 Gb/s Ethernet and 
 
 Working logs remain ignored under `reproduction/runs/`. Copy only the selected complete job-wide logs into `reproduction/`, then pass those explicit logs to the appropriate plotter. Keep unrelated allocations and transport controls separate. Files directly under `reproduction/` with a `.log` suffix can be committed without changing the ignore rules.
 
-For the separate investigation of the uneven extension's 16 KiB slowdown, see the [cause-only diagnostic](README-uneven-diagnostic.md). The extension algorithm and its saved benchmark settings are unchanged.
+For the separate investigation of the uneven extension's 16 KiB slowdown, see the [cause-only diagnostic](README-uneven-diagnostic.md). The diagnostic and historical results are preserved. The current extension launcher uses the separately validated [ib0 correction](README-uneven-ib0.md); the extension algorithm is unchanged.

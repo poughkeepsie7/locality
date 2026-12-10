@@ -19,20 +19,23 @@ python -m pip install numpy matplotlib
 python reproduction/verify_saved_results.py
 ```
 
-The final command runs the six existing diagnostic-validator unit tests,
-validates all eight saved datasets below, regenerates their figures and tables
+The final command runs six diagnostic-validator tests and five transport-metadata tests,
+validates all ten saved datasets (including the ib0 correction and before/after comparison), regenerates their figures and tables
 in a temporary directory, and compares every generated CSV cell with the
 committed tables. It exits nonzero on a failed test, rejected log, or differing
 table. Temporary outputs are removed automatically; saved results are preserved.
 No MPI runtime or cluster allocation is needed for this check.
 
-The unit tests accept a complete synthetic diagnostic log and reject an
+The six diagnostic tests accept a complete synthetic diagnostic log and reject an
 incomplete log, a missing batch, a duplicate batch, an incorrect interface, and
 an incorrect node-block size. Run them alone with:
 
 ```bash
 python reproduction/test_uneven_diagnostic.py
+python reproduction/test_uneven_transport.py
 ```
+
+The five transport tests check legacy metadata, explicit ib0 metadata, duplicate or invalid settings, and rejection of pooled automatic/ib0 measurements.
 
 This local check verifies the saved evidence and analysis. To repeat the MPI
 correctness and performance experiments on hardware, use the cluster procedures
@@ -51,9 +54,11 @@ below. Those correctness checks execute inside each benchmark before timing.
 | Raw network intervention: automatic, Ethernet-only, IPoIB-only, explicit interface rankings | [network_progress.pbs](network_progress.pbs) | [36033](36033.master.local.network.log): eight controls, 24,576 call records, two passes | [Network controls](README-progress.md) |
 | Four-node validation of automatic TCP versus ib0-only on the reproduction's collective placement | [network_cliffs.pbs](network_cliffs.pbs) | [36034](36034.master.local.netcliffs.log): eight completed controls, two passes | [Four-node validation](README-progress.md) |
 | Extension Table I: interface/eager interventions with shuffled layout/size order and reversed control order | [measure_uneven_diagnostic.cpp](measure_uneven_diagnostic.cpp), [uneven_diagnostic.pbs](uneven_diagnostic.pbs) | [36038](36038.master.local.uneven-diag.log): eight control completions, 1,472 correctness cases, 13,248 timing batches, two passes | [Uneven diagnostic guide](README-uneven-diagnostic.md) |
+| Extension transport correction: default ib0 with the original 64 KiB eager limit, unchanged collective/driver | [measure_uneven.pbs](measure_uneven.pbs), [plot_uneven.py](plot_uneven.py) | Jobs [36042](36042.master.local.log), [36043](36043.master.local.log), [36044](36044.master.local.log): 108 correctness cases and 2,016 batches including setup across three exclusive allocations; separate `figures-uneven-ib0/` outputs | [ib0 correction guide](README-uneven-ib0.md) |
+| Historical versus ib0 extension comparison, matching source/hosts/layouts/timing settings | [compare_uneven_transport.py](compare_uneven_transport.py) | Original jobs 35660–35662 versus ib0 jobs 36042–36044; separate `figures-uneven-transport/` outputs; ratios of pooled cohort medians | [Comparison and limitations](README-uneven-ib0.md) |
 
-The eight locally validated datasets are the two main sweeps and six timing
-diagnostics. The syscall traces are separate structural evidence; the CSV
+The ten locally validated datasets are the two historical main sweeps, six timing
+diagnostics, the three-allocation ib0 extension validation, and its historical before/after comparison. The syscall traces are separate structural evidence; the CSV
 check does not interpret their socket sequences or use trace durations as
 unbiased performance measurements.
 
@@ -93,7 +98,7 @@ bash reproduction/submit.sh 4size 4size 4size
 ```
 
 Record each full job ID and wait for all three complete logs. Collect three
-extension allocations separately:
+extension allocations separately (the current launcher uses ib0; see the [transport correction](README-uneven-ib0.md) to repeat the historical automatic-TCP baseline):
 
 ```bash
 for repeat in 1 2 3; do
@@ -123,8 +128,8 @@ python reproduction/plot_uneven.py \
   reproduction/runs/EXT_JOB_3.log
 ```
 
-The output directories are `figures-size/` and `figures-uneven/` under
-`reproduction/`; either command accepts `--output PATH`. The detailed guides
+The output directories are `figures-size/` and, for historical logs, `figures-uneven/` under
+`reproduction/`. New ib0 extension logs default to `figures-uneven-ib0/`; either command accepts `--output PATH`. The detailed guides
 describe timing counts, paired speedups, and allocation metadata. Figure 2 in
 the report selects the 16 KiB rows from the full extension dataset.
 
@@ -189,3 +194,7 @@ failure, and the completed timing phase of job 36028 is validated separately
 from its failed optional tracing phase. Neither is counted as a successful
 end-to-end trace. Keep failed jobs and transport interventions separate from
 the saved baseline datasets when retaining new results.
+
+## Validate the ib0 transport correction
+
+The launcher now defaults to ib0 with the original 64 KiB eager limit. Jobs 36042, 36043, and 36044 validate this setting in three exclusive allocations. See [the correction guide](README-uneven-ib0.md) for the completed coverage, results, automatic-TCP override, and comparison limitations. The saved-evidence command above checks the separate `figures-uneven-ib0/` and `figures-uneven-transport/` CSVs as well as every historical dataset. The extension implementation and original driver remain unchanged.
