@@ -1,5 +1,8 @@
 # Locality-aware Allgather reproduction
 
+See the [reproducibility and test guide](README-validation.md) for the report's
+claim-to-evidence map and a single command to validate the saved experiments.
+
 The reproduction is the message-size performance graph measured on **four nodes with four MPI processes per node** (16 ranks total). The extension is the **uneven-rank-per-node Allgather** experiment, documented in [README-uneven.md](README-uneven.md).
 
 ## Saved graph and data

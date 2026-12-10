@@ -34,6 +34,10 @@ Performance depends on both layout and payload. At 16 KiB per rank, MPI_Allgathe
 
 ## Regenerate the figures
 
+For a claim-by-claim map of the report's experiments, cluster rerun commands,
+correctness checks, and a single command to validate all saved timing datasets,
+see the [reproducibility and test guide](reproduction/README-validation.md).
+
 Run from the repository root in Bash on Linux or WSL. Plotting requires Python 3, NumPy, and Matplotlib; an MPI installation or cluster allocation is unnecessary when using the saved logs.
 
 ```bash

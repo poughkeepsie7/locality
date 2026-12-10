@@ -1,4 +1,7 @@
-# Uneven ranks per node reproduction
+# Uneven ranks per node extension
+
+See the [reproducibility and test guide](README-validation.md) for all claimed
+correctness checks, saved evidence, and commands to repeat both experiments.
 
 The extension uses a count-specific context from `src/collective/uneven_allgather.h` for up to four shared-memory nodes. It assigns node IDs in order of the lowest active communicator rank on each node. Radix-3 Bruck starts with a node-local allgather, exchanges with node offsets 1 and 2 in round one, and exchanges with offset 3 in round two when there are four nodes. Each endpoint assigns the exchange index modulo its own node size. After each round, an in-place local `MPI_Allgatherv` shares exactly the newly received elements. The single-leader baseline uses a local gather, a leaders' `MPI_Allgatherv`, and a local broadcast. Both methods restore active communicator rank order before returning.
 
