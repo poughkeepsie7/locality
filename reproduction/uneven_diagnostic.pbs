@@ -1,0 +1,51 @@
+#!/bin/bash
+#PBS -N bt135_uneven_diag
+#PBS -l select=1:ncpus=4:mpiprocs=4:host=compute01+1:ncpus=4:mpiprocs=4:host=compute02+1:ncpus=4:mpiprocs=4:host=compute03+1:ncpus=4:mpiprocs=4:host=compute04
+#PBS -l place=scatter:excl
+#PBS -l walltime=00:50:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024135/locality/reproduction/
+set -euo pipefail
+cd /home/student4/BT2024135/locality
+mkdir -p reproduction/runs
+exec > "reproduction/runs/${PBS_JOBID}.uneven-diag.log" 2>&1
+module purge
+module load mpi/openmpi-2.1.1
+build="$PWD/reproduction/runs/${PBS_JOBID}.uneven-diag"
+mkdir -p "$build"
+cp reproduction/measure_uneven{,_diagnostic}.cpp reproduction/uneven_diagnostic.pbs "$build/"
+cp src/collective/uneven_allgather.{c,h} "$build/"
+echo "Job $PBS_JOBID"
+sort "$PBS_NODEFILE" | uniq -c
+qstat -f "$PBS_JOBID"
+mpirun --version
+sha256sum "$build"/*
+ompi_info --param btl tcp --level 9
+for host in $(sort -u "$PBS_NODEFILE"); do
+    echo "INTERFACES,$host"
+    ssh -o BatchMode=yes "$host" 'test -d /sys/class/net/ib0 && cat /sys/class/net/ib0/operstate /sys/class/net/ib0/mtu /sys/class/net/eth0/operstate /sys/class/net/eth0/mtu'
+done
+mpicc -O3 -g -std=gnu99 -Wall -Wextra -Werror -c "$build/uneven_allgather.c" -o "$build/uneven_allgather.o"
+mpic++ -O3 -g -std=c++11 -Wall -Wextra -Werror -DOMPI_SKIP_MPICXX -I "$build" \
+    "$build/measure_uneven_diagnostic.cpp" "$build/uneven_allgather.o" -o "$build/measure_uneven_diagnostic"
+unset OMPI_MCA_btl_tcp_if_include OMPI_MCA_btl_tcp_if_exclude
+for pass in 1 2; do
+    controls=(auto64 ib064 auto128 ib0128)
+    if [ "$pass" = 2 ]; then controls=(ib0128 auto128 ib064 auto64); fi
+    for control in "${controls[@]}"; do
+        eager=65536
+        if [[ "$control" = *128 ]]; then eager=131072; fi
+        interface=(--mca btl_tcp_if_exclude 127.0.0.1/8,sppp)
+        if [[ "$control" = ib0* ]]; then interface=(--mca btl_tcp_if_include ib0); fi
+        echo "CONTROL,$pass,$control,$eager"
+        timeout -k 5 330 mpirun --prefix /opt/apps/mpi/openmpi-2.1.1 \
+            --mca plm_rsh_agent '/bin/ssh -o BatchMode=yes' --mca pml ob1 \
+            --mca btl self,vader,tcp --mca btl_tcp_links 1 \
+            --mca btl_tcp_eager_limit "$eager" --mca btl_tcp_rndv_eager_limit 65536 \
+            --mca coll_tuned_use_dynamic_rules 0 --map-by ppr:4:node --rank-by slot \
+            --bind-to core --report-bindings --hostfile "$PBS_NODEFILE" -np 16 \
+            "${interface[@]}" "$build/measure_uneven_diagnostic" "$pass" "$control"
+        echo "CONTROL_DONE,$pass,$control"
+    done
+done
+echo UNEVEN_DIAG_DONE

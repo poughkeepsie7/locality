@@ -89,3 +89,7 @@ All values are medians in microseconds, with [Q1–Q3] from seven batches or sev
 | `4+3+3+2` | 8 B | 47.00 [46.88–47.04] | 36.36 [36.12–36.48] | 57.12 [57.05–57.20] | 975.91 [955.14–1127.31] |
 | `4+3+3+2` | 1 KiB | 78.07 [77.90–78.28] | 63.80 [63.79–63.97] | 79.27 [79.23–79.44] | 1031.06 [1015.11–1040.71] |
 | `4+3+3+2` | 16 KiB | 1088.59 [1070.80–1113.90] | 1750.37 [1705.48–1822.98] | 283.06 [273.12–285.15] | 1097.21 [1082.10–1191.43] |
+
+## Diagnosis of the 16 KiB slowdown
+
+The separate [cause-only diagnostic](README-uneven-diagnostic.md) confirms a TCP eager-to-rendezvous threshold tied to the node-block message size, substantially amplified by automatic mixed-network selection. It compares interfaces and eager limits without changing this extension implementation or the saved extension figures. See that guide for the completed controls, numerical results, and limits of the finding.

@@ -66,3 +66,5 @@ Further controls identify unrestricted TCP selection across 1 Gb/s Ethernet and 
 ## Save new results
 
 Working logs remain ignored under `reproduction/runs/`. Copy only the selected complete job-wide logs into `reproduction/`, then pass those explicit logs to the appropriate plotter. Keep unrelated allocations and transport controls separate. Files directly under `reproduction/` with a `.log` suffix can be committed without changing the ignore rules.
+
+For the separate investigation of the uneven extension's 16 KiB slowdown, see the [cause-only diagnostic](README-uneven-diagnostic.md). The extension algorithm and its saved benchmark settings are unchanged.
