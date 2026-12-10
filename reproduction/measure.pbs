@@ -35,14 +35,21 @@ for config in $SWEEP_PPN; do
         continue
     fi
     output="$build/$ppn.$mode.log"
-    if timeout -k 5 60 mpirun --prefix /opt/apps/mpi/openmpi-2.1.1 \
+    measure_args=("$SWEEP_NODES" "$ppn" "$mode")
+    run_limit=60
+    if [[ "${SIZE_SWEEP:-0}" = 1 ]]; then
+        measure_args+=(size_sweep)
+        run_limit=540
+    fi
+    if timeout -k 5 "$run_limit" mpirun --prefix /opt/apps/mpi/openmpi-2.1.1 \
             --mca plm_rsh_agent '/bin/ssh -o BatchMode=yes' \
             --mca btl self,vader,tcp --map-by "$mapping" \
             --rank-by slot "${binding[@]}" --hostfile "$PBS_NODEFILE" \
-            -np "$((SWEEP_NODES * ppn))" "$build/measure" "$SWEEP_NODES" "$ppn" "$mode" 2>&1 | tee "$output" &&
+            -np "$((SWEEP_NODES * ppn))" "$build/measure" "${measure_args[@]}" 2>&1 | tee "$output" &&
             grep -qx "VERIFIED,$SWEEP_NODES,$ppn" "$output"; then
         echo "DONE,$SWEEP_NODES,$ppn"
     else
         echo "FAILED,$SWEEP_NODES,$ppn"
+        if [[ "${SIZE_SWEEP:-0}" = 1 ]]; then exit 1; fi
     fi
 done

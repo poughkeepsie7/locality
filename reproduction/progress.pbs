@@ -1,0 +1,63 @@
+#!/bin/bash
+#PBS -N bt135_progress
+#PBS -l nodes=compute01:ppn=4+compute02:ppn=4
+#PBS -l walltime=00:15:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024135/locality/reproduction/
+set -euo pipefail
+cd /home/student4/BT2024135/locality
+exec > "reproduction/runs/${PBS_JOBID}.progress.log" 2>&1
+module purge
+module load mpi/openmpi-2.1.1
+build="$PWD/reproduction/runs/${PBS_JOBID}.progress"
+mkdir -p "$build"
+cp reproduction/measure_progress.cpp reproduction/progress.pbs "$build/"
+mpic++ -O3 -g -std=c++11 reproduction/measure_progress.cpp -o "$build/measure_progress"
+sort "$PBS_NODEFILE" | uniq -c
+mpirun --version
+ompi_info --all > "$build/ompi-info.txt"
+common=(--prefix /opt/apps/mpi/openmpi-2.1.1 --mca plm_rsh_agent '/bin/ssh -o BatchMode=yes'
+    --mca pml ob1 --mca btl self,vader,tcp --mca btl_tcp_eager_limit 65536
+    --mca btl_tcp_rndv_eager_limit 65536
+    --map-by ppr:4:node --rank-by slot --bind-to core --report-bindings --hostfile "$PBS_NODEFILE" -np 8)
+for pass in 1 2; do
+    configs=(base lp1 tick1 noyield cache0)
+    if [ "$pass" = 2 ]; then configs=(cache0 noyield tick1 lp1 base); fi
+    for config in "${configs[@]}"; do
+        # Older cluster Bash treats an empty array as unset under set -u.
+        opts=(--mca btl_tcp_use_nagle 0)
+        case "$config" in
+        lp1) opts+=(--mca opal_progress_lp_call_ratio 1);;
+        tick1) opts+=(--mca mpi_event_tick_rate 1);;
+        noyield) opts+=(--mca mpi_yield_when_idle 0);;
+        cache0) opts+=(--mca btl_tcp_endpoint_cache 0);;
+        esac
+        echo "PROGRESS_CONTROL,$pass,$config"
+        timeout -k 5 120 mpirun "${common[@]}" "${opts[@]}" "$build/measure_progress" "$pass"
+        echo "PROGRESS_CONTROL_DONE,$pass,$config"
+    done
+done
+echo PROGRESS_TIMINGS_DONE
+# Trace only our own short two-rank exchange; timestamps and syscall durations.
+cat > "$build/trace-rank.sh" <<'EOF'
+#!/bin/bash
+set -eu
+if [ "$OMPI_COMM_WORLD_RANK" = 0 ]; then
+    exec "$TRACE_STRACE" -ttt -T -s 48 -e trace=readv,writev,recvfrom,sendto,poll,select,epoll_wait,sched_yield,write,connect,getsockname,getpeername,setsockopt,getsockopt,socket \
+        -o "$TRACE_OUTPUT" "$@"
+fi
+exec "$@"
+EOF
+chmod u+x "$build/trace-rank.sh"
+for bytes in 65472 65504; do
+    echo "TRACE_CONTROL,$bytes"
+    export TRACE_OUTPUT="$build/strace-$bytes.txt"
+    export TRACE_STRACE="$PWD/reproduction/runs/strace-tool"
+    timeout -k 5 30 mpirun --prefix /opt/apps/mpi/openmpi-2.1.1 \
+        --mca plm_rsh_agent '/bin/ssh -o BatchMode=yes' --mca pml ob1 --mca btl self,vader,tcp \
+        --mca btl_tcp_use_nagle 0 --map-by ppr:1:node --rank-by slot --bind-to core \
+        --hostfile "$PBS_NODEFILE" -np 2 -x TRACE_OUTPUT -x TRACE_STRACE bash "$build/trace-rank.sh" \
+        "$build/measure_progress" 1 "$bytes"
+    echo "TRACE_CONTROL_DONE,$bytes"
+done
+echo PROGRESS_DONE

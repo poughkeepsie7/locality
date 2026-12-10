@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N bt135_4size
+#PBS -l nodes=compute01:ppn=4+compute02:ppn=4+compute03:ppn=4+compute06:ppn=4
+#PBS -l walltime=00:40:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024135/locality/reproduction/
+export SWEEP_NODES=4
+export SWEEP_PPN="4"
+export SIZE_SWEEP=1
+export OMPI_MCA_coll_tuned_use_dynamic_rules=1
+export OMPI_MCA_coll_tuned_allgather_algorithm=3
+exec bash /home/student4/BT2024135/locality/reproduction/measure_diagnostic.pbs

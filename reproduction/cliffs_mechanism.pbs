@@ -1,0 +1,42 @@
+#!/bin/bash
+#PBS -N bt135_cliffmech
+#PBS -l nodes=compute01:ppn=4+compute02:ppn=4+compute03:ppn=4+compute06:ppn=4
+#PBS -l walltime=00:10:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024135/locality/reproduction/
+set -euo pipefail
+cd /home/student4/BT2024135/locality
+exec > "reproduction/runs/${PBS_JOBID}.mechanism.log" 2>&1
+module purge
+module load mpi/openmpi-2.1.1
+build="$PWD/reproduction/runs/${PBS_JOBID}.mechanism"
+mkdir -p "$build"
+cp reproduction/measure_cliffs.cpp reproduction/cliffs_mechanism.pbs "$build/"
+for src in src/collective/{allgather,gather,bcast}.c src/{communicator,utils}/*.c; do
+    [ -f "$src" ] || continue
+    mpicc -O3 -g -std=gnu99 -I src -I src/collective -c "$src" -o "$build/$(basename "${src%.c}").o"
+done
+mpic++ -O3 -g -std=c++11 -I src -I src/collective reproduction/measure_cliffs.cpp \
+    src/utils/utils.cpp "$build"/*.o -o "$build/measure_cliffs"
+for pass in 1 2; do
+    configs=(rd64 rndv0 sendonly noput)
+    if [ "$pass" = 2 ]; then configs=(noput sendonly rndv0 rd64); fi
+    for config in "${configs[@]}"; do
+        opts=(--mca btl_tcp_rndv_eager_limit 65536)
+        case "$config" in
+        rndv0) opts=(--mca btl_tcp_rndv_eager_limit 0);;
+        sendonly) opts+=(--mca btl_tcp_flags 1);;
+        # Default TCP flags are 65595; remove only the PUT bit (2).
+        noput) opts+=(--mca btl_tcp_flags 65593);;
+        esac
+        echo "CONTROL,$pass,$config,exchange"
+        timeout -k 5 90 mpirun --prefix /opt/apps/mpi/openmpi-2.1.1 \
+            --mca plm_rsh_agent '/bin/ssh -o BatchMode=yes' \
+            --mca pml ob1 --mca btl self,vader,tcp --mca btl_tcp_eager_limit 65536 \
+            --mca coll_tuned_use_dynamic_rules 1 --mca coll_tuned_allgather_algorithm 3 \
+            --map-by ppr:4:node --rank-by slot --bind-to core --report-bindings \
+            --hostfile "$PBS_NODEFILE" -np 16 "${opts[@]}" "$build/measure_cliffs" exchange
+        echo "CONTROL_DONE,$pass,$config,exchange"
+    done
+done
+echo CLIFFS_DONE

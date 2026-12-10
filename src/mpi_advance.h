@@ -15,6 +15,7 @@
 #include "collective/alltoall.h"
 #include "collective/alltoallv.h"
 #include "collective/allgather.h"
+#include "collective/uneven_allgather.h"
 #include "collective/gather.h"
 #include "collective/bcast.h"
 

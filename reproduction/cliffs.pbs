@@ -1,0 +1,56 @@
+#!/bin/bash
+#PBS -N bt135_cliffs
+#PBS -l nodes=compute01:ppn=4+compute02:ppn=4+compute03:ppn=4+compute06:ppn=4
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024135/locality/reproduction/
+set -euo pipefail
+cd /home/student4/BT2024135/locality
+mkdir -p reproduction/runs
+exec > "reproduction/runs/${PBS_JOBID}.cliffs.log" 2>&1
+module purge
+module load mpi/openmpi-2.1.1
+build="$PWD/reproduction/runs/${PBS_JOBID}.cliffs"
+mkdir -p "$build"
+cp reproduction/measure_cliffs.cpp reproduction/cliffs.pbs "$build/"
+sort "$PBS_NODEFILE" | uniq -c
+mpirun --version
+for src in src/collective/{allgather,gather,bcast}.c src/{communicator,utils}/*.c; do
+    [ -f "$src" ] || continue
+    mpicc -O3 -g -std=gnu99 -I src -I src/collective -c "$src" -o "$build/$(basename "${src%.c}").o"
+done
+mpic++ -O3 -g -std=c++11 -I src -I src/collective reproduction/measure_cliffs.cpp \
+    src/utils/utils.cpp "$build"/*.o -o "$build/measure_cliffs"
+run() {
+    local pass=$1 config=$2 mode=$3
+    shift 3
+    echo "CONTROL,$pass,$config,$mode"
+    timeout -k 5 180 mpirun --prefix /opt/apps/mpi/openmpi-2.1.1 \
+        --mca plm_rsh_agent '/bin/ssh -o BatchMode=yes' \
+        --mca pml ob1 --mca btl self,vader,tcp \
+        --map-by ppr:4:node --rank-by slot --bind-to core --report-bindings \
+        --hostfile "$PBS_NODEFILE" -np 16 "$@" "$build/measure_cliffs" "$mode"
+    echo "CONTROL_DONE,$pass,$config,$mode"
+}
+# Repeat in reversed order within one allocation to expose order/drift effects.
+for pass in 1 2; do
+    configs=(default rd64 rd128 eager128 neighbor64 socket1m)
+    if [ "$pass" = 2 ]; then configs=(socket1m neighbor64 eager128 rd128 rd64 default); fi
+    for config in "${configs[@]}"; do
+        opts=(--mca btl_tcp_eager_limit 65536 --mca btl_tcp_rndv_eager_limit 65536)
+        case "$config" in
+        default) opts+=(--mca coll_tuned_use_dynamic_rules 0);;
+        rd64) opts+=(--mca coll_tuned_use_dynamic_rules 1 --mca coll_tuned_allgather_algorithm 3);;
+        rd128) opts=(--mca coll_tuned_use_dynamic_rules 1 --mca coll_tuned_allgather_algorithm 3 --mca btl_tcp_eager_limit 131072 --mca btl_tcp_rndv_eager_limit 131072);;
+        eager128) opts=(--mca coll_tuned_use_dynamic_rules 1 --mca coll_tuned_allgather_algorithm 3 --mca btl_tcp_eager_limit 131072 --mca btl_tcp_rndv_eager_limit 65536);;
+        neighbor64) opts+=(--mca coll_tuned_use_dynamic_rules 1 --mca coll_tuned_allgather_algorithm 5);;
+        socket1m) opts+=(--mca coll_tuned_use_dynamic_rules 1 --mca coll_tuned_allgather_algorithm 3 --mca btl_tcp_sndbuf 1048576 --mca btl_tcp_rcvbuf 1048576);;
+        esac
+        run "$pass" "$config" collective "${opts[@]}"
+        # Isolate the transport without any collective algorithm or data rotation.
+        if [ "$config" != default ] && [ "$config" != neighbor64 ]; then
+            run "$pass" "$config" exchange "${opts[@]}"
+        fi
+    done
+done
+echo CLIFFS_DONE

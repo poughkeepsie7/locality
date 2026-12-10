@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N bt135_network
+#PBS -l nodes=compute01:ppn=4+compute02:ppn=4
+#PBS -l walltime=00:10:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024135/locality/reproduction/
+set -euo pipefail
+cd /home/student4/BT2024135/locality
+exec > "reproduction/runs/${PBS_JOBID}.network.log" 2>&1
+module purge
+module load mpi/openmpi-2.1.1
+build="$PWD/reproduction/runs/${PBS_JOBID}.network"
+mkdir -p "$build"
+cp reproduction/measure_progress.cpp reproduction/network_progress.pbs "$build/"
+mpic++ -O3 -g -std=c++11 reproduction/measure_progress.cpp -o "$build/measure_progress"
+common=(--prefix /opt/apps/mpi/openmpi-2.1.1 --mca plm_rsh_agent '/bin/ssh -o BatchMode=yes'
+    --mca pml ob1 --mca btl self,vader,tcp --mca btl_tcp_eager_limit 65536
+    --mca btl_tcp_rndv_eager_limit 65536 --mca btl_tcp_use_nagle 0
+    --map-by ppr:4:node --rank-by slot --bind-to core --report-bindings --hostfile "$PBS_NODEFILE" -np 8)
+for pass in 1 2; do
+    configs=(auto eth0 ib0 ranked)
+    if [ "$pass" = 2 ]; then configs=(ranked ib0 eth0 auto); fi
+    for config in "${configs[@]}"; do
+        opts=(--mca btl_tcp_links 1)
+        case "$config" in
+        eth0) opts+=(--mca btl_tcp_if_include eth0);;
+        ib0) opts+=(--mca btl_tcp_if_include ib0);;
+        ranked) opts+=(--mca btl_tcp_latency_ib0 1 --mca btl_tcp_bandwidth_ib0 40000
+                      --mca btl_tcp_latency_eth0 100 --mca btl_tcp_bandwidth_eth0 1000);;
+        esac
+        echo "PROGRESS_CONTROL,$pass,$config"
+        timeout -k 5 90 mpirun "${common[@]}" "${opts[@]}" "$build/measure_progress" "$pass"
+        echo "PROGRESS_CONTROL_DONE,$pass,$config"
+    done
+done
+echo PROGRESS_DONE

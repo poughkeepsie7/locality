@@ -1,0 +1,137 @@
+TRACE_CONTROL,65472
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+PLACE,0,compute01.local,0,0,0,1
+PLACE,1,compute02.local,0,0,0,1
+INTERFACE,compute02.local,lo,127.0.0.1,-1,65536
+INTERFACE,compute02.local,eth0,10.1.1.12,1000,1500
+INTERFACE,compute01.local,lo,127.0.0.1,-1,65536
+INTERFACE,compute01.local,eth0,10.1.1.11,1000,1500
+INTERFACE,compute02.local,ib0,10.1.2.12,40000,65520
+INTERFACE,compute01.local,ib0,10.1.2.11,40000,65520
+TRACE_BEGIN,0,0
+TRACE_BEGIN,1,0
+TRACE_END,0,0
+TRACE_BEGIN,0,1
+TRACE_END,1,0
+TRACE_BEGIN,1,1
+TRACE_END,1,1
+TRACE_BEGIN,1,2
+TRACE_END,0,1
+TRACE_BEGIN,0,2
+TRACE_END,0,2
+TRACE_BEGIN,0,3
+TRACE_END,1,2
+TRACE_BEGIN,1,3
+TRACE_END,0,3
+RESOURCE,1,65472,1,recvfirst,0,970.866531,974.000,0,0
+RESOURCE,0,65472,1,recvfirst,0,1059.046015,444.000,76,0
+PROGRESS,65472,1,recvfirst,0,0,237.984583,1.026317,60.876831,219.661742
+TRACE_END,1,3
+PROGRESS,65472,1,recvfirst,0,1,293.489546,0.910833,42.328611,250.250101
+PROGRESS,65472,1,recvfirst,0,2,341.335312,10.391697,43.984503,324.342400
+PROGRESS,65472,1,recvfirst,0,3,306.377187,0.778586,26.945025,278.653577
+CASE_DONE,65472,1,recvfirst
+PROGRESS_VERIFIED
+TRACE_CONTROL_DONE,65472
+TRACE_CONTROL,65504
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+PLACE,0,compute01.local,0,0,0,1
+PLACE,1,compute02.local,0,0,0,1
+INTERFACE,compute02.local,lo,127.0.0.1,-1,65536
+INTERFACE,compute02.local,eth0,10.1.1.12,1000,1500
+INTERFACE,compute01.local,lo,127.0.0.1,-1,65536
+INTERFACE,compute01.local,eth0,10.1.1.11,1000,1500
+INTERFACE,compute02.local,ib0,10.1.2.12,40000,65520
+INTERFACE,compute01.local,ib0,10.1.2.11,40000,65520
+TRACE_BEGIN,0,0
+TRACE_BEGIN,1,0
+TRACE_END,0,0
+TRACE_BEGIN,0,1
+TRACE_END,1,0
+TRACE_BEGIN,1,1
+TRACE_END,0,1
+TRACE_BEGIN,0,2
+TRACE_END,0,2
+TRACE_BEGIN,0,3
+TRACE_END,0,3
+RESOURCE,0,65504,1,recvfirst,0,1959.295943,623.000,140,0
+RESOURCE,1,65504,1,recvfirst,0,1997.441053,2000.000,0,0
+TRACE_END,1,1
+TRACE_BEGIN,1,2
+TRACE_END,1,2
+TRACE_BEGIN,1,3
+TRACE_END,1,3
+PROGRESS,65504,1,recvfirst,0,0,530.768186,1.098961,33.523887,524.003059
+PROGRESS,65504,1,recvfirst,0,1,503.020361,0.832602,30.992553,496.495515
+PROGRESS,65504,1,recvfirst,0,2,469.228253,0.907108,31.558797,463.191420
+PROGRESS,65504,1,recvfirst,0,3,467.995182,0.903383,30.582771,461.298972
+CASE_DONE,65504,1,recvfirst
+PROGRESS_VERIFIED
+TRACE_CONTROL_DONE,65504
+PROGRESS_TRACE_DONE

@@ -1,0 +1,329 @@
+Job 33456.master.local
+      4 compute01.local
+      4 compute02.local
+      4 compute04.local
+      4 compute06.local
+mpirun (Open MPI) 2.1.1
+
+Report bugs to http://www.open-mpi.org/community/help/
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:119768] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:119768] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:119768] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:119768] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute04.local:43149] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute04.local:43149] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute04.local:43149] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute04.local:43149] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:57404] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:57404] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:57404] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:57404] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:50616] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:50616] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:50616] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:50616] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT_HEADER,layout,active_rank,world_rank,node,local_slot,host,current_cpu,allowed_cpus
+BATCH_HEADER,layout,bytes_per_rank,method,batch,slowest_us
+SUMMARY_HEADER,layout,bytes_per_rank,method,median_us,q1_us,q3_us
+LAYOUT,4,4,4+0+0+0
+PLACEMENT,4,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,4,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,4,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,4,3,3,0,3,compute01.local,3,"3"
+VERIFIED,4,8
+VERIFIED,4,1024
+VERIFIED,4,16384
+LAYOUT,3+1,4,3+1+0+0
+PLACEMENT,3+1,0,4,1,0,compute02.local,0,"0"
+PLACEMENT,3+1,1,0,0,0,compute01.local,0,"0"
+PLACEMENT,3+1,2,1,0,1,compute01.local,1,"1"
+PLACEMENT,3+1,3,2,0,2,compute01.local,2,"2"
+VERIFIED,3+1,8
+VERIFIED,3+1,1024
+VERIFIED,3+1,16384
+LAYOUT,4+2+3,9,4+2+3+0
+PLACEMENT,4+2+3,0,8,2,0,compute04.local,0,"0"
+PLACEMENT,4+2+3,1,4,1,0,compute02.local,0,"0"
+PLACEMENT,4+2+3,2,0,0,0,compute01.local,0,"0"
+PLACEMENT,4+2+3,3,9,2,1,compute04.local,1,"1"
+PLACEMENT,4+2+3,4,5,1,1,compute02.local,1,"1"
+PLACEMENT,4+2+3,5,1,0,1,compute01.local,1,"1"
+PLACEMENT,4+2+3,6,10,2,2,compute04.local,2,"2"
+PLACEMENT,4+2+3,7,2,0,2,compute01.local,2,"2"
+PLACEMENT,4+2+3,8,3,0,3,compute01.local,3,"3"
+VERIFIED,4+2+3,8
+VERIFIED,4+2+3,1024
+VERIFIED,4+2+3,16384
+LAYOUT,1+4+2+3,10,1+4+2+3
+PLACEMENT,1+4+2+3,0,12,3,0,compute06.local,0,"0"
+PLACEMENT,1+4+2+3,1,8,2,0,compute04.local,0,"0"
+PLACEMENT,1+4+2+3,2,4,1,0,compute02.local,0,"0"
+PLACEMENT,1+4+2+3,3,0,0,0,compute01.local,0,"0"
+PLACEMENT,1+4+2+3,4,13,3,1,compute06.local,1,"1"
+PLACEMENT,1+4+2+3,5,9,2,1,compute04.local,1,"1"
+PLACEMENT,1+4+2+3,6,5,1,1,compute02.local,1,"1"
+PLACEMENT,1+4+2+3,7,14,3,2,compute06.local,2,"2"
+PLACEMENT,1+4+2+3,8,6,1,2,compute02.local,2,"2"
+PLACEMENT,1+4+2+3,9,7,1,3,compute02.local,3,"3"
+VERIFIED,1+4+2+3,8
+VERIFIED,1+4+2+3,1024
+VERIFIED,1+4+2+3,16384
+LAYOUT,3+3+3+3,12,3+3+3+3
+PLACEMENT,3+3+3+3,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,3+3+3+3,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,3+3+3+3,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,3+3+3+3,3,4,1,0,compute02.local,0,"0"
+PLACEMENT,3+3+3+3,4,5,1,1,compute02.local,1,"1"
+PLACEMENT,3+3+3+3,5,6,1,2,compute02.local,2,"2"
+PLACEMENT,3+3+3+3,6,8,2,0,compute04.local,0,"0"
+PLACEMENT,3+3+3+3,7,9,2,1,compute04.local,1,"1"
+PLACEMENT,3+3+3+3,8,10,2,2,compute04.local,2,"2"
+PLACEMENT,3+3+3+3,9,12,3,0,compute06.local,0,"0"
+PLACEMENT,3+3+3+3,10,13,3,1,compute06.local,1,"1"
+PLACEMENT,3+3+3+3,11,14,3,2,compute06.local,2,"2"
+BATCH,3+3+3+3,8,Setup,1,1840.926707
+BATCH,3+3+3+3,8,Setup,2,1161.679626
+BATCH,3+3+3+3,8,Setup,3,1074.694097
+BATCH,3+3+3+3,8,Setup,4,1071.548089
+BATCH,3+3+3+3,8,Setup,5,1092.286780
+BATCH,3+3+3+3,8,Setup,6,1070.022583
+BATCH,3+3+3+3,8,Setup,7,1099.452376
+VERIFIED,3+3+3+3,8
+BATCH,3+3+3+3,8,Bruck,1,44.034483
+BATCH,3+3+3+3,8,Leader,1,35.916723
+BATCH,3+3+3+3,8,MPI,1,59.233133
+BATCH,3+3+3+3,8,Leader,2,36.166547
+BATCH,3+3+3+3,8,MPI,2,59.139039
+BATCH,3+3+3+3,8,Bruck,2,46.211231
+BATCH,3+3+3+3,8,MPI,3,59.039822
+BATCH,3+3+3+3,8,Bruck,3,48.211897
+BATCH,3+3+3+3,8,Leader,3,36.798744
+BATCH,3+3+3+3,8,Bruck,4,48.262490
+BATCH,3+3+3+3,8,Leader,4,36.830144
+BATCH,3+3+3+3,8,MPI,4,59.077963
+BATCH,3+3+3+3,8,Leader,5,36.893502
+BATCH,3+3+3+3,8,MPI,5,59.206868
+BATCH,3+3+3+3,8,Bruck,5,47.747144
+BATCH,3+3+3+3,8,MPI,6,59.049509
+BATCH,3+3+3+3,8,Bruck,6,47.959892
+BATCH,3+3+3+3,8,Leader,6,36.861463
+BATCH,3+3+3+3,8,Bruck,7,47.561269
+BATCH,3+3+3+3,8,Leader,7,36.903294
+BATCH,3+3+3+3,8,MPI,7,58.919385
+SUMMARY,3+3+3+3,8,Setup,1092.286780,1073.121093,1130.566001
+SUMMARY,3+3+3+3,8,Bruck,47.747144,46.886250,48.085894
+SUMMARY,3+3+3+3,8,Leader,36.830144,36.482645,36.877482
+SUMMARY,3+3+3+3,8,MPI,59.077963,59.044666,59.172953
+BATCH,3+3+3+3,1024,Setup,1,1129.209995
+BATCH,3+3+3+3,1024,Setup,2,1069.305465
+BATCH,3+3+3+3,1024,Setup,3,1091.938466
+BATCH,3+3+3+3,1024,Setup,4,1085.614786
+BATCH,3+3+3+3,1024,Setup,5,1088.485122
+BATCH,3+3+3+3,1024,Setup,6,1070.901752
+BATCH,3+3+3+3,1024,Setup,7,1046.929508
+VERIFIED,3+3+3+3,1024
+BATCH,3+3+3+3,1024,Bruck,1,64.270260
+BATCH,3+3+3+3,1024,Leader,1,63.907560
+BATCH,3+3+3+3,1024,MPI,1,83.340622
+BATCH,3+3+3+3,1024,Leader,2,63.097864
+BATCH,3+3+3+3,1024,MPI,2,82.678586
+BATCH,3+3+3+3,1024,Bruck,2,61.953261
+BATCH,3+3+3+3,1024,MPI,3,82.534326
+BATCH,3+3+3+3,1024,Bruck,3,63.755902
+BATCH,3+3+3+3,1024,Leader,3,63.155422
+BATCH,3+3+3+3,1024,Bruck,4,63.017575
+BATCH,3+3+3+3,1024,Leader,4,62.930571
+BATCH,3+3+3+3,1024,MPI,4,82.011785
+BATCH,3+3+3+3,1024,Leader,5,63.397435
+BATCH,3+3+3+3,1024,MPI,5,82.424833
+BATCH,3+3+3+3,1024,Bruck,5,62.396282
+BATCH,3+3+3+3,1024,MPI,6,82.202306
+BATCH,3+3+3+3,1024,Bruck,6,63.386677
+BATCH,3+3+3+3,1024,Leader,6,63.016865
+BATCH,3+3+3+3,1024,Bruck,7,63.385755
+BATCH,3+3+3+3,1024,Leader,7,63.774606
+BATCH,3+3+3+3,1024,MPI,7,82.683496
+SUMMARY,3+3+3+3,1024,Setup,1085.614786,1070.103608,1090.211794
+SUMMARY,3+3+3+3,1024,Bruck,63.385755,62.706929,63.571289
+SUMMARY,3+3+3+3,1024,Leader,63.155422,63.057365,63.586021
+SUMMARY,3+3+3+3,1024,MPI,82.534326,82.313569,82.681041
+BATCH,3+3+3+3,16384,Setup,1,1139.430329
+BATCH,3+3+3+3,16384,Setup,2,1130.843535
+BATCH,3+3+3+3,16384,Setup,3,1074.559987
+BATCH,3+3+3+3,16384,Setup,4,1096.731052
+BATCH,3+3+3+3,16384,Setup,5,1085.285097
+BATCH,3+3+3+3,16384,Setup,6,1085.637137
+BATCH,3+3+3+3,16384,Setup,7,1072.559506
+VERIFIED,3+3+3+3,16384
+BATCH,3+3+3+3,16384,Bruck,1,335.167801
+BATCH,3+3+3+3,16384,Leader,1,1041.435193
+BATCH,3+3+3+3,16384,MPI,1,260.132384
+BATCH,3+3+3+3,16384,Leader,2,1036.330562
+BATCH,3+3+3+3,16384,MPI,2,275.313925
+BATCH,3+3+3+3,16384,Bruck,2,341.757704
+BATCH,3+3+3+3,16384,MPI,3,265.447304
+BATCH,3+3+3+3,16384,Bruck,3,334.095288
+BATCH,3+3+3+3,16384,Leader,3,1046.790516
+BATCH,3+3+3+3,16384,Bruck,4,334.428305
+BATCH,3+3+3+3,16384,Leader,4,1037.773505
+BATCH,3+3+3+3,16384,MPI,4,260.318870
+BATCH,3+3+3+3,16384,Leader,5,1048.309641
+BATCH,3+3+3+3,16384,MPI,5,262.329485
+BATCH,3+3+3+3,16384,Bruck,5,333.068538
+BATCH,3+3+3+3,16384,MPI,6,263.832675
+BATCH,3+3+3+3,16384,Bruck,6,331.790768
+BATCH,3+3+3+3,16384,Leader,6,1034.361491
+BATCH,3+3+3+3,16384,Bruck,7,323.745860
+BATCH,3+3+3+3,16384,Leader,7,1041.952861
+BATCH,3+3+3+3,16384,MPI,7,263.678227
+SUMMARY,3+3+3+3,16384,Setup,1085.637137,1079.922542,1113.787293
+SUMMARY,3+3+3+3,16384,Bruck,334.095288,332.429653,334.798053
+SUMMARY,3+3+3+3,16384,Leader,1041.435193,1037.052033,1044.371689
+SUMMARY,3+3+3+3,16384,MPI,263.678227,261.324177,264.639989
+LAYOUT,4+3+3+2,12,4+3+3+2
+PLACEMENT,4+3+3+2,0,0,0,0,compute01.local,0,"0"
+PLACEMENT,4+3+3+2,1,1,0,1,compute01.local,1,"1"
+PLACEMENT,4+3+3+2,2,2,0,2,compute01.local,2,"2"
+PLACEMENT,4+3+3+2,3,3,0,3,compute01.local,3,"3"
+PLACEMENT,4+3+3+2,4,4,1,0,compute02.local,0,"0"
+PLACEMENT,4+3+3+2,5,5,1,1,compute02.local,1,"1"
+PLACEMENT,4+3+3+2,6,6,1,2,compute02.local,2,"2"
+PLACEMENT,4+3+3+2,7,8,2,0,compute04.local,0,"0"
+PLACEMENT,4+3+3+2,8,9,2,1,compute04.local,1,"1"
+PLACEMENT,4+3+3+2,9,10,2,2,compute04.local,2,"2"
+PLACEMENT,4+3+3+2,10,12,3,0,compute06.local,0,"0"
+PLACEMENT,4+3+3+2,11,13,3,1,compute06.local,1,"1"
+BATCH,4+3+3+2,8,Setup,1,2830.302343
+BATCH,4+3+3+2,8,Setup,2,1177.005470
+BATCH,4+3+3+2,8,Setup,3,1077.605411
+BATCH,4+3+3+2,8,Setup,4,962.505117
+BATCH,4+3+3+2,8,Setup,5,947.767869
+BATCH,4+3+3+2,8,Setup,6,975.914299
+BATCH,4+3+3+2,8,Setup,7,946.754590
+VERIFIED,4+3+3+2,8
+BATCH,4+3+3+2,8,Bruck,1,45.188585
+BATCH,4+3+3+2,8,Leader,1,35.990292
+BATCH,4+3+3+2,8,MPI,1,57.185020
+BATCH,4+3+3+2,8,Leader,2,35.721600
+BATCH,4+3+3+2,8,MPI,2,57.357414
+BATCH,4+3+3+2,8,Bruck,2,46.846149
+BATCH,4+3+3+2,8,MPI,3,57.095429
+BATCH,4+3+3+2,8,Bruck,3,47.049347
+BATCH,4+3+3+2,8,Leader,3,36.716359
+BATCH,4+3+3+2,8,Bruck,4,47.003482
+BATCH,4+3+3+2,8,Leader,4,36.359182
+BATCH,4+3+3+2,8,MPI,4,56.998754
+BATCH,4+3+3+2,8,Leader,5,36.538079
+BATCH,4+3+3+2,8,MPI,5,56.762323
+BATCH,4+3+3+2,8,Bruck,5,47.184197
+BATCH,4+3+3+2,8,MPI,6,57.115545
+BATCH,4+3+3+2,8,Bruck,6,46.906646
+BATCH,4+3+3+2,8,Leader,6,36.258437
+BATCH,4+3+3+2,8,Bruck,7,47.025776
+BATCH,4+3+3+2,8,Leader,7,36.429804
+BATCH,4+3+3+2,8,MPI,7,57.208933
+SUMMARY,4+3+3+2,8,Setup,975.914299,955.136493,1127.305441
+SUMMARY,4+3+3+2,8,Bruck,47.003482,46.876398,47.037561
+SUMMARY,4+3+3+2,8,Leader,36.359182,36.124364,36.483942
+SUMMARY,4+3+3+2,8,MPI,57.115545,57.047091,57.196977
+BATCH,4+3+3+2,1024,Setup,1,1038.435847
+BATCH,4+3+3+2,1024,Setup,2,1016.952097
+BATCH,4+3+3+2,1024,Setup,3,1042.978838
+BATCH,4+3+3+2,1024,Setup,4,1013.277099
+BATCH,4+3+3+2,1024,Setup,5,1031.057909
+BATCH,4+3+3+2,1024,Setup,6,992.737710
+BATCH,4+3+3+2,1024,Setup,7,1058.507711
+VERIFIED,4+3+3+2,1024
+BATCH,4+3+3+2,1024,Bruck,1,77.283628
+BATCH,4+3+3+2,1024,Leader,1,64.619454
+BATCH,4+3+3+2,1024,MPI,1,79.350969
+BATCH,4+3+3+2,1024,Leader,2,63.796228
+BATCH,4+3+3+2,1024,MPI,2,78.838240
+BATCH,4+3+3+2,1024,Bruck,2,77.922113
+BATCH,4+3+3+2,1024,MPI,3,79.265881
+BATCH,4+3+3+2,1024,Bruck,3,77.876767
+BATCH,4+3+3+2,1024,Leader,3,63.919140
+BATCH,4+3+3+2,1024,Bruck,4,78.770030
+BATCH,4+3+3+2,1024,Leader,4,63.784113
+BATCH,4+3+3+2,1024,MPI,4,79.262897
+BATCH,4+3+3+2,1024,Leader,5,63.629692
+BATCH,4+3+3+2,1024,MPI,5,79.198375
+BATCH,4+3+3+2,1024,Bruck,5,78.067167
+BATCH,4+3+3+2,1024,MPI,6,79.526938
+BATCH,4+3+3+2,1024,Bruck,6,78.131810
+BATCH,4+3+3+2,1024,Leader,6,63.789861
+BATCH,4+3+3+2,1024,Bruck,7,78.432569
+BATCH,4+3+3+2,1024,Leader,7,64.015582
+BATCH,4+3+3+2,1024,MPI,7,80.274509
+SUMMARY,4+3+3+2,1024,Setup,1031.057909,1015.114598,1040.707342
+SUMMARY,4+3+3+2,1024,Bruck,78.067167,77.899440,78.282190
+SUMMARY,4+3+3+2,1024,Leader,63.796228,63.786987,63.967361
+SUMMARY,4+3+3+2,1024,MPI,79.265881,79.230636,79.438954
+BATCH,4+3+3+2,16384,Setup,1,1208.214089
+BATCH,4+3+3+2,16384,Setup,2,1220.909879
+BATCH,4+3+3+2,16384,Setup,3,1082.982868
+BATCH,4+3+3+2,16384,Setup,4,1081.220806
+BATCH,4+3+3+2,16384,Setup,5,1058.096066
+BATCH,4+3+3+2,16384,Setup,6,1097.211614
+BATCH,4+3+3+2,16384,Setup,7,1174.652949
+VERIFIED,4+3+3+2,16384
+BATCH,4+3+3+2,16384,Bruck,1,1069.335669
+BATCH,4+3+3+2,16384,Leader,1,1626.895441
+BATCH,4+3+3+2,16384,MPI,1,283.055058
+BATCH,4+3+3+2,16384,Leader,2,1750.368267
+BATCH,4+3+3+2,16384,MPI,2,274.110759
+BATCH,4+3+3+2,16384,Bruck,2,1094.336336
+BATCH,4+3+3+2,16384,MPI,3,272.136256
+BATCH,4+3+3+2,16384,Bruck,3,1072.271304
+BATCH,4+3+3+2,16384,Leader,3,1748.218434
+BATCH,4+3+3+2,16384,Bruck,4,1164.325794
+BATCH,4+3+3+2,16384,Leader,4,1857.911604
+BATCH,4+3+3+2,16384,MPI,4,271.929685
+BATCH,4+3+3+2,16384,Leader,5,1811.874902
+BATCH,4+3+3+2,16384,MPI,5,284.119524
+BATCH,4+3+3+2,16384,Bruck,5,1088.591713
+BATCH,4+3+3+2,16384,MPI,6,286.974350
+BATCH,4+3+3+2,16384,Bruck,6,1064.164957
+BATCH,4+3+3+2,16384,Leader,6,1834.081167
+BATCH,4+3+3+2,16384,Bruck,7,1133.471906
+BATCH,4+3+3+2,16384,Leader,7,1662.749890
+BATCH,4+3+3+2,16384,MPI,7,286.189677
+SUMMARY,4+3+3+2,16384,Setup,1097.211614,1082.101837,1191.433519
+SUMMARY,4+3+3+2,16384,Bruck,1088.591713,1070.803487,1113.904121
+SUMMARY,4+3+3+2,16384,Leader,1750.368267,1705.484162,1822.978035
+SUMMARY,4+3+3+2,16384,MPI,283.055058,273.123507,285.154601
+UNEVEN_COMPLETE

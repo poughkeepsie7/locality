@@ -1,0 +1,2533 @@
+CONTROL,1,auto,collective
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132587] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132587] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132587] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132587] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105862] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:166744] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166122] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105862] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:166744] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166122] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105862] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:166744] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166122] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105862] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:166744] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166122] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,4,compute02.local
+PLACEMENT,8,compute03.local
+PLACEMENT,13,compute06.local
+PLACEMENT,5,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,6,compute02.local
+PLACEMENT,9,compute03.local
+PLACEMENT,15,compute06.local
+PLACEMENT,7,compute02.local
+PLACEMENT,10,compute03.local
+PLACEMENT,11,compute03.local
+CLIFF,collective,3072,0,0,0,MPI,0.000149472616613
+CLIFF,collective,3072,1,0,0,MPI,0.000156215702494
+CLIFF,collective,3072,2,0,0,MPI,0.00015297330295
+CLIFF,collective,3072,0,0,0,Bruck,0.000197819744547
+CLIFF,collective,3072,1,0,0,Bruck,0.000196306888635
+CLIFF,collective,3072,2,0,0,Bruck,0.000197827117518
+CLIFF,collective,3072,0,0,0,Locality,0.000157517148182
+CLIFF,collective,3072,1,0,0,Locality,0.00015310337767
+CLIFF,collective,3072,2,0,0,Locality,0.000157575511063
+CLIFF,collective,3072,0,0,0,Hierarchical,0.000148797718187
+CLIFF,collective,3072,1,0,0,Hierarchical,0.000150714535266
+CLIFF,collective,3072,2,0,0,Hierarchical,0.000148405708993
+CLIFF,collective,3072,0,0,0,Multi-lane,0.000207272047798
+CLIFF,collective,3072,1,0,0,Multi-lane,0.000205204666903
+CLIFF,collective,3072,2,0,0,Multi-lane,0.000200724462047
+CLIFF,collective,3124,0,0,0,MPI,0.000153878936544
+CLIFF,collective,3124,1,0,0,MPI,0.000143270551537
+CLIFF,collective,3124,2,0,0,MPI,0.00014963063101
+CLIFF,collective,3124,0,0,0,Bruck,0.000196659937501
+CLIFF,collective,3124,1,0,0,Bruck,0.000197094709923
+CLIFF,collective,3124,2,0,0,Bruck,0.000200547510758
+CLIFF,collective,3124,0,0,0,Locality,0.000156718073413
+CLIFF,collective,3124,1,0,0,Locality,0.000158624490723
+CLIFF,collective,3124,2,0,0,Locality,0.000154484529048
+CLIFF,collective,3124,0,0,0,Hierarchical,0.000151552803194
+CLIFF,collective,3124,1,0,0,Hierarchical,0.000148510870834
+CLIFF,collective,3124,2,0,0,Hierarchical,0.000150120817125
+CLIFF,collective,3124,0,0,0,Multi-lane,0.000209162166963
+CLIFF,collective,3124,1,0,0,Multi-lane,0.000207916212579
+CLIFF,collective,3124,2,0,0,Multi-lane,0.000206710848336
+CLIFF,collective,3128,0,0,0,MPI,0.000143943664928
+CLIFF,collective,3128,1,0,0,MPI,0.000152104534209
+CLIFF,collective,3128,2,0,0,MPI,0.000142177566886
+CLIFF,collective,3128,0,0,0,Bruck,0.000197278413301
+CLIFF,collective,3128,1,0,0,Bruck,0.000196089657644
+CLIFF,collective,3128,2,0,0,Bruck,0.000197196844965
+CLIFF,collective,3128,0,0,0,Locality,0.000158451031893
+CLIFF,collective,3128,1,0,0,Locality,0.000154882824669
+CLIFF,collective,3128,2,0,0,Locality,0.000161822885275
+CLIFF,collective,3128,0,0,0,Hierarchical,0.000150093498329
+CLIFF,collective,3128,1,0,0,Hierarchical,0.000144796290745
+CLIFF,collective,3128,2,0,0,Hierarchical,0.000147092233722
+CLIFF,collective,3128,0,0,0,Multi-lane,0.000208882925411
+CLIFF,collective,3128,1,0,0,Multi-lane,0.000207341353719
+CLIFF,collective,3128,2,0,0,Multi-lane,0.000207159590597
+CLIFF,collective,4096,0,0,0,MPI,0.00015304563567
+CLIFF,collective,4096,1,0,0,MPI,0.000168826120595
+CLIFF,collective,4096,2,0,0,MPI,0.000156218341241
+CLIFF,collective,4096,0,0,0,Bruck,0.000237197071935
+CLIFF,collective,4096,1,0,0,Bruck,0.000243471857781
+CLIFF,collective,4096,2,0,0,Bruck,0.000237227417529
+CLIFF,collective,4096,0,0,0,Locality,0.000198414859672
+CLIFF,collective,4096,1,0,0,Locality,0.000198010976116
+CLIFF,collective,4096,2,0,0,Locality,0.000196397614976
+CLIFF,collective,4096,0,0,0,Hierarchical,0.000184569585448
+CLIFF,collective,4096,1,0,0,Hierarchical,0.000180034665391
+CLIFF,collective,4096,2,0,0,Hierarchical,0.000184338617449
+CLIFF,collective,4096,0,0,0,Multi-lane,0.000253689552968
+CLIFF,collective,4096,1,0,0,Multi-lane,0.000255701985831
+CLIFF,collective,4096,2,0,0,Multi-lane,0.000252785316358
+CLIFF,collective,7680,0,0,0,MPI,0.000213814278444
+CLIFF,collective,7680,1,0,0,MPI,0.000217631304016
+CLIFF,collective,7680,2,0,0,MPI,0.000196131722381
+CLIFF,collective,7680,0,0,0,Bruck,0.000376317029198
+CLIFF,collective,7680,1,0,0,Bruck,0.000362269657974
+CLIFF,collective,7680,2,0,0,Bruck,0.000359958813836
+CLIFF,collective,7680,0,0,0,Locality,0.000317749877771
+CLIFF,collective,7680,1,0,0,Locality,0.00032468031471
+CLIFF,collective,7680,2,0,0,Locality,0.000322988179202
+CLIFF,collective,7680,0,0,0,Hierarchical,0.000300363637507
+CLIFF,collective,7680,1,0,0,Hierarchical,0.000287080804507
+CLIFF,collective,7680,2,0,0,Hierarchical,0.000285022426397
+CLIFF,collective,7680,0,0,0,Multi-lane,0.000409766721229
+CLIFF,collective,7680,1,0,0,Multi-lane,0.000404296753307
+CLIFF,collective,7680,2,0,0,Multi-lane,0.000408839667216
+CLIFF,collective,8176,0,0,0,MPI,0.000224026463305
+CLIFF,collective,8176,1,0,0,MPI,0.000219352000083
+CLIFF,collective,8176,2,0,0,MPI,0.000229091771568
+CLIFF,collective,8176,0,0,0,Bruck,0.000381204454849
+CLIFF,collective,8176,1,0,0,Bruck,0.000387286301702
+CLIFF,collective,8176,2,0,0,Bruck,0.000376333637784
+CLIFF,collective,8176,0,0,0,Locality,0.000343689850221
+CLIFF,collective,8176,1,0,0,Locality,0.000341115131353
+CLIFF,collective,8176,2,0,0,Locality,0.000341434264556
+CLIFF,collective,8176,0,0,0,Hierarchical,0.000302907001848
+CLIFF,collective,8176,1,0,0,Hierarchical,0.000310188314567
+CLIFF,collective,8176,2,0,0,Hierarchical,0.000298631377518
+CLIFF,collective,8176,0,0,0,Multi-lane,0.000428399303928
+CLIFF,collective,8176,1,0,0,Multi-lane,0.000427157540495
+CLIFF,collective,8176,2,0,0,Multi-lane,0.000432804226875
+CLIFF,collective,8192,0,0,0,MPI,0.000198208416502
+CLIFF,collective,8192,1,0,0,MPI,0.000203376713519
+CLIFF,collective,8192,2,0,0,MPI,0.000204641061525
+CLIFF,collective,8192,0,0,0,Bruck,0.000580892898142
+CLIFF,collective,8192,1,0,0,Bruck,0.000574473446856
+CLIFF,collective,8192,2,0,0,Bruck,0.000577783444896
+CLIFF,collective,8192,0,0,0,Locality,0.000343799435844
+CLIFF,collective,8192,1,0,0,Locality,0.000344941625372
+CLIFF,collective,8192,2,0,0,Locality,0.000343267573044
+CLIFF,collective,8192,0,0,0,Hierarchical,0.000424855854362
+CLIFF,collective,8192,1,0,0,Hierarchical,0.000426845081771
+CLIFF,collective,8192,2,0,0,Hierarchical,0.000423765042797
+CLIFF,collective,8192,0,0,0,Multi-lane,0.000432410355036
+CLIFF,collective,8192,1,0,0,Multi-lane,0.000427199372401
+CLIFF,collective,8192,2,0,0,Multi-lane,0.000434393140798
+CLIFF,collective,8704,0,0,0,MPI,0.00020980477954
+CLIFF,collective,8704,1,0,0,MPI,0.000233029791464
+CLIFF,collective,8704,2,0,0,MPI,0.000208092775817
+CLIFF,collective,8704,0,0,0,Bruck,0.00171377843556
+CLIFF,collective,8704,1,0,0,Bruck,0.00172690053781
+CLIFF,collective,8704,2,0,0,Bruck,0.0017159616109
+CLIFF,collective,8704,0,0,0,Locality,0.000359213367725
+CLIFF,collective,8704,1,0,0,Locality,0.00035715304936
+CLIFF,collective,8704,2,0,0,Locality,0.000360483846938
+CLIFF,collective,8704,0,0,0,Hierarchical,0.000893007420624
+CLIFF,collective,8704,1,0,0,Hierarchical,0.000893614798163
+CLIFF,collective,8704,2,0,0,Hierarchical,0.000894199280689
+CLIFF,collective,8704,0,0,0,Multi-lane,0.000448808306828
+CLIFF,collective,8704,1,0,0,Multi-lane,0.000450259074569
+CLIFF,collective,8704,2,0,0,Multi-lane,0.000448564377924
+CLIFF,collective,15360,0,0,0,MPI,0.000344302427645
+CLIFF,collective,15360,1,0,0,MPI,0.000327099657928
+CLIFF,collective,15360,2,0,0,MPI,0.000337705248967
+CLIFF,collective,15360,0,0,0,Bruck,0.00276798871346
+CLIFF,collective,15360,1,0,0,Bruck,0.00276334956288
+CLIFF,collective,15360,2,0,0,Bruck,0.00275680345173
+CLIFF,collective,15360,0,0,0,Locality,0.000602257515614
+CLIFF,collective,15360,1,0,0,Locality,0.000600255094469
+CLIFF,collective,15360,2,0,0,Locality,0.000601102753232
+CLIFF,collective,15360,0,0,0,Hierarchical,0.00122803892009
+CLIFF,collective,15360,1,0,0,Hierarchical,0.00120541732758
+CLIFF,collective,15360,2,0,0,Hierarchical,0.00122650751534
+CLIFF,collective,15360,0,0,0,Multi-lane,0.000760459961991
+CLIFF,collective,15360,1,0,0,Multi-lane,0.000743469999482
+CLIFF,collective,15360,2,0,0,Multi-lane,0.00074875059848
+CLIFF,collective,16352,0,0,0,MPI,0.000340481288731
+CLIFF,collective,16352,1,0,0,MPI,0.000346699419121
+CLIFF,collective,16352,2,0,0,MPI,0.000365157766889
+CLIFF,collective,16352,0,0,0,Bruck,0.00294071544583
+CLIFF,collective,16352,1,0,0,Bruck,0.00292092453068
+CLIFF,collective,16352,2,0,0,Bruck,0.00292170094326
+CLIFF,collective,16352,0,0,0,Locality,0.000630089780316
+CLIFF,collective,16352,1,0,0,Locality,0.000629023415968
+CLIFF,collective,16352,2,0,0,Locality,0.000629759160802
+CLIFF,collective,16352,0,0,0,Hierarchical,0.00144187283392
+CLIFF,collective,16352,1,0,0,Hierarchical,0.00144339539111
+CLIFF,collective,16352,2,0,0,Hierarchical,0.00147108368886
+CLIFF,collective,16352,0,0,0,Multi-lane,0.000788444497933
+CLIFF,collective,16352,1,0,0,Multi-lane,0.000790577071408
+CLIFF,collective,16352,2,0,0,Multi-lane,0.000782956369221
+CLIFF,collective,16368,0,0,0,MPI,0.000364040024579
+CLIFF,collective,16368,1,0,0,MPI,0.000358471181244
+CLIFF,collective,16368,2,0,0,MPI,0.000356141167382
+CLIFF,collective,16368,0,0,0,Bruck,0.00295484632564
+CLIFF,collective,16368,1,0,0,Bruck,0.0029426945063
+CLIFF,collective,16368,2,0,0,Bruck,0.00295873754658
+CLIFF,collective,16368,0,0,0,Locality,0.000663414597511
+CLIFF,collective,16368,1,0,0,Locality,0.000661369723578
+CLIFF,collective,16368,2,0,0,Locality,0.00066536750334
+CLIFF,collective,16368,0,0,0,Hierarchical,0.00147881529604
+CLIFF,collective,16368,1,0,0,Hierarchical,0.00147070231227
+CLIFF,collective,16368,2,0,0,Hierarchical,0.00146855910619
+CLIFF,collective,16368,0,0,0,Multi-lane,0.000788960373029
+CLIFF,collective,16368,1,0,0,Multi-lane,0.000781377777457
+CLIFF,collective,16368,2,0,0,Multi-lane,0.000793118029833
+CLIFF,collective,16384,0,0,0,MPI,0.000354924549659
+CLIFF,collective,16384,1,0,0,MPI,0.00033869765078
+CLIFF,collective,16384,2,0,0,MPI,0.000300272367895
+CLIFF,collective,16384,0,0,0,Bruck,0.00431199146745
+CLIFF,collective,16384,1,0,0,Bruck,0.00426556146704
+CLIFF,collective,16384,2,0,0,Bruck,0.00428125013908
+CLIFF,collective,16384,0,0,0,Locality,0.00188769865781
+CLIFF,collective,16384,1,0,0,Locality,0.00186728344609
+CLIFF,collective,16384,2,0,0,Locality,0.00194560030165
+CLIFF,collective,16384,0,0,0,Hierarchical,0.00202566144677
+CLIFF,collective,16384,1,0,0,Hierarchical,0.00201878448327
+CLIFF,collective,16384,2,0,0,Hierarchical,0.00203608884476
+CLIFF,collective,16384,0,0,0,Multi-lane,0.000793177479257
+CLIFF,collective,16384,1,0,0,Multi-lane,0.000787837896496
+CLIFF,collective,16384,2,0,0,Multi-lane,0.000781352088476
+CLIFF,collective,17408,0,0,0,MPI,0.000392831085871
+CLIFF,collective,17408,1,0,0,MPI,0.000338989154746
+CLIFF,collective,17408,2,0,0,MPI,0.000379952291648
+CLIFF,collective,17408,0,0,0,Bruck,0.0045533933832
+CLIFF,collective,17408,1,0,0,Bruck,0.00449731573462
+CLIFF,collective,17408,2,0,0,Bruck,0.00450114975683
+CLIFF,collective,17408,0,0,0,Locality,0.00190663003984
+CLIFF,collective,17408,1,0,0,Locality,0.00191782678788
+CLIFF,collective,17408,2,0,0,Locality,0.00195897409382
+CLIFF,collective,17408,0,0,0,Hierarchical,0.00209067195343
+CLIFF,collective,17408,1,0,0,Hierarchical,0.00209535045239
+CLIFF,collective,17408,2,0,0,Hierarchical,0.00208888032163
+CLIFF,collective,17408,0,0,0,Multi-lane,0.000838181159149
+CLIFF,collective,17408,1,0,0,Multi-lane,0.000838988615821
+CLIFF,collective,17408,2,0,0,Multi-lane,0.000824879544477
+CLIFF,collective,30720,0,0,0,MPI,0.000588641812404
+CLIFF,collective,30720,1,0,0,MPI,0.000562347626934
+CLIFF,collective,30720,2,0,0,MPI,0.000565204614153
+CLIFF,collective,30720,0,0,0,Bruck,0.00798594097917
+CLIFF,collective,30720,1,0,0,Bruck,0.00782422240203
+CLIFF,collective,30720,2,0,0,Bruck,0.00776153306166
+CLIFF,collective,30720,0,0,0,Locality,0.00317996041849
+CLIFF,collective,30720,1,0,0,Locality,0.0031275448855
+CLIFF,collective,30720,2,0,0,Locality,0.00306281455172
+CLIFF,collective,30720,0,0,0,Hierarchical,0.00335968929964
+CLIFF,collective,30720,1,0,0,Hierarchical,0.00334443415826
+CLIFF,collective,30720,2,0,0,Hierarchical,0.00334971987953
+CLIFF,collective,30720,0,0,0,Multi-lane,0.00140211793284
+CLIFF,collective,30720,1,0,0,Multi-lane,0.00139012909494
+CLIFF,collective,30720,2,0,0,Multi-lane,0.00140116348242
+CLIFF,collective,32736,0,0,0,MPI,0.000509870781874
+CLIFF,collective,32736,1,0,0,MPI,0.00050749303773
+CLIFF,collective,32736,2,0,0,MPI,0.000513034872711
+CLIFF,collective,32736,0,0,0,Bruck,0.00802265480161
+CLIFF,collective,32736,1,0,0,Bruck,0.00800738064572
+CLIFF,collective,32736,2,0,0,Bruck,0.00807959547577
+CLIFF,collective,32736,0,0,0,Locality,0.00325528493462
+CLIFF,collective,32736,1,0,0,Locality,0.00325415780147
+CLIFF,collective,32736,2,0,0,Locality,0.00321312295273
+CLIFF,collective,32736,0,0,0,Hierarchical,0.00321172232119
+CLIFF,collective,32736,1,0,0,Hierarchical,0.00323815379913
+CLIFF,collective,32736,2,0,0,Hierarchical,0.0032379195715
+CLIFF,collective,32736,0,0,0,Multi-lane,0.00147899154884
+CLIFF,collective,32736,1,0,0,Multi-lane,0.00147981980505
+CLIFF,collective,32736,2,0,0,Multi-lane,0.00147012753102
+CLIFF,collective,32768,0,0,0,MPI,0.00529919184434
+CLIFF,collective,32768,1,0,0,MPI,0.00527676947725
+CLIFF,collective,32768,2,0,0,MPI,0.0051687482434
+CLIFF,collective,32768,0,0,0,Bruck,0.00871132252117
+CLIFF,collective,32768,1,0,0,Bruck,0.00879152670192
+CLIFF,collective,32768,2,0,0,Bruck,0.0087037346481
+CLIFF,collective,32768,0,0,0,Locality,0.003246373885
+CLIFF,collective,32768,1,0,0,Locality,0.00322947193248
+CLIFF,collective,32768,2,0,0,Locality,0.00334079517052
+CLIFF,collective,32768,0,0,0,Hierarchical,0.00323357440842
+CLIFF,collective,32768,1,0,0,Hierarchical,0.00325096119195
+CLIFF,collective,32768,2,0,0,Hierarchical,0.00323703574638
+CLIFF,collective,32768,0,0,0,Multi-lane,0.00173727453997
+CLIFF,collective,32768,1,0,0,Multi-lane,0.00165164346496
+CLIFF,collective,32768,2,0,0,Multi-lane,0.00180013873614
+CLIFF,collective,34816,0,0,0,MPI,0.0040346722429
+CLIFF,collective,34816,1,0,0,MPI,0.00400678852263
+CLIFF,collective,34816,2,0,0,MPI,0.00381904592117
+CLIFF,collective,34816,0,0,0,Bruck,0.00906266015954
+CLIFF,collective,34816,1,0,0,Bruck,0.00898537311393
+CLIFF,collective,34816,2,0,0,Bruck,0.00905213411897
+CLIFF,collective,34816,0,0,0,Locality,0.00344321201555
+CLIFF,collective,34816,1,0,0,Locality,0.00341487908736
+CLIFF,collective,34816,2,0,0,Locality,0.00351888375978
+CLIFF,collective,34816,0,0,0,Hierarchical,0.00336151150987
+CLIFF,collective,34816,1,0,0,Hierarchical,0.00337502430193
+CLIFF,collective,34816,2,0,0,Hierarchical,0.00335303321481
+CLIFF,collective,34816,0,0,0,Multi-lane,0.00263698810401
+CLIFF,collective,34816,1,0,0,Multi-lane,0.00261365358407
+CLIFF,collective,34816,2,0,0,Multi-lane,0.00262960100857
+CLIFF,collective,61440,0,0,0,MPI,0.00534762457634
+CLIFF,collective,61440,1,0,0,MPI,0.00535998842679
+CLIFF,collective,61440,2,0,0,MPI,0.00543610239401
+CLIFF,collective,61440,0,0,0,Bruck,0.0155419132207
+CLIFF,collective,61440,1,0,0,Bruck,0.0155241633765
+CLIFF,collective,61440,2,0,0,Bruck,0.0155206349834
+CLIFF,collective,61440,0,0,0,Locality,0.00571922608651
+CLIFF,collective,61440,1,0,0,Locality,0.00574573385529
+CLIFF,collective,61440,2,0,0,Locality,0.00569135641369
+CLIFF,collective,61440,0,0,0,Hierarchical,0.0051758120923
+CLIFF,collective,61440,1,0,0,Hierarchical,0.00522333740567
+CLIFF,collective,61440,2,0,0,Hierarchical,0.00523010307613
+CLIFF,collective,61440,0,0,0,Multi-lane,0.00424534097935
+CLIFF,collective,61440,1,0,0,Multi-lane,0.00419163579742
+CLIFF,collective,61440,2,0,0,Multi-lane,0.00421549628178
+CLIFF,collective,65504,0,0,0,MPI,0.00668713535803
+CLIFF,collective,65504,1,0,0,MPI,0.00667196830424
+CLIFF,collective,65504,2,0,0,MPI,0.00672834242384
+CLIFF,collective,65504,0,0,0,Bruck,0.0173023169239
+CLIFF,collective,65504,1,0,0,Bruck,0.0172145915373
+CLIFF,collective,65504,2,0,0,Bruck,0.0172507571212
+CLIFF,collective,65504,0,0,0,Locality,0.00619010301307
+CLIFF,collective,65504,1,0,0,Locality,0.00614308286458
+CLIFF,collective,65504,2,0,0,Locality,0.00625903780262
+CLIFF,collective,65504,0,0,0,Hierarchical,0.00558296288364
+CLIFF,collective,65504,1,0,0,Hierarchical,0.00554690828236
+CLIFF,collective,65504,2,0,0,Hierarchical,0.00557734126536
+CLIFF,collective,65504,0,0,0,Multi-lane,0.00594622145096
+CLIFF,collective,65504,1,0,0,Multi-lane,0.00591580367958
+CLIFF,collective,65504,2,0,0,Multi-lane,0.00592904374935
+CLIFF,collective,65536,0,0,0,MPI,0.00662516034208
+CLIFF,collective,65536,1,0,0,MPI,0.00676223899548
+CLIFF,collective,65536,2,0,0,MPI,0.00667255744338
+CLIFF,collective,65536,0,0,0,Bruck,0.0171354423122
+CLIFF,collective,65536,1,0,0,Bruck,0.0175805011919
+CLIFF,collective,65536,2,0,0,Bruck,0.0172610261943
+CLIFF,collective,65536,0,0,0,Locality,0.00619158009067
+CLIFF,collective,65536,1,0,0,Locality,0.00620725999276
+CLIFF,collective,65536,2,0,0,Locality,0.00632958207279
+CLIFF,collective,65536,0,0,0,Hierarchical,0.00578795233741
+CLIFF,collective,65536,1,0,0,Hierarchical,0.0055849737643
+CLIFF,collective,65536,2,0,0,Hierarchical,0.00556134106591
+CLIFF,collective,65536,0,0,0,Multi-lane,0.00595434157488
+CLIFF,collective,65536,1,0,0,Multi-lane,0.00599383950854
+CLIFF,collective,65536,2,0,0,Multi-lane,0.00599832817291
+CLIFF,collective,69632,0,0,0,MPI,0.00710191414692
+CLIFF,collective,69632,1,0,0,MPI,0.00680663320236
+CLIFF,collective,69632,2,0,0,MPI,0.00710881974859
+CLIFF,collective,69632,0,0,0,Bruck,0.01839603538
+CLIFF,collective,69632,1,0,0,Bruck,0.0181452789499
+CLIFF,collective,69632,2,0,0,Bruck,0.018302681235
+CLIFF,collective,69632,0,0,0,Locality,0.00657116086222
+CLIFF,collective,69632,1,0,0,Locality,0.00647680919307
+CLIFF,collective,69632,2,0,0,Locality,0.0066702584736
+CLIFF,collective,69632,0,0,0,Hierarchical,0.00586516906818
+CLIFF,collective,69632,1,0,0,Hierarchical,0.00588503254888
+CLIFF,collective,69632,2,0,0,Hierarchical,0.00590253256572
+CLIFF,collective,69632,0,0,0,Multi-lane,0.00638191859859
+CLIFF,collective,69632,1,0,0,Multi-lane,0.00635405102124
+CLIFF,collective,69632,2,0,0,Multi-lane,0.00624018209055
+CLIFF_VERIFIED,collective
+CONTROL_DONE,1,auto,collective
+CONTROL,1,auto,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132608] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132608] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132608] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132608] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105928] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166187] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105928] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166187] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105928] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166187] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105928] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166187] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:166798] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:166798] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:166798] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:166798] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,4,compute02.local
+PLACEMENT,12,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,5,compute02.local
+PLACEMENT,13,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,6,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,7,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,11,compute03.local
+CLIFF,exchange,61440,0,1,0,Exchange,9.90536840012e-05
+CLIFF,exchange,61440,1,1,0,Exchange,0.000104774798577
+CLIFF,exchange,61440,2,1,0,Exchange,8.27546076228e-05
+CLIFF,exchange,61440,0,1,1,Exchange,8.07030592114e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.24642678102e-05
+CLIFF,exchange,61440,2,1,1,Exchange,0.000116905895993
+CLIFF,exchange,61440,0,4,0,Exchange,0.000106680827836
+CLIFF,exchange,61440,1,4,0,Exchange,0.000101544195786
+CLIFF,exchange,61440,2,4,0,Exchange,9.47033210347e-05
+CLIFF,exchange,61440,0,4,1,Exchange,0.000106556961934
+CLIFF,exchange,61440,1,4,1,Exchange,0.000109935800234
+CLIFF,exchange,61440,2,4,1,Exchange,9.77561964343e-05
+CLIFF,exchange,65408,0,1,0,Exchange,8.21812233577e-05
+CLIFF,exchange,65408,1,1,0,Exchange,8.43648643543e-05
+CLIFF,exchange,65408,2,1,0,Exchange,7.8927182282e-05
+CLIFF,exchange,65408,0,1,1,Exchange,7.97413134327e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.95362672458e-05
+CLIFF,exchange,65408,2,1,1,Exchange,8.40832944959e-05
+CLIFF,exchange,65408,0,4,0,Exchange,9.62320094307e-05
+CLIFF,exchange,65408,1,4,0,Exchange,9.46399910996e-05
+CLIFF,exchange,65408,2,4,0,Exchange,9.57707719256e-05
+CLIFF,exchange,65408,0,4,1,Exchange,0.000100915863489
+CLIFF,exchange,65408,1,4,1,Exchange,9.62652266026e-05
+CLIFF,exchange,65408,2,4,1,Exchange,0.000103600866472
+CLIFF,exchange,65472,0,1,0,Exchange,9.45137192806e-05
+CLIFF,exchange,65472,1,1,0,Exchange,8.76773459216e-05
+CLIFF,exchange,65472,2,1,0,Exchange,9.11289826035e-05
+CLIFF,exchange,65472,0,1,1,Exchange,9.01081754516e-05
+CLIFF,exchange,65472,1,1,1,Exchange,9.97091022631e-05
+CLIFF,exchange,65472,2,1,1,Exchange,0.000106234879543
+CLIFF,exchange,65472,0,4,0,Exchange,0.000124394427985
+CLIFF,exchange,65472,1,4,0,Exchange,0.00012854548792
+CLIFF,exchange,65472,2,4,0,Exchange,0.000121665963282
+CLIFF,exchange,65472,0,4,1,Exchange,0.00013042272379
+CLIFF,exchange,65472,1,4,1,Exchange,0.000118444984158
+CLIFF,exchange,65472,2,4,1,Exchange,0.000129441653068
+CLIFF,exchange,65504,0,1,0,Exchange,0.000192573992535
+CLIFF,exchange,65504,1,1,0,Exchange,0.000188592355698
+CLIFF,exchange,65504,2,1,0,Exchange,0.000189548823982
+CLIFF,exchange,65504,0,1,1,Exchange,0.000732326569657
+CLIFF,exchange,65504,1,1,1,Exchange,0.000737492693588
+CLIFF,exchange,65504,2,1,1,Exchange,0.000734752044082
+CLIFF,exchange,65504,0,4,0,Exchange,0.000253339686121
+CLIFF,exchange,65504,1,4,0,Exchange,0.000247598004838
+CLIFF,exchange,65504,2,4,0,Exchange,0.000239692705994
+CLIFF,exchange,65504,0,4,1,Exchange,0.0017001493834
+CLIFF,exchange,65504,1,4,1,Exchange,0.001682678548
+CLIFF,exchange,65504,2,4,1,Exchange,0.00168645087009
+CLIFF,exchange,65520,0,1,0,Exchange,0.000194229030361
+CLIFF,exchange,65520,1,1,0,Exchange,0.000193658284843
+CLIFF,exchange,65520,2,1,0,Exchange,0.000191482094427
+CLIFF,exchange,65520,0,1,1,Exchange,0.000732235688095
+CLIFF,exchange,65520,1,1,1,Exchange,0.000726639836406
+CLIFF,exchange,65520,2,1,1,Exchange,0.000737694402536
+CLIFF,exchange,65520,0,4,0,Exchange,0.000247513021653
+CLIFF,exchange,65520,1,4,0,Exchange,0.000244282030811
+CLIFF,exchange,65520,2,4,0,Exchange,0.000248278180758
+CLIFF,exchange,65520,0,4,1,Exchange,0.00181011933212
+CLIFF,exchange,65520,1,4,1,Exchange,0.00158495207628
+CLIFF,exchange,65520,2,4,1,Exchange,0.00173823985582
+CLIFF,exchange,65536,0,1,0,Exchange,0.000194243776302
+CLIFF,exchange,65536,1,1,0,Exchange,0.000191999832168
+CLIFF,exchange,65536,2,1,0,Exchange,0.000191839799906
+CLIFF,exchange,65536,0,1,1,Exchange,0.000725325507422
+CLIFF,exchange,65536,1,1,1,Exchange,0.000736209796742
+CLIFF,exchange,65536,2,1,1,Exchange,0.000682528673982
+CLIFF,exchange,65536,0,4,0,Exchange,0.000247652021547
+CLIFF,exchange,65536,1,4,0,Exchange,0.000246532028541
+CLIFF,exchange,65536,2,4,0,Exchange,0.00024403926606
+CLIFF,exchange,65536,0,4,1,Exchange,0.00163395043152
+CLIFF,exchange,65536,1,4,1,Exchange,0.00198547487768
+CLIFF,exchange,65536,2,4,1,Exchange,0.00145232584327
+CLIFF,exchange,65552,0,1,0,Exchange,0.000763580591107
+CLIFF,exchange,65552,1,1,0,Exchange,0.000772255084788
+CLIFF,exchange,65552,2,1,0,Exchange,0.000771983914698
+CLIFF,exchange,65552,0,1,1,Exchange,0.000664338624726
+CLIFF,exchange,65552,1,1,1,Exchange,0.000691904453561
+CLIFF,exchange,65552,2,1,1,Exchange,0.000825705084329
+CLIFF,exchange,65552,0,4,0,Exchange,0.00126464168231
+CLIFF,exchange,65552,1,4,0,Exchange,0.00123034355541
+CLIFF,exchange,65552,2,4,0,Exchange,0.00127037630106
+CLIFF,exchange,65552,0,4,1,Exchange,0.00125949271023
+CLIFF,exchange,65552,1,4,1,Exchange,0.00121187209152
+CLIFF,exchange,65552,2,4,1,Exchange,0.00122168178981
+CLIFF,exchange,69632,0,1,0,Exchange,0.000792200289046
+CLIFF,exchange,69632,1,1,0,Exchange,0.000792640882234
+CLIFF,exchange,69632,2,1,0,Exchange,0.000792485506584
+CLIFF,exchange,69632,0,1,1,Exchange,0.000792646935831
+CLIFF,exchange,69632,1,1,1,Exchange,0.000792709644884
+CLIFF,exchange,69632,2,1,1,Exchange,0.000920802742864
+CLIFF,exchange,69632,0,4,0,Exchange,0.00132957651901
+CLIFF,exchange,69632,1,4,0,Exchange,0.00130420853384
+CLIFF,exchange,69632,2,4,0,Exchange,0.00129911319042
+CLIFF,exchange,69632,0,4,1,Exchange,0.00130375738566
+CLIFF,exchange,69632,1,4,1,Exchange,0.00130195512126
+CLIFF,exchange,69632,2,4,1,Exchange,0.00132942238512
+CLIFF,exchange,122880,0,1,0,Exchange,0.00108118727803
+CLIFF,exchange,122880,1,1,0,Exchange,0.00112710660324
+CLIFF,exchange,122880,2,1,0,Exchange,0.0011270584849
+CLIFF,exchange,122880,0,1,1,Exchange,0.00112687656656
+CLIFF,exchange,122880,1,1,1,Exchange,0.0011269551081
+CLIFF,exchange,122880,2,1,1,Exchange,0.00126436538994
+CLIFF,exchange,122880,0,4,0,Exchange,0.00233990342046
+CLIFF,exchange,122880,1,4,0,Exchange,0.00238998653367
+CLIFF,exchange,122880,2,4,0,Exchange,0.00229168566875
+CLIFF,exchange,122880,0,4,1,Exchange,0.00225497370896
+CLIFF,exchange,122880,1,4,1,Exchange,0.00230524588066
+CLIFF,exchange,122880,2,4,1,Exchange,0.00221981325497
+CLIFF,exchange,130944,0,1,0,Exchange,0.00117678272848
+CLIFF,exchange,130944,1,1,0,Exchange,0.00118548066045
+CLIFF,exchange,130944,2,1,0,Exchange,0.00116477751484
+CLIFF,exchange,130944,0,1,1,Exchange,0.00122855355342
+CLIFF,exchange,130944,1,1,1,Exchange,0.00123024561132
+CLIFF,exchange,130944,2,1,1,Exchange,0.00148989027366
+CLIFF,exchange,130944,0,4,0,Exchange,0.00264101033099
+CLIFF,exchange,130944,1,4,0,Exchange,0.00264637793104
+CLIFF,exchange,130944,2,4,0,Exchange,0.00256648814927
+CLIFF,exchange,130944,0,4,1,Exchange,0.00263982638717
+CLIFF,exchange,130944,1,4,1,Exchange,0.00255554006435
+CLIFF,exchange,130944,2,4,1,Exchange,0.00236260176947
+CLIFF,exchange,131008,0,1,0,Exchange,0.00117042063115
+CLIFF,exchange,131008,1,1,0,Exchange,0.00118534235905
+CLIFF,exchange,131008,2,1,0,Exchange,0.00118054441797
+CLIFF,exchange,131008,0,1,1,Exchange,0.00127196389561
+CLIFF,exchange,131008,1,1,1,Exchange,0.0011619728369
+CLIFF,exchange,131008,2,1,1,Exchange,0.00151505903341
+CLIFF,exchange,131008,0,4,0,Exchange,0.00256340221191
+CLIFF,exchange,131008,1,4,0,Exchange,0.00244590865138
+CLIFF,exchange,131008,2,4,0,Exchange,0.0025888873109
+CLIFF,exchange,131008,0,4,1,Exchange,0.00256288594877
+CLIFF,exchange,131008,1,4,1,Exchange,0.00265663435372
+CLIFF,exchange,131008,2,4,1,Exchange,0.00234083466542
+CLIFF,exchange,131040,0,1,0,Exchange,0.00118288227047
+CLIFF,exchange,131040,1,1,0,Exchange,0.00118274528844
+CLIFF,exchange,131040,2,1,0,Exchange,0.00116928922944
+CLIFF,exchange,131040,0,1,1,Exchange,0.00126393698156
+CLIFF,exchange,131040,1,1,1,Exchange,0.00122238843081
+CLIFF,exchange,131040,2,1,1,Exchange,0.00155914962913
+CLIFF,exchange,131040,0,4,0,Exchange,0.00260246715819
+CLIFF,exchange,131040,1,4,0,Exchange,0.00262915133499
+CLIFF,exchange,131040,2,4,0,Exchange,0.00244665068264
+CLIFF,exchange,131040,0,4,1,Exchange,0.00254286484172
+CLIFF,exchange,131040,1,4,1,Exchange,0.00249041042601
+CLIFF,exchange,131040,2,4,1,Exchange,0.00244848732837
+CLIFF,exchange,131056,0,1,0,Exchange,0.00117878041541
+CLIFF,exchange,131056,1,1,0,Exchange,0.00116875038172
+CLIFF,exchange,131056,2,1,0,Exchange,0.00118613538022
+CLIFF,exchange,131056,0,1,1,Exchange,0.00124242086895
+CLIFF,exchange,131056,1,1,1,Exchange,0.00119483921056
+CLIFF,exchange,131056,2,1,1,Exchange,0.00147491615886
+CLIFF,exchange,131056,0,4,0,Exchange,0.00305456668139
+CLIFF,exchange,131056,1,4,0,Exchange,0.00260682706721
+CLIFF,exchange,131056,2,4,0,Exchange,0.00251339112098
+CLIFF,exchange,131056,0,4,1,Exchange,0.00241285756541
+CLIFF,exchange,131056,1,4,1,Exchange,0.00265578351294
+CLIFF,exchange,131056,2,4,1,Exchange,0.00236402102746
+CLIFF,exchange,131072,0,1,0,Exchange,0.00119057297707
+CLIFF,exchange,131072,1,1,0,Exchange,0.0011948531804
+CLIFF,exchange,131072,2,1,0,Exchange,0.00119351432659
+CLIFF,exchange,131072,0,1,1,Exchange,0.00119482818991
+CLIFF,exchange,131072,1,1,1,Exchange,0.00119497751196
+CLIFF,exchange,131072,2,1,1,Exchange,0.0014962934268
+CLIFF,exchange,131072,0,4,0,Exchange,0.00239903813538
+CLIFF,exchange,131072,1,4,0,Exchange,0.00320067210123
+CLIFF,exchange,131072,2,4,0,Exchange,0.00355934576752
+CLIFF,exchange,131072,0,4,1,Exchange,0.00254564600376
+CLIFF,exchange,131072,1,4,1,Exchange,0.00253910392833
+CLIFF,exchange,131072,2,4,1,Exchange,0.00244290498085
+CLIFF,exchange,139264,0,1,0,Exchange,0.00121568826338
+CLIFF,exchange,139264,1,1,0,Exchange,0.00114886253141
+CLIFF,exchange,139264,2,1,0,Exchange,0.00112970670064
+CLIFF,exchange,139264,0,1,1,Exchange,0.0012328758991
+CLIFF,exchange,139264,1,1,1,Exchange,0.00119888914439
+CLIFF,exchange,139264,2,1,1,Exchange,0.00152546881388
+CLIFF,exchange,139264,0,4,0,Exchange,0.0028601649683
+CLIFF,exchange,139264,1,4,0,Exchange,0.00279761276518
+CLIFF,exchange,139264,2,4,0,Exchange,0.00278425449505
+CLIFF,exchange,139264,0,4,1,Exchange,0.00271208312673
+CLIFF,exchange,139264,1,4,1,Exchange,0.00272304184424
+CLIFF,exchange,139264,2,4,1,Exchange,0.00262282773231
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,1,auto,exchange
+CONTROL,1,ib0,collective
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132629] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132629] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132629] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132629] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166240] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166240] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166240] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166240] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105983] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105983] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105983] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105983] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:166859] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:166859] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:166859] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:166859] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,13,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,14,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,15,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,11,compute03.local
+PLACEMENT,4,compute02.local
+PLACEMENT,5,compute02.local
+PLACEMENT,6,compute02.local
+PLACEMENT,7,compute02.local
+CLIFF,collective,3072,0,0,0,MPI,0.000157532282174
+CLIFF,collective,3072,1,0,0,MPI,0.000145836733282
+CLIFF,collective,3072,2,0,0,MPI,0.000140419229865
+CLIFF,collective,3072,0,0,0,Bruck,0.000192313843096
+CLIFF,collective,3072,1,0,0,Bruck,0.000191109487787
+CLIFF,collective,3072,2,0,0,Bruck,0.000194256038715
+CLIFF,collective,3072,0,0,0,Locality,0.000150223107388
+CLIFF,collective,3072,1,0,0,Locality,0.000148154096678
+CLIFF,collective,3072,2,0,0,Locality,0.000148341447736
+CLIFF,collective,3072,0,0,0,Hierarchical,0.000141771587854
+CLIFF,collective,3072,1,0,0,Hierarchical,0.000146388852348
+CLIFF,collective,3072,2,0,0,Hierarchical,0.000149371024842
+CLIFF,collective,3072,0,0,0,Multi-lane,0.000203253468499
+CLIFF,collective,3072,1,0,0,Multi-lane,0.000202532857656
+CLIFF,collective,3072,2,0,0,Multi-lane,0.000202492500345
+CLIFF,collective,3124,0,0,0,MPI,0.000141257575403
+CLIFF,collective,3124,1,0,0,MPI,0.000146014150232
+CLIFF,collective,3124,2,0,0,MPI,0.000151050587495
+CLIFF,collective,3124,0,0,0,Bruck,0.000191000523046
+CLIFF,collective,3124,1,0,0,Bruck,0.000189684874689
+CLIFF,collective,3124,2,0,0,Bruck,0.000192306935787
+CLIFF,collective,3124,0,0,0,Locality,0.000157005774478
+CLIFF,collective,3124,1,0,0,Locality,0.000148573812718
+CLIFF,collective,3124,2,0,0,Locality,0.000148614558081
+CLIFF,collective,3124,0,0,0,Hierarchical,0.00013959609593
+CLIFF,collective,3124,1,0,0,Hierarchical,0.000151189354559
+CLIFF,collective,3124,2,0,0,Hierarchical,0.000147506982709
+CLIFF,collective,3124,0,0,0,Multi-lane,0.000203909041981
+CLIFF,collective,3124,1,0,0,Multi-lane,0.000203665889179
+CLIFF,collective,3124,2,0,0,Multi-lane,0.000205829273909
+CLIFF,collective,3128,0,0,0,MPI,0.000136147097995
+CLIFF,collective,3128,1,0,0,MPI,0.000137482925008
+CLIFF,collective,3128,2,0,0,MPI,0.000150957067187
+CLIFF,collective,3128,0,0,0,Bruck,0.000191974376018
+CLIFF,collective,3128,1,0,0,Bruck,0.000188510476922
+CLIFF,collective,3128,2,0,0,Bruck,0.000190528497721
+CLIFF,collective,3128,0,0,0,Locality,0.000149427214637
+CLIFF,collective,3128,1,0,0,Locality,0.000149827217683
+CLIFF,collective,3128,2,0,0,Locality,0.000150799751282
+CLIFF,collective,3128,0,0,0,Hierarchical,0.000141267975171
+CLIFF,collective,3128,1,0,0,Hierarchical,0.000148488596703
+CLIFF,collective,3128,2,0,0,Hierarchical,0.000156422611326
+CLIFF,collective,3128,0,0,0,Multi-lane,0.000205522635952
+CLIFF,collective,3128,1,0,0,Multi-lane,0.000207512639463
+CLIFF,collective,3128,2,0,0,Multi-lane,0.000204835164671
+CLIFF,collective,4096,0,0,0,MPI,0.0001635789716
+CLIFF,collective,4096,1,0,0,MPI,0.000151706781859
+CLIFF,collective,4096,2,0,0,MPI,0.000158841178442
+CLIFF,collective,4096,0,0,0,Bruck,0.000231964901711
+CLIFF,collective,4096,1,0,0,Bruck,0.000231916938598
+CLIFF,collective,4096,2,0,0,Bruck,0.000236661406234
+CLIFF,collective,4096,0,0,0,Locality,0.00018778629601
+CLIFF,collective,4096,1,0,0,Locality,0.000191811316957
+CLIFF,collective,4096,2,0,0,Locality,0.000185222520183
+CLIFF,collective,4096,0,0,0,Hierarchical,0.000176794128492
+CLIFF,collective,4096,1,0,0,Hierarchical,0.000184647971764
+CLIFF,collective,4096,2,0,0,Hierarchical,0.000184591626748
+CLIFF,collective,4096,0,0,0,Multi-lane,0.000246381231894
+CLIFF,collective,4096,1,0,0,Multi-lane,0.000248016789556
+CLIFF,collective,4096,2,0,0,Multi-lane,0.000245517197375
+CLIFF,collective,7680,0,0,0,MPI,0.000232785241678
+CLIFF,collective,7680,1,0,0,MPI,0.000200004627307
+CLIFF,collective,7680,2,0,0,MPI,0.00021013058722
+CLIFF,collective,7680,0,0,0,Bruck,0.000365938370426
+CLIFF,collective,7680,1,0,0,Bruck,0.000363341066986
+CLIFF,collective,7680,2,0,0,Bruck,0.000364509488766
+CLIFF,collective,7680,0,0,0,Locality,0.000315959642952
+CLIFF,collective,7680,1,0,0,Locality,0.000311741605401
+CLIFF,collective,7680,2,0,0,Locality,0.000312083323176
+CLIFF,collective,7680,0,0,0,Hierarchical,0.00027459479558
+CLIFF,collective,7680,1,0,0,Hierarchical,0.000289438602825
+CLIFF,collective,7680,2,0,0,Hierarchical,0.000290795306986
+CLIFF,collective,7680,0,0,0,Multi-lane,0.00039957719855
+CLIFF,collective,7680,1,0,0,Multi-lane,0.000397290491189
+CLIFF,collective,7680,2,0,0,Multi-lane,0.000401820832243
+CLIFF,collective,8176,0,0,0,MPI,0.000213989677529
+CLIFF,collective,8176,1,0,0,MPI,0.000213293746735
+CLIFF,collective,8176,2,0,0,MPI,0.000226825863744
+CLIFF,collective,8176,0,0,0,Bruck,0.000377782310049
+CLIFF,collective,8176,1,0,0,Bruck,0.000378193721796
+CLIFF,collective,8176,2,0,0,Bruck,0.000376255251467
+CLIFF,collective,8176,0,0,0,Locality,0.000338663424676
+CLIFF,collective,8176,1,0,0,Locality,0.000337409088388
+CLIFF,collective,8176,2,0,0,Locality,0.000339718457932
+CLIFF,collective,8176,0,0,0,Hierarchical,0.000293430018549
+CLIFF,collective,8176,1,0,0,Hierarchical,0.000289975277459
+CLIFF,collective,8176,2,0,0,Hierarchical,0.000289415630201
+CLIFF,collective,8176,0,0,0,Multi-lane,0.000425998664772
+CLIFF,collective,8176,1,0,0,Multi-lane,0.00042432321546
+CLIFF,collective,8176,2,0,0,Multi-lane,0.000428333257635
+CLIFF,collective,8192,0,0,0,MPI,0.000219334460174
+CLIFF,collective,8192,1,0,0,MPI,0.000230313278735
+CLIFF,collective,8192,2,0,0,MPI,0.00023115449585
+CLIFF,collective,8192,0,0,0,Bruck,0.000467054313049
+CLIFF,collective,8192,1,0,0,Bruck,0.000466294198607
+CLIFF,collective,8192,2,0,0,Bruck,0.000470584724098
+CLIFF,collective,8192,0,0,0,Locality,0.000342150296395
+CLIFF,collective,8192,1,0,0,Locality,0.000345042829091
+CLIFF,collective,8192,2,0,0,Locality,0.000336975169679
+CLIFF,collective,8192,0,0,0,Hierarchical,0.000344552798197
+CLIFF,collective,8192,1,0,0,Hierarchical,0.000343668507412
+CLIFF,collective,8192,2,0,0,Hierarchical,0.000345433829352
+CLIFF,collective,8192,0,0,0,Multi-lane,0.000424975762144
+CLIFF,collective,8192,1,0,0,Multi-lane,0.000421202120682
+CLIFF,collective,8192,2,0,0,Multi-lane,0.000426049732293
+CLIFF,collective,8704,0,0,0,MPI,0.000238641009976
+CLIFF,collective,8704,1,0,0,MPI,0.000234670781841
+CLIFF,collective,8704,2,0,0,MPI,0.000238878031572
+CLIFF,collective,8704,0,0,0,Bruck,0.000485154877727
+CLIFF,collective,8704,1,0,0,Bruck,0.00048803530323
+CLIFF,collective,8704,2,0,0,Bruck,0.000486256399502
+CLIFF,collective,8704,0,0,0,Locality,0.000350303249434
+CLIFF,collective,8704,1,0,0,Locality,0.000351927476004
+CLIFF,collective,8704,2,0,0,Locality,0.000350030915191
+CLIFF,collective,8704,0,0,0,Hierarchical,0.000360284388686
+CLIFF,collective,8704,1,0,0,Hierarchical,0.000357190457483
+CLIFF,collective,8704,2,0,0,Hierarchical,0.000357944285497
+CLIFF,collective,8704,0,0,0,Multi-lane,0.00044676863278
+CLIFF,collective,8704,1,0,0,Multi-lane,0.000445385075485
+CLIFF,collective,8704,2,0,0,Multi-lane,0.000451303708057
+CLIFF,collective,15360,0,0,0,MPI,0.000359511313339
+CLIFF,collective,15360,1,0,0,MPI,0.000385407203188
+CLIFF,collective,15360,2,0,0,MPI,0.000380379070217
+CLIFF,collective,15360,0,0,0,Bruck,0.000709724922975
+CLIFF,collective,15360,1,0,0,Bruck,0.000692892742033
+CLIFF,collective,15360,2,0,0,Bruck,0.000685154537981
+CLIFF,collective,15360,0,0,0,Locality,0.000602486543357
+CLIFF,collective,15360,1,0,0,Locality,0.000601704310005
+CLIFF,collective,15360,2,0,0,Locality,0.000603293534368
+CLIFF,collective,15360,0,0,0,Hierarchical,0.000539782457054
+CLIFF,collective,15360,1,0,0,Hierarchical,0.000535473615552
+CLIFF,collective,15360,2,0,0,Hierarchical,0.000535920417557
+CLIFF,collective,15360,0,0,0,Multi-lane,0.000744509122645
+CLIFF,collective,15360,1,0,0,Multi-lane,0.000740426282088
+CLIFF,collective,15360,2,0,0,Multi-lane,0.000748426808665
+CLIFF,collective,16352,0,0,0,MPI,0.000380366497363
+CLIFF,collective,16352,1,0,0,MPI,0.000356192079683
+CLIFF,collective,16352,2,0,0,MPI,0.000362211605534
+CLIFF,collective,16352,0,0,0,Bruck,0.000710879142086
+CLIFF,collective,16352,1,0,0,Bruck,0.000714274744193
+CLIFF,collective,16352,2,0,0,Bruck,0.000733908886711
+CLIFF,collective,16352,0,0,0,Locality,0.000625425872083
+CLIFF,collective,16352,1,0,0,Locality,0.000623268075287
+CLIFF,collective,16352,2,0,0,Locality,0.000622761823858
+CLIFF,collective,16352,0,0,0,Hierarchical,0.00056019386587
+CLIFF,collective,16352,1,0,0,Hierarchical,0.000560476134221
+CLIFF,collective,16352,2,0,0,Hierarchical,0.00056122809959
+CLIFF,collective,16352,0,0,0,Multi-lane,0.000775292826196
+CLIFF,collective,16352,1,0,0,Multi-lane,0.000767001726975
+CLIFF,collective,16352,2,0,0,Multi-lane,0.000773538757736
+CLIFF,collective,16368,0,0,0,MPI,0.000368758880844
+CLIFF,collective,16368,1,0,0,MPI,0.000358297722414
+CLIFF,collective,16368,2,0,0,MPI,0.000363588643571
+CLIFF,collective,16368,0,0,0,Bruck,0.000835854016865
+CLIFF,collective,16368,1,0,0,Bruck,0.000818600102017
+CLIFF,collective,16368,2,0,0,Bruck,0.00078904380401
+CLIFF,collective,16368,0,0,0,Locality,0.000651913462207
+CLIFF,collective,16368,1,0,0,Locality,0.000672343807916
+CLIFF,collective,16368,2,0,0,Locality,0.000658957365279
+CLIFF,collective,16368,0,0,0,Hierarchical,0.000594723814478
+CLIFF,collective,16368,1,0,0,Hierarchical,0.000600091104085
+CLIFF,collective,16368,2,0,0,Hierarchical,0.000596792980408
+CLIFF,collective,16368,0,0,0,Multi-lane,0.000776396288226
+CLIFF,collective,16368,1,0,0,Multi-lane,0.000781824734683
+CLIFF,collective,16368,2,0,0,Multi-lane,0.000784198210264
+CLIFF,collective,16384,0,0,0,MPI,0.000359496024127
+CLIFF,collective,16384,1,0,0,MPI,0.000370654122283
+CLIFF,collective,16384,2,0,0,MPI,0.000372574198991
+CLIFF,collective,16384,0,0,0,Bruck,0.000878000554318
+CLIFF,collective,16384,1,0,0,Bruck,0.000892616497974
+CLIFF,collective,16384,2,0,0,Bruck,0.000886246251563
+CLIFF,collective,16384,0,0,0,Locality,0.000802888302132
+CLIFF,collective,16384,1,0,0,Locality,0.000810662517324
+CLIFF,collective,16384,2,0,0,Locality,0.000800689371924
+CLIFF,collective,16384,0,0,0,Hierarchical,0.000644820199038
+CLIFF,collective,16384,1,0,0,Hierarchical,0.000651825064172
+CLIFF,collective,16384,2,0,0,Hierarchical,0.000638232721637
+CLIFF,collective,16384,0,0,0,Multi-lane,0.000788103090599
+CLIFF,collective,16384,1,0,0,Multi-lane,0.000774466355021
+CLIFF,collective,16384,2,0,0,Multi-lane,0.000775555614382
+CLIFF,collective,17408,0,0,0,MPI,0.000388975565632
+CLIFF,collective,17408,1,0,0,MPI,0.000379394584646
+CLIFF,collective,17408,2,0,0,MPI,0.000371053737278
+CLIFF,collective,17408,0,0,0,Bruck,0.000877864037951
+CLIFF,collective,17408,1,0,0,Bruck,0.00092008865128
+CLIFF,collective,17408,2,0,0,Bruck,0.000895068980753
+CLIFF,collective,17408,0,0,0,Locality,0.000816619256511
+CLIFF,collective,17408,1,0,0,Locality,0.000849306816235
+CLIFF,collective,17408,2,0,0,Locality,0.000824104373654
+CLIFF,collective,17408,0,0,0,Hierarchical,0.000662783548857
+CLIFF,collective,17408,1,0,0,Hierarchical,0.000668444593127
+CLIFF,collective,17408,2,0,0,Hierarchical,0.000660044296334
+CLIFF,collective,17408,0,0,0,Multi-lane,0.000815329840407
+CLIFF,collective,17408,1,0,0,Multi-lane,0.0008231770092
+CLIFF,collective,17408,2,0,0,Multi-lane,0.000828433626642
+CLIFF,collective,30720,0,0,0,MPI,0.000564535924544
+CLIFF,collective,30720,1,0,0,MPI,0.000561238887409
+CLIFF,collective,30720,2,0,0,MPI,0.00057037663646
+CLIFF,collective,30720,0,0,0,Bruck,0.00124401894088
+CLIFF,collective,30720,1,0,0,Bruck,0.00125558301806
+CLIFF,collective,30720,2,0,0,Bruck,0.00125931762159
+CLIFF,collective,30720,0,0,0,Locality,0.00126850457552
+CLIFF,collective,30720,1,0,0,Locality,0.00134877162054
+CLIFF,collective,30720,2,0,0,Locality,0.00136242434382
+CLIFF,collective,30720,0,0,0,Hierarchical,0.00103299482726
+CLIFF,collective,30720,1,0,0,Hierarchical,0.00103540920342
+CLIFF,collective,30720,2,0,0,Hierarchical,0.00103369044761
+CLIFF,collective,30720,0,0,0,Multi-lane,0.00138477934524
+CLIFF,collective,30720,1,0,0,Multi-lane,0.00139810688173
+CLIFF,collective,30720,2,0,0,Multi-lane,0.00137613085099
+CLIFF,collective,32736,0,0,0,MPI,0.000573561061174
+CLIFF,collective,32736,1,0,0,MPI,0.00052207071955
+CLIFF,collective,32736,2,0,0,MPI,0.000519662241762
+CLIFF,collective,32736,0,0,0,Bruck,0.00147485430352
+CLIFF,collective,32736,1,0,0,Bruck,0.00147837315065
+CLIFF,collective,32736,2,0,0,Bruck,0.00150883624641
+CLIFF,collective,32736,0,0,0,Locality,0.00130074665261
+CLIFF,collective,32736,1,0,0,Locality,0.0012929730583
+CLIFF,collective,32736,2,0,0,Locality,0.00129571650177
+CLIFF,collective,32736,0,0,0,Hierarchical,0.00112379412167
+CLIFF,collective,32736,1,0,0,Hierarchical,0.00112190772779
+CLIFF,collective,32736,2,0,0,Hierarchical,0.00110500530961
+CLIFF,collective,32736,0,0,0,Multi-lane,0.00148188260694
+CLIFF,collective,32736,1,0,0,Multi-lane,0.00146824012821
+CLIFF,collective,32736,2,0,0,Multi-lane,0.00148451623196
+CLIFF,collective,32768,0,0,0,MPI,0.0009404651355
+CLIFF,collective,32768,1,0,0,MPI,0.000932547574242
+CLIFF,collective,32768,2,0,0,MPI,0.000933147656421
+CLIFF,collective,32768,0,0,0,Bruck,0.00155279808678
+CLIFF,collective,32768,1,0,0,Bruck,0.00155874590079
+CLIFF,collective,32768,2,0,0,Bruck,0.00163757785534
+CLIFF,collective,32768,0,0,0,Locality,0.00130930170417
+CLIFF,collective,32768,1,0,0,Locality,0.00131771084853
+CLIFF,collective,32768,2,0,0,Locality,0.0013151774959
+CLIFF,collective,32768,0,0,0,Hierarchical,0.00110548005129
+CLIFF,collective,32768,1,0,0,Hierarchical,0.00110362951333
+CLIFF,collective,32768,2,0,0,Hierarchical,0.00110471023557
+CLIFF,collective,32768,0,0,0,Multi-lane,0.00157460748839
+CLIFF,collective,32768,1,0,0,Multi-lane,0.00155644964737
+CLIFF,collective,32768,2,0,0,Multi-lane,0.00156133482233
+CLIFF,collective,34816,0,0,0,MPI,0.000963692242901
+CLIFF,collective,34816,1,0,0,MPI,0.000959858763963
+CLIFF,collective,34816,2,0,0,MPI,0.000948607611159
+CLIFF,collective,34816,0,0,0,Bruck,0.00162441679277
+CLIFF,collective,34816,1,0,0,Bruck,0.00160576542839
+CLIFF,collective,34816,2,0,0,Bruck,0.00163447957796
+CLIFF,collective,34816,0,0,0,Locality,0.00136999731573
+CLIFF,collective,34816,1,0,0,Locality,0.00136825015458
+CLIFF,collective,34816,2,0,0,Locality,0.00137492121818
+CLIFF,collective,34816,0,0,0,Hierarchical,0.00116386520676
+CLIFF,collective,34816,1,0,0,Hierarchical,0.00115723597507
+CLIFF,collective,34816,2,0,0,Hierarchical,0.00115920805062
+CLIFF,collective,34816,0,0,0,Multi-lane,0.00162052347635
+CLIFF,collective,34816,1,0,0,Multi-lane,0.00161973627595
+CLIFF,collective,34816,2,0,0,Multi-lane,0.00162680462624
+CLIFF,collective,61440,0,0,0,MPI,0.00128229443605
+CLIFF,collective,61440,1,0,0,MPI,0.00126626365818
+CLIFF,collective,61440,2,0,0,MPI,0.00126407582623
+CLIFF,collective,61440,0,0,0,Bruck,0.00239913755407
+CLIFF,collective,61440,1,0,0,Bruck,0.0024209661254
+CLIFF,collective,61440,2,0,0,Bruck,0.00240833925394
+CLIFF,collective,61440,0,0,0,Locality,0.00230838940479
+CLIFF,collective,61440,1,0,0,Locality,0.00230834865943
+CLIFF,collective,61440,2,0,0,Locality,0.00230422678093
+CLIFF,collective,61440,0,0,0,Hierarchical,0.00192071784598
+CLIFF,collective,61440,1,0,0,Hierarchical,0.00191589980386
+CLIFF,collective,61440,2,0,0,Hierarchical,0.00192203667636
+CLIFF,collective,61440,0,0,0,Multi-lane,0.00271581563478
+CLIFF,collective,61440,1,0,0,Multi-lane,0.00270004989579
+CLIFF,collective,61440,2,0,0,Multi-lane,0.00269406009465
+CLIFF,collective,65504,0,0,0,MPI,0.00135113888731
+CLIFF,collective,65504,1,0,0,MPI,0.00133047524529
+CLIFF,collective,65504,2,0,0,MPI,0.00132910263104
+CLIFF,collective,65504,0,0,0,Bruck,0.00301027817962
+CLIFF,collective,65504,1,0,0,Bruck,0.00301188548716
+CLIFF,collective,65504,2,0,0,Bruck,0.00285340442012
+CLIFF,collective,65504,0,0,0,Locality,0.00248265375073
+CLIFF,collective,65504,1,0,0,Locality,0.00247949369562
+CLIFF,collective,65504,2,0,0,Locality,0.00247630414863
+CLIFF,collective,65504,0,0,0,Hierarchical,0.00202976749279
+CLIFF,collective,65504,1,0,0,Hierarchical,0.00204867823049
+CLIFF,collective,65504,2,0,0,Hierarchical,0.00202862770918
+CLIFF,collective,65504,0,0,0,Multi-lane,0.00312938688633
+CLIFF,collective,65504,1,0,0,Multi-lane,0.0029466766088
+CLIFF,collective,65504,2,0,0,Multi-lane,0.00296487496234
+CLIFF,collective,65536,0,0,0,MPI,0.00133082744045
+CLIFF,collective,65536,1,0,0,MPI,0.00132793723606
+CLIFF,collective,65536,2,0,0,MPI,0.0013297504435
+CLIFF,collective,65536,0,0,0,Bruck,0.00282968798031
+CLIFF,collective,65536,1,0,0,Bruck,0.00292069713275
+CLIFF,collective,65536,2,0,0,Bruck,0.00292182411067
+CLIFF,collective,65536,0,0,0,Locality,0.00248970215519
+CLIFF,collective,65536,1,0,0,Locality,0.00249777222052
+CLIFF,collective,65536,2,0,0,Locality,0.00251526680465
+CLIFF,collective,65536,0,0,0,Hierarchical,0.00204194469067
+CLIFF,collective,65536,1,0,0,Hierarchical,0.00209298652286
+CLIFF,collective,65536,2,0,0,Hierarchical,0.00204046730263
+CLIFF,collective,65536,0,0,0,Multi-lane,0.00300045195036
+CLIFF,collective,65536,1,0,0,Multi-lane,0.00299859978259
+CLIFF,collective,65536,2,0,0,Multi-lane,0.00302546595534
+CLIFF,collective,69632,0,0,0,MPI,0.001446011321
+CLIFF,collective,69632,1,0,0,MPI,0.00140954810195
+CLIFF,collective,69632,2,0,0,MPI,0.00141094648279
+CLIFF,collective,69632,0,0,0,Bruck,0.00299677291575
+CLIFF,collective,69632,1,0,0,Bruck,0.00280546032203
+CLIFF,collective,69632,2,0,0,Bruck,0.00313974521123
+CLIFF,collective,69632,0,0,0,Locality,0.00265771298048
+CLIFF,collective,69632,1,0,0,Locality,0.00265185767785
+CLIFF,collective,69632,2,0,0,Locality,0.00264299001234
+CLIFF,collective,69632,0,0,0,Hierarchical,0.00214713439345
+CLIFF,collective,69632,1,0,0,Hierarchical,0.00218843474674
+CLIFF,collective,69632,2,0,0,Hierarchical,0.00219213310629
+CLIFF,collective,69632,0,0,0,Multi-lane,0.00315266412993
+CLIFF,collective,69632,1,0,0,Multi-lane,0.00316526554525
+CLIFF,collective,69632,2,0,0,Multi-lane,0.00316046993248
+CLIFF_VERIFIED,collective
+CONTROL_DONE,1,ib0,collective
+CONTROL,1,ib0,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132651] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132651] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132651] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132651] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:106038] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166293] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:166912] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:106038] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166293] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:166912] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:106038] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166293] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:166912] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:106038] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166293] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:166912] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,4,compute02.local
+PLACEMENT,13,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,5,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,6,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,11,compute03.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,0,1,0,Exchange,8.28264746815e-05
+CLIFF,exchange,61440,1,1,0,Exchange,8.10222700238e-05
+CLIFF,exchange,61440,2,1,0,Exchange,8.32167764505e-05
+CLIFF,exchange,61440,0,1,1,Exchange,0.000137529879188
+CLIFF,exchange,61440,1,1,1,Exchange,8.19651565204e-05
+CLIFF,exchange,61440,2,1,1,Exchange,8.23326408863e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.000123375793919
+CLIFF,exchange,61440,1,4,0,Exchange,0.000107036981111
+CLIFF,exchange,61440,2,4,0,Exchange,0.00010391860269
+CLIFF,exchange,61440,0,4,1,Exchange,0.000106516915063
+CLIFF,exchange,61440,1,4,1,Exchange,0.000127148116007
+CLIFF,exchange,61440,2,4,1,Exchange,0.000120755362635
+CLIFF,exchange,65408,0,1,0,Exchange,8.00052657723e-05
+CLIFF,exchange,65408,1,1,0,Exchange,7.94512840609e-05
+CLIFF,exchange,65408,2,1,0,Exchange,7.98313412815e-05
+CLIFF,exchange,65408,0,1,1,Exchange,7.98990173886e-05
+CLIFF,exchange,65408,1,1,1,Exchange,8.12833507856e-05
+CLIFF,exchange,65408,2,1,1,Exchange,8.21287588527e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000113205984235
+CLIFF,exchange,65408,1,4,0,Exchange,0.00010759367918
+CLIFF,exchange,65408,2,4,0,Exchange,0.000111508105571
+CLIFF,exchange,65408,0,4,1,Exchange,0.000135331104199
+CLIFF,exchange,65408,1,4,1,Exchange,0.000134165243556
+CLIFF,exchange,65408,2,4,1,Exchange,0.000123321544379
+CLIFF,exchange,65472,0,1,0,Exchange,9.63246760269e-05
+CLIFF,exchange,65472,1,1,0,Exchange,8.87450296432e-05
+CLIFF,exchange,65472,2,1,0,Exchange,9.13504821559e-05
+CLIFF,exchange,65472,0,1,1,Exchange,9.85239166766e-05
+CLIFF,exchange,65472,1,1,1,Exchange,0.000102324488883
+CLIFF,exchange,65472,2,1,1,Exchange,9.25843293468e-05
+CLIFF,exchange,65472,0,4,0,Exchange,0.00013612722978
+CLIFF,exchange,65472,1,4,0,Exchange,0.000126832785706
+CLIFF,exchange,65472,2,4,0,Exchange,0.000133294612169
+CLIFF,exchange,65472,0,4,1,Exchange,0.000125892615567
+CLIFF,exchange,65472,1,4,1,Exchange,0.000132944822932
+CLIFF,exchange,65472,2,4,1,Exchange,0.000127408187836
+CLIFF,exchange,65504,0,1,0,Exchange,0.000130409995715
+CLIFF,exchange,65504,1,1,0,Exchange,0.00013041201358
+CLIFF,exchange,65504,2,1,0,Exchange,0.00013056723401
+CLIFF,exchange,65504,0,1,1,Exchange,0.000129106532161
+CLIFF,exchange,65504,1,1,1,Exchange,0.000131683734556
+CLIFF,exchange,65504,2,1,1,Exchange,0.000140380269537
+CLIFF,exchange,65504,0,4,0,Exchange,0.000209444357703
+CLIFF,exchange,65504,1,4,0,Exchange,0.000208307057619
+CLIFF,exchange,65504,2,4,0,Exchange,0.000207171853011
+CLIFF,exchange,65504,0,4,1,Exchange,0.000215472575898
+CLIFF,exchange,65504,1,4,1,Exchange,0.000216382012392
+CLIFF,exchange,65504,2,4,1,Exchange,0.000205541650454
+CLIFF,exchange,65520,0,1,0,Exchange,0.000130642205477
+CLIFF,exchange,65520,1,1,0,Exchange,0.000129850193237
+CLIFF,exchange,65520,2,1,0,Exchange,0.000130318338051
+CLIFF,exchange,65520,0,1,1,Exchange,0.00013050599955
+CLIFF,exchange,65520,1,1,1,Exchange,0.000127602368593
+CLIFF,exchange,65520,2,1,1,Exchange,0.000149440796425
+CLIFF,exchange,65520,0,4,0,Exchange,0.000203914552306
+CLIFF,exchange,65520,1,4,0,Exchange,0.000205874443054
+CLIFF,exchange,65520,2,4,0,Exchange,0.000207274919376
+CLIFF,exchange,65520,0,4,1,Exchange,0.000219088047743
+CLIFF,exchange,65520,1,4,1,Exchange,0.000212215973685
+CLIFF,exchange,65520,2,4,1,Exchange,0.000217567430809
+CLIFF,exchange,65536,0,1,0,Exchange,0.000130077746386
+CLIFF,exchange,65536,1,1,0,Exchange,0.000130073400214
+CLIFF,exchange,65536,2,1,0,Exchange,0.000131626070167
+CLIFF,exchange,65536,0,1,1,Exchange,0.000131631347661
+CLIFF,exchange,65536,1,1,1,Exchange,0.000128623020525
+CLIFF,exchange,65536,2,1,1,Exchange,0.000144268929337
+CLIFF,exchange,65536,0,4,0,Exchange,0.000202230876312
+CLIFF,exchange,65536,1,4,0,Exchange,0.000205507113909
+CLIFF,exchange,65536,2,4,0,Exchange,0.000201873946935
+CLIFF,exchange,65536,0,4,1,Exchange,0.000218172480042
+CLIFF,exchange,65536,1,4,1,Exchange,0.000219424876074
+CLIFF,exchange,65536,2,4,1,Exchange,0.000224562672277
+CLIFF,exchange,65552,0,1,0,Exchange,0.000129645379881
+CLIFF,exchange,65552,1,1,0,Exchange,0.000133110210299
+CLIFF,exchange,65552,2,1,0,Exchange,0.000129722058773
+CLIFF,exchange,65552,0,1,1,Exchange,0.000131018382187
+CLIFF,exchange,65552,1,1,1,Exchange,0.0001293446403
+CLIFF,exchange,65552,2,1,1,Exchange,0.000142056339731
+CLIFF,exchange,65552,0,4,0,Exchange,0.000208132201806
+CLIFF,exchange,65552,1,4,0,Exchange,0.00020582958435
+CLIFF,exchange,65552,2,4,0,Exchange,0.000200670678169
+CLIFF,exchange,65552,0,4,1,Exchange,0.000218846679976
+CLIFF,exchange,65552,1,4,1,Exchange,0.00022021572416
+CLIFF,exchange,65552,2,4,1,Exchange,0.000210797336573
+CLIFF,exchange,69632,0,1,0,Exchange,0.000135644416635
+CLIFF,exchange,69632,1,1,0,Exchange,0.000135352757449
+CLIFF,exchange,69632,2,1,0,Exchange,0.000134314099948
+CLIFF,exchange,69632,0,1,1,Exchange,0.000131451990455
+CLIFF,exchange,69632,1,1,1,Exchange,0.00013521926788
+CLIFF,exchange,69632,2,1,1,Exchange,0.000148300469543
+CLIFF,exchange,69632,0,4,0,Exchange,0.000210682473456
+CLIFF,exchange,69632,1,4,0,Exchange,0.000209131200487
+CLIFF,exchange,69632,2,4,0,Exchange,0.000209923367947
+CLIFF,exchange,69632,0,4,1,Exchange,0.000228278106079
+CLIFF,exchange,69632,1,4,1,Exchange,0.000232595096653
+CLIFF,exchange,69632,2,4,1,Exchange,0.000215952362244
+CLIFF,exchange,122880,0,1,0,Exchange,0.000176358579968
+CLIFF,exchange,122880,1,1,0,Exchange,0.000172765304645
+CLIFF,exchange,122880,2,1,0,Exchange,0.000174374164393
+CLIFF,exchange,122880,0,1,1,Exchange,0.00017360264125
+CLIFF,exchange,122880,1,1,1,Exchange,0.00017170724459
+CLIFF,exchange,122880,2,1,1,Exchange,0.00018860027194
+CLIFF,exchange,122880,0,4,0,Exchange,0.000265620959302
+CLIFF,exchange,122880,1,4,0,Exchange,0.000260141988595
+CLIFF,exchange,122880,2,4,0,Exchange,0.000260358133043
+CLIFF,exchange,122880,0,4,1,Exchange,0.00027277165403
+CLIFF,exchange,122880,1,4,1,Exchange,0.000279802596197
+CLIFF,exchange,122880,2,4,1,Exchange,0.000315001622463
+CLIFF,exchange,130944,0,1,0,Exchange,0.000195309907819
+CLIFF,exchange,130944,1,1,0,Exchange,0.000190975998218
+CLIFF,exchange,130944,2,1,0,Exchange,0.000193105855336
+CLIFF,exchange,130944,0,1,1,Exchange,0.000192815748354
+CLIFF,exchange,130944,1,1,1,Exchange,0.00019290476727
+CLIFF,exchange,130944,2,1,1,Exchange,0.000208117611085
+CLIFF,exchange,130944,0,4,0,Exchange,0.000300269185876
+CLIFF,exchange,130944,1,4,0,Exchange,0.000298368822162
+CLIFF,exchange,130944,2,4,0,Exchange,0.000299938566362
+CLIFF,exchange,130944,0,4,1,Exchange,0.000318283215165
+CLIFF,exchange,130944,1,4,1,Exchange,0.000327349795649
+CLIFF,exchange,130944,2,4,1,Exchange,0.000305948856597
+CLIFF,exchange,131008,0,1,0,Exchange,0.000194515024001
+CLIFF,exchange,131008,1,1,0,Exchange,0.000193670469647
+CLIFF,exchange,131008,2,1,0,Exchange,0.000195848522708
+CLIFF,exchange,131008,0,1,1,Exchange,0.000197096883009
+CLIFF,exchange,131008,1,1,1,Exchange,0.000193137209862
+CLIFF,exchange,131008,2,1,1,Exchange,0.000217801658437
+CLIFF,exchange,131008,0,4,0,Exchange,0.000297778829311
+CLIFF,exchange,131008,1,4,0,Exchange,0.000301516149193
+CLIFF,exchange,131008,2,4,0,Exchange,0.000300497127076
+CLIFF,exchange,131008,0,4,1,Exchange,0.000331966284042
+CLIFF,exchange,131008,1,4,1,Exchange,0.000317884221052
+CLIFF,exchange,131008,2,4,1,Exchange,0.000316080637276
+CLIFF,exchange,131040,0,1,0,Exchange,0.000193364763012
+CLIFF,exchange,131040,1,1,0,Exchange,0.000192887072141
+CLIFF,exchange,131040,2,1,0,Exchange,0.00019411292548
+CLIFF,exchange,131040,0,1,1,Exchange,0.000191006809473
+CLIFF,exchange,131040,1,1,1,Exchange,0.000194034383943
+CLIFF,exchange,131040,2,1,1,Exchange,0.000210853215928
+CLIFF,exchange,131040,0,4,0,Exchange,0.000293752799431
+CLIFF,exchange,131040,1,4,0,Exchange,0.000298975113158
+CLIFF,exchange,131040,2,4,0,Exchange,0.000301056619113
+CLIFF,exchange,131040,0,4,1,Exchange,0.000315751492356
+CLIFF,exchange,131040,1,4,1,Exchange,0.000317635713145
+CLIFF,exchange,131040,2,4,1,Exchange,0.000330701547985
+CLIFF,exchange,131056,0,1,0,Exchange,0.000197769608349
+CLIFF,exchange,131056,1,1,0,Exchange,0.00019006151706
+CLIFF,exchange,131056,2,1,0,Exchange,0.000190080531562
+CLIFF,exchange,131056,0,1,1,Exchange,0.000190086429939
+CLIFF,exchange,131056,1,1,1,Exchange,0.000190944954132
+CLIFF,exchange,131056,2,1,1,Exchange,0.000209841799612
+CLIFF,exchange,131056,0,4,0,Exchange,0.000294082177182
+CLIFF,exchange,131056,1,4,0,Exchange,0.000302047235891
+CLIFF,exchange,131056,2,4,0,Exchange,0.000299034950634
+CLIFF,exchange,131056,0,4,1,Exchange,0.000311543776964
+CLIFF,exchange,131056,1,4,1,Exchange,0.000310665539776
+CLIFF,exchange,131056,2,4,1,Exchange,0.000314983694504
+CLIFF,exchange,131072,0,1,0,Exchange,0.000192196418842
+CLIFF,exchange,131072,1,1,0,Exchange,0.000190911892181
+CLIFF,exchange,131072,2,1,0,Exchange,0.000192945435022
+CLIFF,exchange,131072,0,1,1,Exchange,0.00019083917141
+CLIFF,exchange,131072,1,1,1,Exchange,0.000192711673056
+CLIFF,exchange,131072,2,1,1,Exchange,0.000219108148788
+CLIFF,exchange,131072,0,4,0,Exchange,0.00029640737921
+CLIFF,exchange,131072,1,4,0,Exchange,0.000298217870295
+CLIFF,exchange,131072,2,4,0,Exchange,0.000301118707284
+CLIFF,exchange,131072,0,4,1,Exchange,0.000324161568036
+CLIFF,exchange,131072,1,4,1,Exchange,0.000318586438273
+CLIFF,exchange,131072,2,4,1,Exchange,0.000346672022715
+CLIFF,exchange,139264,0,1,0,Exchange,0.000196129006023
+CLIFF,exchange,139264,1,1,0,Exchange,0.000194841763005
+CLIFF,exchange,139264,2,1,0,Exchange,0.00019810635907
+CLIFF,exchange,139264,0,1,1,Exchange,0.000209977850318
+CLIFF,exchange,139264,1,1,1,Exchange,0.000195249216631
+CLIFF,exchange,139264,2,1,1,Exchange,0.000222206348553
+CLIFF,exchange,139264,0,4,0,Exchange,0.000308978914594
+CLIFF,exchange,139264,1,4,0,Exchange,0.000304457809155
+CLIFF,exchange,139264,2,4,0,Exchange,0.000314515006418
+CLIFF,exchange,139264,0,4,1,Exchange,0.000330957428863
+CLIFF,exchange,139264,1,4,1,Exchange,0.000324225286022
+CLIFF,exchange,139264,2,4,1,Exchange,0.000312373895819
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,1,ib0,exchange
+CONTROL,2,ib0,collective
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132672] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132672] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132672] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132672] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166346] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166346] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166346] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166346] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:106094] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:106094] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:106094] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:106094] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:166965] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:166965] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:166965] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:166965] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,13,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,14,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,15,compute06.local
+PLACEMENT,11,compute03.local
+CLIFF,collective,3072,0,0,0,MPI,0.000160331139341
+CLIFF,collective,3072,1,0,0,MPI,0.000151081942022
+PLACEMENT,4,compute02.local
+PLACEMENT,5,compute02.local
+PLACEMENT,6,compute02.local
+PLACEMENT,7,compute02.local
+CLIFF,collective,3072,2,0,0,MPI,0.000150278598691
+CLIFF,collective,3072,0,0,0,Bruck,0.000199389100696
+CLIFF,collective,3072,1,0,0,Bruck,0.000197557577242
+CLIFF,collective,3072,2,0,0,Bruck,0.000195261634265
+CLIFF,collective,3072,0,0,0,Locality,0.000158454912404
+CLIFF,collective,3072,1,0,0,Locality,0.000156592810526
+CLIFF,collective,3072,2,0,0,Locality,0.000153118511662
+CLIFF,collective,3072,0,0,0,Hierarchical,0.000141650671139
+CLIFF,collective,3072,1,0,0,Hierarchical,0.00013971910812
+CLIFF,collective,3072,2,0,0,Hierarchical,0.000141201307997
+CLIFF,collective,3072,0,0,0,Multi-lane,0.000208799727261
+CLIFF,collective,3072,1,0,0,Multi-lane,0.000203491033365
+CLIFF,collective,3072,2,0,0,Multi-lane,0.000203404730807
+CLIFF,collective,3124,0,0,0,MPI,0.000149382355933
+CLIFF,collective,3124,1,0,0,MPI,0.000150138745084
+CLIFF,collective,3124,2,0,0,MPI,0.000151106001188
+CLIFF,collective,3124,0,0,0,Bruck,0.000195304009443
+CLIFF,collective,3124,1,0,0,Bruck,0.000271647625292
+CLIFF,collective,3124,2,0,0,Bruck,0.000196422838295
+CLIFF,collective,3124,0,0,0,Locality,0.000159349525347
+CLIFF,collective,3124,1,0,0,Locality,0.00016094938231
+CLIFF,collective,3124,2,0,0,Locality,0.000156826184442
+CLIFF,collective,3124,0,0,0,Hierarchical,0.000144603041311
+CLIFF,collective,3124,1,0,0,Hierarchical,0.000139690858002
+CLIFF,collective,3124,2,0,0,Hierarchical,0.000144478632137
+CLIFF,collective,3124,0,0,0,Multi-lane,0.000206685469796
+CLIFF,collective,3124,1,0,0,Multi-lane,0.000209173187613
+CLIFF,collective,3124,2,0,0,Multi-lane,0.000204534968361
+CLIFF,collective,3128,0,0,0,MPI,0.000147598795593
+CLIFF,collective,3128,1,0,0,MPI,0.000141809384028
+CLIFF,collective,3128,2,0,0,MPI,0.000142266585802
+CLIFF,collective,3128,0,0,0,Bruck,0.000192791533967
+CLIFF,collective,3128,1,0,0,Bruck,0.000192582607269
+CLIFF,collective,3128,2,0,0,Bruck,0.000193052304288
+CLIFF,collective,3128,0,0,0,Locality,0.000158274934317
+CLIFF,collective,3128,1,0,0,Locality,0.000159322827434
+CLIFF,collective,3128,2,0,0,Locality,0.000153437101593
+CLIFF,collective,3128,0,0,0,Hierarchical,0.000142233523851
+CLIFF,collective,3128,1,0,0,Hierarchical,0.000137386455511
+CLIFF,collective,3128,2,0,0,Hierarchical,0.000140977402528
+CLIFF,collective,3128,0,0,0,Multi-lane,0.000208791267748
+CLIFF,collective,3128,1,0,0,Multi-lane,0.000205959271019
+CLIFF,collective,3128,2,0,0,Multi-lane,0.000205407074342
+CLIFF,collective,4096,0,0,0,MPI,0.000183435079331
+CLIFF,collective,4096,1,0,0,MPI,0.00017941580154
+CLIFF,collective,4096,2,0,0,MPI,0.000182803409795
+CLIFF,collective,4096,0,0,0,Bruck,0.000247188067685
+CLIFF,collective,4096,1,0,0,Bruck,0.000240419059992
+CLIFF,collective,4096,2,0,0,Bruck,0.000233927819257
+CLIFF,collective,4096,0,0,0,Locality,0.000194630973662
+CLIFF,collective,4096,1,0,0,Locality,0.000193878076971
+CLIFF,collective,4096,2,0,0,Locality,0.000191586092114
+CLIFF,collective,4096,0,0,0,Hierarchical,0.000177874152238
+CLIFF,collective,4096,1,0,0,Hierarchical,0.000175321707502
+CLIFF,collective,4096,2,0,0,Hierarchical,0.000176675384864
+CLIFF,collective,4096,0,0,0,Multi-lane,0.000253572361544
+CLIFF,collective,4096,1,0,0,Multi-lane,0.00025463096487
+CLIFF,collective,4096,2,0,0,Multi-lane,0.000252141927679
+CLIFF,collective,7680,0,0,0,MPI,0.000227424393718
+CLIFF,collective,7680,1,0,0,MPI,0.000229758520921
+CLIFF,collective,7680,2,0,0,MPI,0.000230071367696
+CLIFF,collective,7680,0,0,0,Bruck,0.000370489899069
+CLIFF,collective,7680,1,0,0,Bruck,0.000364777787278
+CLIFF,collective,7680,2,0,0,Bruck,0.000371463674431
+CLIFF,collective,7680,0,0,0,Locality,0.000321495967607
+CLIFF,collective,7680,1,0,0,Locality,0.000318509914602
+CLIFF,collective,7680,2,0,0,Locality,0.000323437154293
+CLIFF,collective,7680,0,0,0,Hierarchical,0.000272841891274
+CLIFF,collective,7680,1,0,0,Hierarchical,0.00027564742292
+CLIFF,collective,7680,2,0,0,Hierarchical,0.000275714245314
+CLIFF,collective,7680,0,0,0,Multi-lane,0.000411397777498
+CLIFF,collective,7680,1,0,0,Multi-lane,0.000404213943208
+CLIFF,collective,7680,2,0,0,Multi-lane,0.000406533867742
+CLIFF,collective,8176,0,0,0,MPI,0.000218273373321
+CLIFF,collective,8176,1,0,0,MPI,0.000221569091082
+CLIFF,collective,8176,2,0,0,MPI,0.000233081479867
+CLIFF,collective,8176,0,0,0,Bruck,0.000396522305285
+CLIFF,collective,8176,1,0,0,Bruck,0.000376089553659
+CLIFF,collective,8176,2,0,0,Bruck,0.000389770061399
+CLIFF,collective,8176,0,0,0,Locality,0.000337956628452
+CLIFF,collective,8176,1,0,0,Locality,0.00033980794251
+CLIFF,collective,8176,2,0,0,Locality,0.0003417218104
+CLIFF,collective,8176,0,0,0,Hierarchical,0.00028781631651
+CLIFF,collective,8176,1,0,0,Hierarchical,0.00029030861333
+CLIFF,collective,8176,2,0,0,Hierarchical,0.000292345726242
+CLIFF,collective,8176,0,0,0,Multi-lane,0.000429728689293
+CLIFF,collective,8176,1,0,0,Multi-lane,0.000445086043328
+CLIFF,collective,8176,2,0,0,Multi-lane,0.000426923623309
+CLIFF,collective,8192,0,0,0,MPI,0.000248686798538
+CLIFF,collective,8192,1,0,0,MPI,0.000228672365968
+CLIFF,collective,8192,2,0,0,MPI,0.000242043286562
+CLIFF,collective,8192,0,0,0,Bruck,0.000459272724887
+CLIFF,collective,8192,1,0,0,Bruck,0.0004673153162
+CLIFF,collective,8192,2,0,0,Bruck,0.00046025426127
+CLIFF,collective,8192,0,0,0,Locality,0.000340128550306
+CLIFF,collective,8192,1,0,0,Locality,0.000341463911658
+CLIFF,collective,8192,2,0,0,Locality,0.00034162394392
+CLIFF,collective,8192,0,0,0,Hierarchical,0.000341624331971
+CLIFF,collective,8192,1,0,0,Hierarchical,0.00034379439118
+CLIFF,collective,8192,2,0,0,Hierarchical,0.000341368606314
+CLIFF,collective,8192,0,0,0,Multi-lane,0.000435007580866
+CLIFF,collective,8192,1,0,0,Multi-lane,0.000437721144408
+CLIFF,collective,8192,2,0,0,Multi-lane,0.000434202530111
+CLIFF,collective,8704,0,0,0,MPI,0.000263282641148
+CLIFF,collective,8704,1,0,0,MPI,0.000248724439492
+CLIFF,collective,8704,2,0,0,MPI,0.000257397070527
+CLIFF,collective,8704,0,0,0,Bruck,0.000469481262068
+CLIFF,collective,8704,1,0,0,Bruck,0.000468520990883
+CLIFF,collective,8704,2,0,0,Bruck,0.000476082709307
+CLIFF,collective,8704,0,0,0,Locality,0.00036104892691
+CLIFF,collective,8704,1,0,0,Locality,0.000354342240219
+CLIFF,collective,8704,2,0,0,Locality,0.000353534861157
+CLIFF,collective,8704,0,0,0,Hierarchical,0.00036315053391
+CLIFF,collective,8704,1,0,0,Hierarchical,0.000358478864655
+CLIFF,collective,8704,2,0,0,Hierarchical,0.000359580852091
+CLIFF,collective,8704,0,0,0,Multi-lane,0.000454043581461
+CLIFF,collective,8704,1,0,0,Multi-lane,0.000448409855987
+CLIFF,collective,8704,2,0,0,Multi-lane,0.000447030955305
+CLIFF,collective,15360,0,0,0,MPI,0.000337419410547
+CLIFF,collective,15360,1,0,0,MPI,0.000392019903908
+CLIFF,collective,15360,2,0,0,MPI,0.000400587916374
+CLIFF,collective,15360,0,0,0,Bruck,0.000678804315006
+CLIFF,collective,15360,1,0,0,Bruck,0.000677755956228
+CLIFF,collective,15360,2,0,0,Bruck,0.000667190256839
+CLIFF,collective,15360,0,0,0,Locality,0.000598871304343
+CLIFF,collective,15360,1,0,0,Locality,0.000599825366711
+CLIFF,collective,15360,2,0,0,Locality,0.000598555974041
+CLIFF,collective,15360,0,0,0,Hierarchical,0.000550826933856
+CLIFF,collective,15360,1,0,0,Hierarchical,0.000538347521797
+CLIFF,collective,15360,2,0,0,Hierarchical,0.00055211984242
+CLIFF,collective,15360,0,0,0,Multi-lane,0.000742023422693
+CLIFF,collective,15360,1,0,0,Multi-lane,0.000736810344582
+CLIFF,collective,15360,2,0,0,Multi-lane,0.000742470302309
+CLIFF,collective,16352,0,0,0,MPI,0.00037888243484
+CLIFF,collective,16352,1,0,0,MPI,0.000363846154263
+CLIFF,collective,16352,2,0,0,MPI,0.000410769910862
+CLIFF,collective,16352,0,0,0,Bruck,0.000700039789081
+CLIFF,collective,16352,1,0,0,Bruck,0.000708969853198
+CLIFF,collective,16352,2,0,0,Bruck,0.000695357332006
+CLIFF,collective,16352,0,0,0,Locality,0.000628905681272
+CLIFF,collective,16352,1,0,0,Locality,0.000629491793613
+CLIFF,collective,16352,2,0,0,Locality,0.000627456853787
+CLIFF,collective,16352,0,0,0,Hierarchical,0.000568124465644
+CLIFF,collective,16352,1,0,0,Hierarchical,0.000564060872421
+CLIFF,collective,16352,2,0,0,Hierarchical,0.000582493919258
+CLIFF,collective,16352,0,0,0,Multi-lane,0.000780840714773
+CLIFF,collective,16352,1,0,0,Multi-lane,0.000781338351468
+CLIFF,collective,16352,2,0,0,Multi-lane,0.000774205196649
+CLIFF,collective,16368,0,0,0,MPI,0.00037799985148
+CLIFF,collective,16368,1,0,0,MPI,0.000355453385661
+CLIFF,collective,16368,2,0,0,MPI,0.000374216353521
+CLIFF,collective,16368,0,0,0,Bruck,0.000814880089213
+CLIFF,collective,16368,1,0,0,Bruck,0.000764422273884
+CLIFF,collective,16368,2,0,0,Bruck,0.000809701470037
+CLIFF,collective,16368,0,0,0,Locality,0.000654391013086
+CLIFF,collective,16368,1,0,0,Locality,0.000651162971432
+CLIFF,collective,16368,2,0,0,Locality,0.000657113579412
+CLIFF,collective,16368,0,0,0,Hierarchical,0.000595307365681
+CLIFF,collective,16368,1,0,0,Hierarchical,0.000593049374099
+CLIFF,collective,16368,2,0,0,Hierarchical,0.000592205906287
+CLIFF,collective,16368,0,0,0,Multi-lane,0.000794761581346
+CLIFF,collective,16368,1,0,0,Multi-lane,0.000778764719144
+CLIFF,collective,16368,2,0,0,Multi-lane,0.000789350053916
+CLIFF,collective,16384,0,0,0,MPI,0.000385061216851
+CLIFF,collective,16384,1,0,0,MPI,0.000388755540674
+CLIFF,collective,16384,2,0,0,MPI,0.000401231072222
+CLIFF,collective,16384,0,0,0,Bruck,0.000871160222838
+CLIFF,collective,16384,1,0,0,Bruck,0.000824083108455
+CLIFF,collective,16384,2,0,0,Bruck,0.00085585595419
+CLIFF,collective,16384,0,0,0,Locality,0.000790447229519
+CLIFF,collective,16384,1,0,0,Locality,0.000776423529411
+CLIFF,collective,16384,2,0,0,Locality,0.000789863445486
+CLIFF,collective,16384,0,0,0,Hierarchical,0.000667973111073
+CLIFF,collective,16384,1,0,0,Hierarchical,0.000670106538261
+CLIFF,collective,16384,2,0,0,Hierarchical,0.000681025829787
+CLIFF,collective,16384,0,0,0,Multi-lane,0.000786920155709
+CLIFF,collective,16384,1,0,0,Multi-lane,0.000781998115902
+CLIFF,collective,16384,2,0,0,Multi-lane,0.000781181268394
+CLIFF,collective,17408,0,0,0,MPI,0.000377549401795
+CLIFF,collective,17408,1,0,0,MPI,0.000371553547059
+CLIFF,collective,17408,2,0,0,MPI,0.000385667663068
+CLIFF,collective,17408,0,0,0,Bruck,0.000862897218515
+CLIFF,collective,17408,1,0,0,Bruck,0.000854866268734
+CLIFF,collective,17408,2,0,0,Bruck,0.000851636674876
+CLIFF,collective,17408,0,0,0,Locality,0.000856883901482
+CLIFF,collective,17408,1,0,0,Locality,0.000767002115026
+CLIFF,collective,17408,2,0,0,Locality,0.000800942303613
+CLIFF,collective,17408,0,0,0,Hierarchical,0.000687417496617
+CLIFF,collective,17408,1,0,0,Hierarchical,0.000689461051176
+CLIFF,collective,17408,2,0,0,Hierarchical,0.000693173302958
+CLIFF,collective,17408,0,0,0,Multi-lane,0.000838956485192
+CLIFF,collective,17408,1,0,0,Multi-lane,0.000835988282536
+CLIFF,collective,17408,2,0,0,Multi-lane,0.00083156186156
+CLIFF,collective,30720,0,0,0,MPI,0.000605306044842
+CLIFF,collective,30720,1,0,0,MPI,0.000557883332173
+CLIFF,collective,30720,2,0,0,MPI,0.000557305058464
+CLIFF,collective,30720,0,0,0,Bruck,0.0012478052328
+CLIFF,collective,30720,1,0,0,Bruck,0.00127130366551
+CLIFF,collective,30720,2,0,0,Bruck,0.001258310241
+CLIFF,collective,30720,0,0,0,Locality,0.00123493055192
+CLIFF,collective,30720,1,0,0,Locality,0.0012299764591
+CLIFF,collective,30720,2,0,0,Locality,0.00120569261101
+CLIFF,collective,30720,0,0,0,Hierarchical,0.00105558778159
+CLIFF,collective,30720,1,0,0,Hierarchical,0.00104699182945
+CLIFF,collective,30720,2,0,0,Hierarchical,0.00104768279319
+CLIFF,collective,30720,0,0,0,Multi-lane,0.00140024341332
+CLIFF,collective,30720,1,0,0,Multi-lane,0.00139681063592
+CLIFF,collective,30720,2,0,0,Multi-lane,0.0013901751178
+CLIFF,collective,32736,0,0,0,MPI,0.000543931499124
+CLIFF,collective,32736,1,0,0,MPI,0.000593451627841
+CLIFF,collective,32736,2,0,0,MPI,0.000570550949002
+CLIFF,collective,32736,0,0,0,Bruck,0.00143905170262
+CLIFF,collective,32736,1,0,0,Bruck,0.0014827856794
+CLIFF,collective,32736,2,0,0,Bruck,0.00144384312443
+CLIFF,collective,32736,0,0,0,Locality,0.00129461862768
+CLIFF,collective,32736,1,0,0,Locality,0.00128849324149
+CLIFF,collective,32736,2,0,0,Locality,0.00129436018566
+CLIFF,collective,32736,0,0,0,Hierarchical,0.00117503711954
+CLIFF,collective,32736,1,0,0,Hierarchical,0.00113903102465
+CLIFF,collective,32736,2,0,0,Hierarchical,0.00113052463469
+CLIFF,collective,32736,0,0,0,Multi-lane,0.00147459865548
+CLIFF,collective,32736,1,0,0,Multi-lane,0.00146815615396
+CLIFF,collective,32736,2,0,0,Multi-lane,0.00146480230615
+CLIFF,collective,32768,0,0,0,MPI,0.000996966691067
+CLIFF,collective,32768,1,0,0,MPI,0.00099611398764
+CLIFF,collective,32768,2,0,0,MPI,0.000998027001818
+CLIFF,collective,32768,0,0,0,Bruck,0.0015971113462
+CLIFF,collective,32768,1,0,0,Bruck,0.00169292907231
+CLIFF,collective,32768,2,0,0,Bruck,0.00159210618585
+CLIFF,collective,32768,0,0,0,Locality,0.00131024505633
+CLIFF,collective,32768,1,0,0,Locality,0.00131556096797
+CLIFF,collective,32768,2,0,0,Locality,0.00131566116276
+CLIFF,collective,32768,0,0,0,Hierarchical,0.00114802721267
+CLIFF,collective,32768,1,0,0,Hierarchical,0.00114314327948
+CLIFF,collective,32768,2,0,0,Hierarchical,0.00114712809833
+CLIFF,collective,32768,0,0,0,Multi-lane,0.00155076485438
+CLIFF,collective,32768,1,0,0,Multi-lane,0.0015425462431
+CLIFF,collective,32768,2,0,0,Multi-lane,0.001538140156
+CLIFF,collective,34816,0,0,0,MPI,0.0010053460331
+CLIFF,collective,34816,1,0,0,MPI,0.00100845936686
+CLIFF,collective,34816,2,0,0,MPI,0.00100942064698
+CLIFF,collective,34816,0,0,0,Bruck,0.00160639570095
+CLIFF,collective,34816,1,0,0,Bruck,0.00158166070469
+CLIFF,collective,34816,2,0,0,Bruck,0.00157531676814
+CLIFF,collective,34816,0,0,0,Locality,0.00138571904972
+CLIFF,collective,34816,1,0,0,Locality,0.00138891069219
+CLIFF,collective,34816,2,0,0,Locality,0.00138468349663
+CLIFF,collective,34816,0,0,0,Hierarchical,0.00119243942512
+CLIFF,collective,34816,1,0,0,Hierarchical,0.00120018585585
+CLIFF,collective,34816,2,0,0,Hierarchical,0.00119411153719
+CLIFF,collective,34816,0,0,0,Multi-lane,0.00162654113956
+CLIFF,collective,34816,1,0,0,Multi-lane,0.00164231681265
+CLIFF,collective,34816,2,0,0,Multi-lane,0.00163776287809
+CLIFF,collective,61440,0,0,0,MPI,0.00133368916189
+CLIFF,collective,61440,1,0,0,MPI,0.00134111188042
+CLIFF,collective,61440,2,0,0,MPI,0.00133377678382
+CLIFF,collective,61440,0,0,0,Bruck,0.00265838803413
+CLIFF,collective,61440,1,0,0,Bruck,0.00249615187446
+CLIFF,collective,61440,2,0,0,Bruck,0.00258817904008
+CLIFF,collective,61440,0,0,0,Locality,0.00232388304236
+CLIFF,collective,61440,1,0,0,Locality,0.00232844512599
+CLIFF,collective,61440,2,0,0,Locality,0.00234012080667
+CLIFF,collective,61440,0,0,0,Hierarchical,0.00191809725948
+CLIFF,collective,61440,1,0,0,Hierarchical,0.00192401224437
+CLIFF,collective,61440,2,0,0,Hierarchical,0.00192576243232
+CLIFF,collective,61440,0,0,0,Multi-lane,0.00270507445869
+CLIFF,collective,61440,1,0,0,Multi-lane,0.00272042451737
+CLIFF,collective,61440,2,0,0,Multi-lane,0.00272890273482
+CLIFF,collective,65504,0,0,0,MPI,0.00130919390358
+CLIFF,collective,65504,1,0,0,MPI,0.00132766955843
+CLIFF,collective,65504,2,0,0,MPI,0.00133535522036
+CLIFF,collective,65504,0,0,0,Bruck,0.00302988329592
+CLIFF,collective,65504,1,0,0,Bruck,0.00291410880163
+CLIFF,collective,65504,2,0,0,Bruck,0.00296127369317
+CLIFF,collective,65504,0,0,0,Locality,0.00250912822473
+CLIFF,collective,65504,1,0,0,Locality,0.0024938104519
+CLIFF,collective,65504,2,0,0,Locality,0.00249685587672
+CLIFF,collective,65504,0,0,0,Hierarchical,0.00216154529092
+CLIFF,collective,65504,1,0,0,Hierarchical,0.00213688860337
+CLIFF,collective,65504,2,0,0,Hierarchical,0.00209448036427
+CLIFF,collective,65504,0,0,0,Multi-lane,0.00310433741348
+CLIFF,collective,65504,1,0,0,Multi-lane,0.00302026397549
+CLIFF,collective,65504,2,0,0,Multi-lane,0.00304248967829
+CLIFF,collective,65536,0,0,0,MPI,0.00132706194806
+CLIFF,collective,65536,1,0,0,MPI,0.00134453495654
+CLIFF,collective,65536,2,0,0,MPI,0.00131587505651
+CLIFF,collective,65536,0,0,0,Bruck,0.00303009408526
+CLIFF,collective,65536,1,0,0,Bruck,0.00285437904919
+CLIFF,collective,65536,2,0,0,Bruck,0.00288618619864
+CLIFF,collective,65536,0,0,0,Locality,0.00254537576499
+CLIFF,collective,65536,1,0,0,Locality,0.0025436814564
+CLIFF,collective,65536,2,0,0,Locality,0.0025424817577
+CLIFF,collective,65536,0,0,0,Hierarchical,0.0021875454889
+CLIFF,collective,65536,1,0,0,Hierarchical,0.00204629839088
+CLIFF,collective,65536,2,0,0,Hierarchical,0.00205730243276
+CLIFF,collective,65536,0,0,0,Multi-lane,0.00305349100381
+CLIFF,collective,65536,1,0,0,Multi-lane,0.00301077092687
+CLIFF,collective,65536,2,0,0,Multi-lane,0.00303232545654
+CLIFF,collective,69632,0,0,0,MPI,0.00146523288762
+CLIFF,collective,69632,1,0,0,MPI,0.00147310636627
+CLIFF,collective,69632,2,0,0,MPI,0.00147215548592
+CLIFF,collective,69632,0,0,0,Bruck,0.00299110403284
+CLIFF,collective,69632,1,0,0,Bruck,0.002958123805
+CLIFF,collective,69632,2,0,0,Bruck,0.00309739649917
+CLIFF,collective,69632,0,0,0,Locality,0.00266685639508
+CLIFF,collective,69632,1,0,0,Locality,0.00267666104871
+CLIFF,collective,69632,2,0,0,Locality,0.00268635394362
+CLIFF,collective,69632,0,0,0,Hierarchical,0.00223542920624
+CLIFF,collective,69632,1,0,0,Hierarchical,0.00218959129415
+CLIFF,collective,69632,2,0,0,Hierarchical,0.00226314660783
+CLIFF,collective,69632,0,0,0,Multi-lane,0.00317881077838
+CLIFF,collective,69632,1,0,0,Multi-lane,0.00322089972906
+CLIFF,collective,69632,2,0,0,Multi-lane,0.00320351162615
+CLIFF_VERIFIED,collective
+CONTROL_DONE,2,ib0,collective
+CONTROL,2,ib0,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132694] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132694] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132694] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132694] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166400] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166400] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166400] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166400] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:106150] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:106150] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:106150] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:106150] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:167019] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:167019] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:167019] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:167019] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,4,compute02.local
+PLACEMENT,13,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,5,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,11,compute03.local
+PLACEMENT,6,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,0,1,0,Exchange,8.46476759762e-05
+CLIFF,exchange,61440,1,1,0,Exchange,8.1371050328e-05
+CLIFF,exchange,61440,2,1,0,Exchange,8.16582857321e-05
+CLIFF,exchange,61440,0,1,1,Exchange,8.1616298606e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.17074129979e-05
+CLIFF,exchange,61440,2,1,1,Exchange,8.11070203781e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.000119719499101
+CLIFF,exchange,61440,1,4,0,Exchange,0.000110920363416
+CLIFF,exchange,61440,2,4,0,Exchange,0.000119653297588
+CLIFF,exchange,61440,0,4,1,Exchange,0.000127796083689
+CLIFF,exchange,61440,1,4,1,Exchange,0.000136203831062
+CLIFF,exchange,61440,2,4,1,Exchange,0.000117004228135
+CLIFF,exchange,65408,0,1,0,Exchange,7.95589294285e-05
+CLIFF,exchange,65408,1,1,0,Exchange,7.88596613954e-05
+CLIFF,exchange,65408,2,1,0,Exchange,7.9361256212e-05
+CLIFF,exchange,65408,0,1,1,Exchange,7.99019665768e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.93035918226e-05
+CLIFF,exchange,65408,2,1,1,Exchange,8.19455211361e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000118808432793
+CLIFF,exchange,65408,1,4,0,Exchange,0.000116122653708
+CLIFF,exchange,65408,2,4,0,Exchange,0.000115514112016
+CLIFF,exchange,65408,0,4,1,Exchange,0.000117556424811
+CLIFF,exchange,65408,1,4,1,Exchange,0.000124130242815
+CLIFF,exchange,65408,2,4,1,Exchange,0.000117354560643
+CLIFF,exchange,65472,0,1,0,Exchange,0.000103671181326
+CLIFF,exchange,65472,1,1,0,Exchange,9.15414032837e-05
+CLIFF,exchange,65472,2,1,0,Exchange,9.95290465653e-05
+CLIFF,exchange,65472,0,1,1,Exchange,0.000100137122596
+CLIFF,exchange,65472,1,1,1,Exchange,0.000102689877773
+CLIFF,exchange,65472,2,1,1,Exchange,9.44698695093e-05
+CLIFF,exchange,65472,0,4,0,Exchange,0.000141583771134
+CLIFF,exchange,65472,1,4,0,Exchange,0.000139396172017
+CLIFF,exchange,65472,2,4,0,Exchange,0.000141393858939
+CLIFF,exchange,65472,0,4,1,Exchange,0.000138275558129
+CLIFF,exchange,65472,1,4,1,Exchange,0.000139927258715
+CLIFF,exchange,65472,2,4,1,Exchange,0.00013729580678
+CLIFF,exchange,65504,0,1,0,Exchange,0.000132574078937
+CLIFF,exchange,65504,1,1,0,Exchange,0.000132585021978
+CLIFF,exchange,65504,2,1,0,Exchange,0.000131347371886
+CLIFF,exchange,65504,0,1,1,Exchange,0.00013117166236
+CLIFF,exchange,65504,1,1,1,Exchange,0.00013312138617
+CLIFF,exchange,65504,2,1,1,Exchange,0.000145094779631
+CLIFF,exchange,65504,0,4,0,Exchange,0.000223428398992
+CLIFF,exchange,65504,1,4,0,Exchange,0.000220815185457
+CLIFF,exchange,65504,2,4,0,Exchange,0.000221575222289
+CLIFF,exchange,65504,0,4,1,Exchange,0.000239987003927
+CLIFF,exchange,65504,1,4,1,Exchange,0.000242851674557
+CLIFF,exchange,65504,2,4,1,Exchange,0.000230216188356
+CLIFF,exchange,65520,0,1,0,Exchange,0.000133355691408
+CLIFF,exchange,65520,1,1,0,Exchange,0.000131947609286
+CLIFF,exchange,65520,2,1,0,Exchange,0.000132896549379
+CLIFF,exchange,65520,0,1,1,Exchange,0.000133061471085
+CLIFF,exchange,65520,1,1,1,Exchange,0.000132902680586
+CLIFF,exchange,65520,2,1,1,Exchange,0.000149561480309
+CLIFF,exchange,65520,0,4,0,Exchange,0.000227986058841
+CLIFF,exchange,65520,1,4,0,Exchange,0.000221553491428
+CLIFF,exchange,65520,2,4,0,Exchange,0.000226170367872
+CLIFF,exchange,65520,0,4,1,Exchange,0.000240995005394
+CLIFF,exchange,65520,1,4,1,Exchange,0.000245054407666
+CLIFF,exchange,65520,2,4,1,Exchange,0.000226276616255
+CLIFF,exchange,65536,0,1,0,Exchange,0.000132414900387
+CLIFF,exchange,65536,1,1,0,Exchange,0.000131396188711
+CLIFF,exchange,65536,2,1,0,Exchange,0.000132128829136
+CLIFF,exchange,65536,0,1,1,Exchange,0.000132273184136
+CLIFF,exchange,65536,1,1,1,Exchange,0.000132053392008
+CLIFF,exchange,65536,2,1,1,Exchange,0.000148060576369
+CLIFF,exchange,65536,0,4,0,Exchange,0.000223849512016
+CLIFF,exchange,65536,1,4,0,Exchange,0.000224007914464
+CLIFF,exchange,65536,2,4,0,Exchange,0.000224501670649
+CLIFF,exchange,65536,0,4,1,Exchange,0.000240804084266
+CLIFF,exchange,65536,1,4,1,Exchange,0.00025037676096
+CLIFF,exchange,65536,2,4,1,Exchange,0.000225958647206
+CLIFF,exchange,65552,0,1,0,Exchange,0.000133525812998
+CLIFF,exchange,65552,1,1,0,Exchange,0.00013337819837
+CLIFF,exchange,65552,2,1,0,Exchange,0.000132857899492
+CLIFF,exchange,65552,0,1,1,Exchange,0.000133483593042
+CLIFF,exchange,65552,1,1,1,Exchange,0.000131565223758
+CLIFF,exchange,65552,2,1,1,Exchange,0.000151667899142
+CLIFF,exchange,65552,0,4,0,Exchange,0.000224852080767
+CLIFF,exchange,65552,1,4,0,Exchange,0.000224122079089
+CLIFF,exchange,65552,2,4,0,Exchange,0.000224028481171
+CLIFF,exchange,65552,0,4,1,Exchange,0.000237182248384
+CLIFF,exchange,65552,1,4,1,Exchange,0.000228590409582
+CLIFF,exchange,65552,2,4,1,Exchange,0.000225490191951
+CLIFF,exchange,69632,0,1,0,Exchange,0.000134549802169
+CLIFF,exchange,69632,1,1,0,Exchange,0.000136404841517
+CLIFF,exchange,69632,2,1,0,Exchange,0.000135254192476
+CLIFF,exchange,69632,0,1,1,Exchange,0.000135237739111
+CLIFF,exchange,69632,1,1,1,Exchange,0.000135280036678
+CLIFF,exchange,69632,2,1,1,Exchange,0.000150229626646
+CLIFF,exchange,69632,0,4,0,Exchange,0.000224636634812
+CLIFF,exchange,69632,1,4,0,Exchange,0.000226278478901
+CLIFF,exchange,69632,2,4,0,Exchange,0.000228941285362
+CLIFF,exchange,69632,0,4,1,Exchange,0.000243855950733
+CLIFF,exchange,69632,1,4,1,Exchange,0.000248924673845
+CLIFF,exchange,69632,2,4,1,Exchange,0.000228397703419
+CLIFF,exchange,122880,0,1,0,Exchange,0.000177190483858
+CLIFF,exchange,122880,1,1,0,Exchange,0.000175266526639
+CLIFF,exchange,122880,2,1,0,Exchange,0.000174723643189
+CLIFF,exchange,122880,0,1,1,Exchange,0.000175782712176
+CLIFF,exchange,122880,1,1,1,Exchange,0.000173344820117
+CLIFF,exchange,122880,2,1,1,Exchange,0.000193355061735
+CLIFF,exchange,122880,0,4,0,Exchange,0.000284546831002
+CLIFF,exchange,122880,1,4,0,Exchange,0.000285939701522
+CLIFF,exchange,122880,2,4,0,Exchange,0.000284846095989
+CLIFF,exchange,122880,0,4,1,Exchange,0.000293004171302
+CLIFF,exchange,122880,1,4,1,Exchange,0.000297650306796
+CLIFF,exchange,122880,2,4,1,Exchange,0.000282537502547
+CLIFF,exchange,130944,0,1,0,Exchange,0.000192936897899
+CLIFF,exchange,130944,1,1,0,Exchange,0.000196959202488
+CLIFF,exchange,130944,2,1,0,Exchange,0.000193843850866
+CLIFF,exchange,130944,0,1,1,Exchange,0.000195770990103
+CLIFF,exchange,130944,1,1,1,Exchange,0.000195544678718
+CLIFF,exchange,130944,2,1,1,Exchange,0.000212463472659
+CLIFF,exchange,130944,0,4,0,Exchange,0.000323246155555
+CLIFF,exchange,130944,1,4,0,Exchange,0.000326646879936
+CLIFF,exchange,130944,2,4,0,Exchange,0.000327279403185
+CLIFF,exchange,130944,0,4,1,Exchange,0.000336116567875
+CLIFF,exchange,130944,1,4,1,Exchange,0.000330515361081
+CLIFF,exchange,130944,2,4,1,Exchange,0.00032816400441
+CLIFF,exchange,131008,0,1,0,Exchange,0.000197936858361
+CLIFF,exchange,131008,1,1,0,Exchange,0.00019691643926
+CLIFF,exchange,131008,2,1,0,Exchange,0.000193816066409
+CLIFF,exchange,131008,0,1,1,Exchange,0.0001961713812
+CLIFF,exchange,131008,1,1,1,Exchange,0.000193001081546
+CLIFF,exchange,131008,2,1,1,Exchange,0.000223447879155
+CLIFF,exchange,131008,0,4,0,Exchange,0.000323154420281
+CLIFF,exchange,131008,1,4,0,Exchange,0.000316442688927
+CLIFF,exchange,131008,2,4,0,Exchange,0.000325659289956
+CLIFF,exchange,131008,0,4,1,Exchange,0.000337903310234
+CLIFF,exchange,131008,1,4,1,Exchange,0.000336782075465
+CLIFF,exchange,131008,2,4,1,Exchange,0.000321069965139
+CLIFF,exchange,131040,0,1,0,Exchange,0.000192833521093
+CLIFF,exchange,131040,1,1,0,Exchange,0.000195553293452
+CLIFF,exchange,131040,2,1,0,Exchange,0.000192494752506
+CLIFF,exchange,131040,0,1,1,Exchange,0.000192451368396
+CLIFF,exchange,131040,1,1,1,Exchange,0.000196169363335
+CLIFF,exchange,131040,2,1,1,Exchange,0.000214741410067
+CLIFF,exchange,131040,0,4,0,Exchange,0.000321469502524
+CLIFF,exchange,131040,1,4,0,Exchange,0.000317659772312
+CLIFF,exchange,131040,2,4,0,Exchange,0.000320079581191
+CLIFF,exchange,131040,0,4,1,Exchange,0.000335911288857
+CLIFF,exchange,131040,1,4,1,Exchange,0.000337596905107
+CLIFF,exchange,131040,2,4,1,Exchange,0.000328036490828
+CLIFF,exchange,131056,0,1,0,Exchange,0.000198499610027
+CLIFF,exchange,131056,1,1,0,Exchange,0.000195514488344
+CLIFF,exchange,131056,2,1,0,Exchange,0.000195622676983
+CLIFF,exchange,131056,0,1,1,Exchange,0.000196807396909
+CLIFF,exchange,131056,1,1,1,Exchange,0.000195347083112
+CLIFF,exchange,131056,2,1,1,Exchange,0.000220068652804
+CLIFF,exchange,131056,0,4,0,Exchange,0.000323355741178
+CLIFF,exchange,131056,1,4,0,Exchange,0.000324433747058
+CLIFF,exchange,131056,2,4,0,Exchange,0.000325907099371
+CLIFF,exchange,131056,0,4,1,Exchange,0.000342917628586
+CLIFF,exchange,131056,1,4,1,Exchange,0.000335457967594
+CLIFF,exchange,131056,2,4,1,Exchange,0.000326008303091
+CLIFF,exchange,131072,0,1,0,Exchange,0.000197308448454
+CLIFF,exchange,131072,1,1,0,Exchange,0.000193714552249
+CLIFF,exchange,131072,2,1,0,Exchange,0.000192823586985
+CLIFF,exchange,131072,0,1,1,Exchange,0.00019530307812
+CLIFF,exchange,131072,1,1,1,Exchange,0.000195915965984
+CLIFF,exchange,131072,2,1,1,Exchange,0.000211600912735
+CLIFF,exchange,131072,0,4,0,Exchange,0.000323173201953
+CLIFF,exchange,131072,1,4,0,Exchange,0.000319761068871
+CLIFF,exchange,131072,2,4,0,Exchange,0.000338991017391
+CLIFF,exchange,131072,0,4,1,Exchange,0.00034221005626
+CLIFF,exchange,131072,1,4,1,Exchange,0.000334424509977
+CLIFF,exchange,131072,2,4,1,Exchange,0.000325094209984
+CLIFF,exchange,139264,0,1,0,Exchange,0.000199216728409
+CLIFF,exchange,139264,1,1,0,Exchange,0.000196799791108
+CLIFF,exchange,139264,2,1,0,Exchange,0.000199190573767
+CLIFF,exchange,139264,0,1,1,Exchange,0.000202410699179
+CLIFF,exchange,139264,1,1,1,Exchange,0.000200938511019
+CLIFF,exchange,139264,2,1,1,Exchange,0.000216629433756
+CLIFF,exchange,139264,0,4,0,Exchange,0.000333204244574
+CLIFF,exchange,139264,1,4,0,Exchange,0.000328720003987
+CLIFF,exchange,139264,2,4,0,Exchange,0.000338863115758
+CLIFF,exchange,139264,0,4,1,Exchange,0.00034452858381
+CLIFF,exchange,139264,1,4,1,Exchange,0.000343957605461
+CLIFF,exchange,139264,2,4,1,Exchange,0.000330506591126
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,2,ib0,exchange
+CONTROL,2,auto,collective
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132715] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132715] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132715] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132715] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166453] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166453] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166453] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166453] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:106205] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:106205] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:106205] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:106205] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:167072] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:167072] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:167072] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:167072] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,4,compute02.local
+PLACEMENT,8,compute03.local
+PLACEMENT,13,compute06.local
+PLACEMENT,5,compute02.local
+PLACEMENT,9,compute03.local
+PLACEMENT,14,compute06.local
+PLACEMENT,6,compute02.local
+PLACEMENT,10,compute03.local
+PLACEMENT,15,compute06.local
+PLACEMENT,7,compute02.local
+PLACEMENT,11,compute03.local
+CLIFF,collective,3072,0,0,0,MPI,0.000172392620395
+CLIFF,collective,3072,1,0,0,MPI,0.000152843305841
+CLIFF,collective,3072,2,0,0,MPI,0.00015851498271
+CLIFF,collective,3072,0,0,0,Bruck,0.000196151668206
+CLIFF,collective,3072,1,0,0,Bruck,0.000198062664519
+CLIFF,collective,3072,2,0,0,Bruck,0.00019035441801
+CLIFF,collective,3072,0,0,0,Locality,0.000149921902145
+CLIFF,collective,3072,1,0,0,Locality,0.000146662816405
+CLIFF,collective,3072,2,0,0,Locality,0.000145888033633
+CLIFF,collective,3072,0,0,0,Hierarchical,0.000141001772135
+CLIFF,collective,3072,1,0,0,Hierarchical,0.000140524236485
+CLIFF,collective,3072,2,0,0,Hierarchical,0.000143382931128
+CLIFF,collective,3072,0,0,0,Multi-lane,0.000205797376111
+CLIFF,collective,3072,1,0,0,Multi-lane,0.000203518817822
+CLIFF,collective,3072,2,0,0,Multi-lane,0.000200634667029
+CLIFF,collective,3124,0,0,0,MPI,0.000146214617416
+CLIFF,collective,3124,1,0,0,MPI,0.000153573152299
+CLIFF,collective,3124,2,0,0,MPI,0.000149432181691
+CLIFF,collective,3124,0,0,0,Bruck,0.000189777230844
+CLIFF,collective,3124,1,0,0,Bruck,0.000189151770125
+CLIFF,collective,3124,2,0,0,Bruck,0.000185699357341
+CLIFF,collective,3124,0,0,0,Locality,0.00014816558299
+CLIFF,collective,3124,1,0,0,Locality,0.000147191730017
+CLIFF,collective,3124,2,0,0,Locality,0.000149060894425
+CLIFF,collective,3124,0,0,0,Hierarchical,0.000145289503659
+CLIFF,collective,3124,1,0,0,Hierarchical,0.000144650771593
+CLIFF,collective,3124,2,0,0,Hierarchical,0.00014713491934
+CLIFF,collective,3124,0,0,0,Multi-lane,0.000206714884068
+CLIFF,collective,3124,1,0,0,Multi-lane,0.000208270037547
+CLIFF,collective,3124,2,0,0,Multi-lane,0.000208242796361
+CLIFF,collective,3128,0,0,0,MPI,0.000149910415833
+CLIFF,collective,3128,1,0,0,MPI,0.000151587262129
+CLIFF,collective,3128,2,0,0,MPI,0.000159296595181
+CLIFF,collective,3128,0,0,0,Bruck,0.000192153810834
+CLIFF,collective,3128,1,0,0,Bruck,0.000187807638819
+CLIFF,collective,3128,2,0,0,Bruck,0.000191964519521
+CLIFF,collective,3128,0,0,0,Locality,0.000145393501346
+CLIFF,collective,3128,1,0,0,Locality,0.000145528232679
+CLIFF,collective,3128,2,0,0,Locality,0.00014697574079
+CLIFF,collective,3128,0,0,0,Hierarchical,0.000144707271829
+CLIFF,collective,3128,1,0,0,Hierarchical,0.000142866512761
+CLIFF,collective,3128,2,0,0,Hierarchical,0.000141882027189
+CLIFF,collective,3128,0,0,0,Multi-lane,0.000207248919954
+CLIFF,collective,3128,1,0,0,Multi-lane,0.000206645966197
+CLIFF,collective,3128,2,0,0,Multi-lane,0.000205711539214
+CLIFF,collective,4096,0,0,0,MPI,0.000190065552791
+CLIFF,collective,4096,1,0,0,MPI,0.000179748826971
+CLIFF,collective,4096,2,0,0,MPI,0.000188229915996
+CLIFF,collective,4096,0,0,0,Bruck,0.000234882890557
+CLIFF,collective,4096,1,0,0,Bruck,0.000230855618914
+CLIFF,collective,4096,2,0,0,Bruck,0.000236632380014
+CLIFF,collective,4096,0,0,0,Locality,0.000184758023048
+CLIFF,collective,4096,1,0,0,Locality,0.000182252377272
+CLIFF,collective,4096,2,0,0,Locality,0.000184181534375
+CLIFF,collective,4096,0,0,0,Hierarchical,0.000186780157189
+CLIFF,collective,4096,1,0,0,Hierarchical,0.00017891280974
+CLIFF,collective,4096,2,0,0,Hierarchical,0.000175291439518
+CLIFF,collective,4096,0,0,0,Multi-lane,0.000248266616836
+CLIFF,collective,4096,1,0,0,Multi-lane,0.000251571958264
+CLIFF,collective,4096,2,0,0,Multi-lane,0.000256995049616
+CLIFF,collective,7680,0,0,0,MPI,0.000239534225936
+CLIFF,collective,7680,1,0,0,MPI,0.000233821105212
+CLIFF,collective,7680,2,0,0,MPI,0.000241314216206
+CLIFF,collective,7680,0,0,0,Bruck,0.000363115376482
+CLIFF,collective,7680,1,0,0,Bruck,0.000359986753513
+CLIFF,collective,7680,2,0,0,Bruck,0.000361704422782
+CLIFF,collective,7680,0,0,0,Locality,0.000313806037108
+CLIFF,collective,7680,1,0,0,Locality,0.000315276828284
+CLIFF,collective,7680,2,0,0,Locality,0.000312123137216
+CLIFF,collective,7680,0,0,0,Hierarchical,0.000279122885937
+CLIFF,collective,7680,1,0,0,Hierarchical,0.000282393069938
+CLIFF,collective,7680,2,0,0,Hierarchical,0.000278991957506
+CLIFF,collective,7680,0,0,0,Multi-lane,0.000404000825559
+CLIFF,collective,7680,1,0,0,Multi-lane,0.000407627706106
+CLIFF,collective,7680,2,0,0,Multi-lane,0.000403569623207
+CLIFF,collective,8176,0,0,0,MPI,0.000257945076252
+CLIFF,collective,8176,1,0,0,MPI,0.000235256273299
+CLIFF,collective,8176,2,0,0,MPI,0.000245908197636
+CLIFF,collective,8176,0,0,0,Bruck,0.000381659405927
+CLIFF,collective,8176,1,0,0,Bruck,0.000382145478701
+CLIFF,collective,8176,2,0,0,Bruck,0.000387067052846
+CLIFF,collective,8176,0,0,0,Locality,0.000335924870645
+CLIFF,collective,8176,1,0,0,Locality,0.000337732257321
+CLIFF,collective,8176,2,0,0,Locality,0.000333478751903
+CLIFF,collective,8176,0,0,0,Hierarchical,0.000302319414914
+CLIFF,collective,8176,1,0,0,Hierarchical,0.000296568032354
+CLIFF,collective,8176,2,0,0,Hierarchical,0.000292400286222
+CLIFF,collective,8176,0,0,0,Multi-lane,0.000431219736735
+CLIFF,collective,8176,1,0,0,Multi-lane,0.000429385807365
+CLIFF,collective,8176,2,0,0,Multi-lane,0.00042446438844
+CLIFF,collective,8192,0,0,0,MPI,0.000253482256085
+CLIFF,collective,8192,1,0,0,MPI,0.000239852039764
+CLIFF,collective,8192,2,0,0,MPI,0.000229317850123
+CLIFF,collective,8192,0,0,0,Bruck,0.000580111518502
+CLIFF,collective,8192,1,0,0,Bruck,0.000565034182121
+CLIFF,collective,8192,2,0,0,Bruck,0.00057050678879
+CLIFF,collective,8192,0,0,0,Locality,0.000336736518269
+CLIFF,collective,8192,1,0,0,Locality,0.000337234931067
+CLIFF,collective,8192,2,0,0,Locality,0.000336452852935
+CLIFF,collective,8192,0,0,0,Hierarchical,0.000411821218828
+CLIFF,collective,8192,1,0,0,Hierarchical,0.00041363776351
+CLIFF,collective,8192,2,0,0,Hierarchical,0.000415463310977
+CLIFF,collective,8192,0,0,0,Multi-lane,0.000429066208502
+CLIFF,collective,8192,1,0,0,Multi-lane,0.000431099596123
+CLIFF,collective,8192,2,0,0,Multi-lane,0.000429364309336
+CLIFF,collective,8704,0,0,0,MPI,0.000248746558403
+CLIFF,collective,8704,1,0,0,MPI,0.000242800529425
+CLIFF,collective,8704,2,0,0,MPI,0.000252734714498
+CLIFF,collective,8704,0,0,0,Bruck,0.0017119552164
+CLIFF,collective,8704,1,0,0,Bruck,0.00169768254273
+CLIFF,collective,8704,2,0,0,Bruck,0.00168539948451
+CLIFF,collective,8704,0,0,0,Locality,0.000411406702672
+CLIFF,collective,8704,1,0,0,Locality,0.000348144754147
+CLIFF,collective,8704,2,0,0,Locality,0.000352394767106
+CLIFF,collective,8704,0,0,0,Hierarchical,0.000903280141453
+CLIFF,collective,8704,1,0,0,Hierarchical,0.000912381724144
+CLIFF,collective,8704,2,0,0,Hierarchical,0.000905128971984
+CLIFF,collective,8704,0,0,0,Multi-lane,0.000452869649356
+CLIFF,collective,8704,1,0,0,Multi-lane,0.000451356793443
+CLIFF,collective,8704,2,0,0,Multi-lane,0.000448590765397
+CLIFF,collective,15360,0,0,0,MPI,0.000356236705557
+CLIFF,collective,15360,1,0,0,MPI,0.000373782900472
+CLIFF,collective,15360,2,0,0,MPI,0.000366018076117
+CLIFF,collective,15360,0,0,0,Bruck,0.00280485822198
+CLIFF,collective,15360,1,0,0,Bruck,0.00275179053036
+CLIFF,collective,15360,2,0,0,Bruck,0.00277605334607
+CLIFF,collective,15360,0,0,0,Locality,0.000594276779642
+CLIFF,collective,15360,1,0,0,Locality,0.000592594423021
+CLIFF,collective,15360,2,0,0,Locality,0.000592527911067
+CLIFF,collective,15360,0,0,0,Hierarchical,0.00123479830412
+CLIFF,collective,15360,1,0,0,Hierarchical,0.00123669796934
+CLIFF,collective,15360,2,0,0,Hierarchical,0.00123195854637
+CLIFF,collective,15360,0,0,0,Multi-lane,0.000745566639428
+CLIFF,collective,15360,1,0,0,Multi-lane,0.000748685949172
+CLIFF,collective,15360,2,0,0,Multi-lane,0.000748501469692
+CLIFF,collective,16352,0,0,0,MPI,0.00040732549193
+CLIFF,collective,16352,1,0,0,MPI,0.000369739097854
+CLIFF,collective,16352,2,0,0,MPI,0.00038930385684
+CLIFF,collective,16352,0,0,0,Bruck,0.00295671114388
+CLIFF,collective,16352,1,0,0,Bruck,0.00294093772148
+CLIFF,collective,16352,2,0,0,Bruck,0.00295107881539
+CLIFF,collective,16352,0,0,0,Locality,0.000619372585788
+CLIFF,collective,16352,1,0,0,Locality,0.000622724881396
+CLIFF,collective,16352,2,0,0,Locality,0.000618731835857
+CLIFF,collective,16352,0,0,0,Hierarchical,0.00143429947396
+CLIFF,collective,16352,1,0,0,Hierarchical,0.00144513393752
+CLIFF,collective,16352,2,0,0,Hierarchical,0.00143382636209
+CLIFF,collective,16352,0,0,0,Multi-lane,0.000802654928217
+CLIFF,collective,16352,1,0,0,Multi-lane,0.000802618606637
+CLIFF,collective,16352,2,0,0,Multi-lane,0.000796496635303
+CLIFF,collective,16368,0,0,0,MPI,0.000370891143878
+CLIFF,collective,16368,1,0,0,MPI,0.000407773147648
+CLIFF,collective,16368,2,0,0,MPI,0.0004149832918
+CLIFF,collective,16368,0,0,0,Bruck,0.00299447868019
+CLIFF,collective,16368,1,0,0,Bruck,0.00297812636321
+CLIFF,collective,16368,2,0,0,Bruck,0.00297397980466
+CLIFF,collective,16368,0,0,0,Locality,0.00065193651244
+CLIFF,collective,16368,1,0,0,Locality,0.000649266177788
+CLIFF,collective,16368,2,0,0,Locality,0.000647752002502
+CLIFF,collective,16368,0,0,0,Hierarchical,0.0014792815006
+CLIFF,collective,16368,1,0,0,Hierarchical,0.00146969795848
+CLIFF,collective,16368,2,0,0,Hierarchical,0.001475673945
+CLIFF,collective,16368,0,0,0,Multi-lane,0.000832442039003
+CLIFF,collective,16368,1,0,0,Multi-lane,0.000796677156662
+CLIFF,collective,16368,2,0,0,Multi-lane,0.000792091013864
+CLIFF,collective,16384,0,0,0,MPI,0.000376338604838
+CLIFF,collective,16384,1,0,0,MPI,0.000400436964507
+CLIFF,collective,16384,2,0,0,MPI,0.000407323396454
+CLIFF,collective,16384,0,0,0,Bruck,0.00426093388038
+CLIFF,collective,16384,1,0,0,Bruck,0.00427751755342
+CLIFF,collective,16384,2,0,0,Bruck,0.00426410472331
+CLIFF,collective,16384,0,0,0,Locality,0.00188894034363
+CLIFF,collective,16384,1,0,0,Locality,0.0018894940149
+CLIFF,collective,16384,2,0,0,Locality,0.00192087213509
+CLIFF,collective,16384,0,0,0,Hierarchical,0.0019602389851
+CLIFF,collective,16384,1,0,0,Hierarchical,0.00196411406311
+CLIFF,collective,16384,2,0,0,Hierarchical,0.00198661357475
+CLIFF,collective,16384,0,0,0,Multi-lane,0.000791929972668
+CLIFF,collective,16384,1,0,0,Multi-lane,0.000796435400844
+CLIFF,collective,16384,2,0,0,Multi-lane,0.000800497131422
+CLIFF,collective,17408,0,0,0,MPI,0.000397895773252
+CLIFF,collective,17408,1,0,0,MPI,0.000431510464599
+CLIFF,collective,17408,2,0,0,MPI,0.000390710774809
+CLIFF,collective,17408,0,0,0,Bruck,0.00453051909183
+CLIFF,collective,17408,1,0,0,Bruck,0.00450805489284
+CLIFF,collective,17408,2,0,0,Bruck,0.00448606916082
+CLIFF,collective,17408,0,0,0,Locality,0.0019064322114
+CLIFF,collective,17408,1,0,0,Locality,0.00192707078531
+CLIFF,collective,17408,2,0,0,Locality,0.00192210978518
+CLIFF,collective,17408,0,0,0,Hierarchical,0.00198596211461
+CLIFF,collective,17408,1,0,0,Hierarchical,0.0019976318193
+CLIFF,collective,17408,2,0,0,Hierarchical,0.00202922647198
+CLIFF,collective,17408,0,0,0,Multi-lane,0.000827865442261
+CLIFF,collective,17408,1,0,0,Multi-lane,0.000840620525802
+CLIFF,collective,17408,2,0,0,Multi-lane,0.000839114732419
+CLIFF,collective,30720,0,0,0,MPI,0.000555464377006
+CLIFF,collective,30720,1,0,0,MPI,0.000575890221323
+CLIFF,collective,30720,2,0,0,MPI,0.000579145271331
+CLIFF,collective,30720,0,0,0,Bruck,0.0078535558035
+CLIFF,collective,30720,1,0,0,Bruck,0.00784358250288
+CLIFF,collective,30720,2,0,0,Bruck,0.00774441154984
+CLIFF,collective,30720,0,0,0,Locality,0.00316267320886
+CLIFF,collective,30720,1,0,0,Locality,0.00310031906702
+CLIFF,collective,30720,2,0,0,Locality,0.00309558523198
+CLIFF,collective,30720,0,0,0,Hierarchical,0.00292597082444
+CLIFF,collective,30720,1,0,0,Hierarchical,0.00283759234784
+CLIFF,collective,30720,2,0,0,Hierarchical,0.00283068193433
+CLIFF,collective,30720,0,0,0,Multi-lane,0.00140992660696
+CLIFF,collective,30720,1,0,0,Multi-lane,0.00140309069927
+CLIFF,collective,30720,2,0,0,Multi-lane,0.00139980972745
+CLIFF,collective,32736,0,0,0,MPI,0.000531648906569
+CLIFF,collective,32736,1,0,0,MPI,0.000526376689474
+CLIFF,collective,32736,2,0,0,MPI,0.000537916552275
+CLIFF,collective,32736,0,0,0,Bruck,0.00815609376878
+CLIFF,collective,32736,1,0,0,Bruck,0.00808722626728
+CLIFF,collective,32736,2,0,0,Bruck,0.00815566248881
+CLIFF,collective,32736,0,0,0,Locality,0.0032687993565
+CLIFF,collective,32736,1,0,0,Locality,0.00320101599209
+CLIFF,collective,32736,2,0,0,Locality,0.0032733376914
+CLIFF,collective,32736,0,0,0,Hierarchical,0.00324037841832
+CLIFF,collective,32736,1,0,0,Hierarchical,0.00321788767663
+CLIFF,collective,32736,2,0,0,Hierarchical,0.00321010880483
+CLIFF,collective,32736,0,0,0,Multi-lane,0.00147583902193
+CLIFF,collective,32736,1,0,0,Multi-lane,0.00146228121594
+CLIFF,collective,32736,2,0,0,Multi-lane,0.00148324280356
+CLIFF,collective,32768,0,0,0,MPI,0.00542811335375
+CLIFF,collective,32768,1,0,0,MPI,0.0043646581471
+CLIFF,collective,32768,2,0,0,MPI,0.00525953248143
+CLIFF,collective,32768,0,0,0,Bruck,0.00871502530451
+CLIFF,collective,32768,1,0,0,Bruck,0.00874231996325
+CLIFF,collective,32768,2,0,0,Bruck,0.00870131258853
+CLIFF,collective,32768,0,0,0,Locality,0.00334931289156
+CLIFF,collective,32768,1,0,0,Locality,0.00320892843107
+CLIFF,collective,32768,2,0,0,Locality,0.00324841130835
+CLIFF,collective,32768,0,0,0,Hierarchical,0.00318999184916
+CLIFF,collective,32768,1,0,0,Hierarchical,0.00319380600316
+CLIFF,collective,32768,2,0,0,Hierarchical,0.00321210998421
+CLIFF,collective,32768,0,0,0,Multi-lane,0.00166834665773
+CLIFF,collective,32768,1,0,0,Multi-lane,0.00163282935197
+CLIFF,collective,32768,2,0,0,Multi-lane,0.00166474003345
+CLIFF,collective,34816,0,0,0,MPI,0.0037036681703
+CLIFF,collective,34816,1,0,0,MPI,0.003773705801
+CLIFF,collective,34816,2,0,0,MPI,0.00394088014339
+CLIFF,collective,34816,0,0,0,Bruck,0.00908123383609
+CLIFF,collective,34816,1,0,0,Bruck,0.00904318108223
+CLIFF,collective,34816,2,0,0,Bruck,0.00912951864302
+CLIFF,collective,34816,0,0,0,Locality,0.00498034207461
+CLIFF,collective,34816,1,0,0,Locality,0.00345064637562
+CLIFF,collective,34816,2,0,0,Locality,0.00345539394766
+CLIFF,collective,34816,0,0,0,Hierarchical,0.0033043215517
+CLIFF,collective,34816,1,0,0,Hierarchical,0.00326343074751
+CLIFF,collective,34816,2,0,0,Hierarchical,0.00331895169802
+CLIFF,collective,34816,0,0,0,Multi-lane,0.00264131145862
+CLIFF,collective,34816,1,0,0,Multi-lane,0.00263547780924
+CLIFF,collective,34816,2,0,0,Multi-lane,0.00263290006357
+CLIFF,collective,61440,0,0,0,MPI,0.00512320315465
+CLIFF,collective,61440,1,0,0,MPI,0.00518114888109
+CLIFF,collective,61440,2,0,0,MPI,0.00520756988165
+CLIFF,collective,61440,0,0,0,Bruck,0.0157114631341
+CLIFF,collective,61440,1,0,0,Bruck,0.0157925587458
+CLIFF,collective,61440,2,0,0,Bruck,0.0157644407203
+CLIFF,collective,61440,0,0,0,Locality,0.00586394174024
+CLIFF,collective,61440,1,0,0,Locality,0.00573976438803
+CLIFF,collective,61440,2,0,0,Locality,0.00562760420144
+CLIFF,collective,61440,0,0,0,Hierarchical,0.00523918898155
+CLIFF,collective,61440,1,0,0,Hierarchical,0.00518757081591
+CLIFF,collective,61440,2,0,0,Hierarchical,0.00520320042657
+CLIFF,collective,61440,0,0,0,Multi-lane,0.00431463029236
+CLIFF,collective,61440,1,0,0,Multi-lane,0.00424665817991
+CLIFF,collective,61440,2,0,0,Multi-lane,0.0042676354448
+CLIFF,collective,65504,0,0,0,MPI,0.00697089529907
+CLIFF,collective,65504,1,0,0,MPI,0.00673389869432
+CLIFF,collective,65504,2,0,0,MPI,0.00675655389205
+CLIFF,collective,65504,0,0,0,Bruck,0.0173435133571
+CLIFF,collective,65504,1,0,0,Bruck,0.0174524396037
+CLIFF,collective,65504,2,0,0,Bruck,0.0173593329576
+CLIFF,collective,65504,0,0,0,Locality,0.00618118063236
+CLIFF,collective,65504,1,0,0,Locality,0.00626300453829
+CLIFF,collective,65504,2,0,0,Locality,0.00621833303012
+CLIFF,collective,65504,0,0,0,Hierarchical,0.00567529668721
+CLIFF,collective,65504,1,0,0,Hierarchical,0.00558623469745
+CLIFF,collective,65504,2,0,0,Hierarchical,0.00565683096647
+CLIFF,collective,65504,0,0,0,Multi-lane,0.00598903714369
+CLIFF,collective,65504,1,0,0,Multi-lane,0.00605497889531
+CLIFF,collective,65504,2,0,0,Multi-lane,0.00608019445402
+CLIFF,collective,65536,0,0,0,MPI,0.00689451101546
+CLIFF,collective,65536,1,0,0,MPI,0.00687536108308
+CLIFF,collective,65536,2,0,0,MPI,0.00665309536271
+CLIFF,collective,65536,0,0,0,Bruck,0.0174099204596
+CLIFF,collective,65536,1,0,0,Bruck,0.0175599984359
+CLIFF,collective,65536,2,0,0,Bruck,0.0173323794734
+CLIFF,collective,65536,0,0,0,Locality,0.00627206661738
+CLIFF,collective,65536,1,0,0,Locality,0.00623227267837
+CLIFF,collective,65536,2,0,0,Locality,0.00621551997028
+CLIFF,collective,65536,0,0,0,Hierarchical,0.00562260036046
+CLIFF,collective,65536,1,0,0,Hierarchical,0.00562734777729
+CLIFF,collective,65536,2,0,0,Hierarchical,0.0055875905479
+CLIFF,collective,65536,0,0,0,Multi-lane,0.00605003683207
+CLIFF,collective,65536,1,0,0,Multi-lane,0.00602581514977
+CLIFF,collective,65536,2,0,0,Multi-lane,0.00604110568141
+CLIFF,collective,69632,0,0,0,MPI,0.00728043463702
+CLIFF,collective,69632,1,0,0,MPI,0.0070425022083
+CLIFF,collective,69632,2,0,0,MPI,0.00723044791569
+CLIFF,collective,69632,0,0,0,Bruck,0.0183368392754
+CLIFF,collective,69632,1,0,0,Bruck,0.0182092345785
+CLIFF,collective,69632,2,0,0,Bruck,0.0184534931711
+CLIFF,collective,69632,0,0,0,Locality,0.00657380504223
+CLIFF,collective,69632,1,0,0,Locality,0.00797494826838
+CLIFF,collective,69632,2,0,0,Locality,0.00659457120734
+CLIFF,collective,69632,0,0,0,Hierarchical,0.00592890537033
+CLIFF,collective,69632,1,0,0,Hierarchical,0.00590767796772
+CLIFF,collective,69632,2,0,0,Hierarchical,0.00589683791623
+CLIFF,collective,69632,0,0,0,Multi-lane,0.00634728372097
+CLIFF,collective,69632,1,0,0,Multi-lane,0.0064676546026
+CLIFF,collective,69632,2,0,0,Multi-lane,0.00633534695953
+CLIFF_VERIFIED,collective
+CONTROL_DONE,2,auto,collective
+CONTROL,2,auto,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:132736] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:132736] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:132736] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:132736] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:106269] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:166514] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:167125] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:106269] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:166514] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:167125] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:106269] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:166514] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:167125] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:106269] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:166514] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:167125] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,13,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,14,compute06.local
+PLACEMENT,15,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,10,compute03.local
+PLACEMENT,11,compute03.local
+CLIFF,exchange,61440,0,1,0,Exchange,8.35065729916e-05
+CLIFF,exchange,61440,1,1,0,Exchange,8.29074221353e-05
+CLIFF,exchange,61440,2,1,0,Exchange,8.08900998284e-05
+PLACEMENT,4,compute02.local
+PLACEMENT,5,compute02.local
+PLACEMENT,6,compute02.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,0,1,1,Exchange,8.06923490018e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.14847492923e-05
+CLIFF,exchange,61440,2,1,1,Exchange,0.000119177158922
+CLIFF,exchange,61440,0,4,0,Exchange,0.000121680165951
+CLIFF,exchange,61440,1,4,0,Exchange,0.000110812252387
+CLIFF,exchange,61440,2,4,0,Exchange,0.000112838655089
+CLIFF,exchange,61440,0,4,1,Exchange,0.000114847052221
+CLIFF,exchange,61440,1,4,1,Exchange,0.000118212929616
+CLIFF,exchange,61440,2,4,1,Exchange,9.25444376965e-05
+CLIFF,exchange,65408,0,1,0,Exchange,7.90016104778e-05
+CLIFF,exchange,65408,1,1,0,Exchange,7.90578778833e-05
+CLIFF,exchange,65408,2,1,0,Exchange,7.91888063153e-05
+CLIFF,exchange,65408,0,1,1,Exchange,8.01144633442e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.93935420612e-05
+CLIFF,exchange,65408,2,1,1,Exchange,8.19411749641e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000105633710821
+CLIFF,exchange,65408,1,4,0,Exchange,0.000100921994696
+CLIFF,exchange,65408,2,4,0,Exchange,9.5569062978e-05
+CLIFF,exchange,65408,0,4,1,Exchange,0.000108514757206
+CLIFF,exchange,65408,1,4,1,Exchange,0.000106407872712
+CLIFF,exchange,65408,2,4,1,Exchange,9.62076398234e-05
+CLIFF,exchange,65472,0,1,0,Exchange,0.000106770079583
+CLIFF,exchange,65472,1,1,0,Exchange,8.79029588153e-05
+CLIFF,exchange,65472,2,1,0,Exchange,8.96707642823e-05
+CLIFF,exchange,65472,0,1,1,Exchange,8.88574092338e-05
+CLIFF,exchange,65472,1,1,1,Exchange,8.90187608699e-05
+CLIFF,exchange,65472,2,1,1,Exchange,9.56964213401e-05
+CLIFF,exchange,65472,0,4,0,Exchange,0.000126999802887
+CLIFF,exchange,65472,1,4,0,Exchange,0.000125040998682
+CLIFF,exchange,65472,2,4,0,Exchange,0.000124742820238
+CLIFF,exchange,65472,0,4,1,Exchange,0.000127432867885
+CLIFF,exchange,65472,1,4,1,Exchange,0.000121298401306
+CLIFF,exchange,65472,2,4,1,Exchange,0.000120279223969
+CLIFF,exchange,65504,0,1,0,Exchange,0.000180768392359
+CLIFF,exchange,65504,1,1,0,Exchange,0.000177928712219
+CLIFF,exchange,65504,2,1,0,Exchange,0.000176523346454
+CLIFF,exchange,65504,0,1,1,Exchange,0.000665801965321
+CLIFF,exchange,65504,1,1,1,Exchange,0.000665364631762
+CLIFF,exchange,65504,2,1,1,Exchange,0.0007053137136
+CLIFF,exchange,65504,0,4,0,Exchange,0.000252633821219
+CLIFF,exchange,65504,1,4,0,Exchange,0.000251152630274
+CLIFF,exchange,65504,2,4,0,Exchange,0.000246770214289
+CLIFF,exchange,65504,0,4,1,Exchange,0.00139863672666
+CLIFF,exchange,65504,1,4,1,Exchange,0.00143820831242
+CLIFF,exchange,65504,2,4,1,Exchange,0.0014382309746
+CLIFF,exchange,65520,0,1,0,Exchange,0.000181058887392
+CLIFF,exchange,65520,1,1,0,Exchange,0.000176574258755
+CLIFF,exchange,65520,2,1,0,Exchange,0.000205539011707
+CLIFF,exchange,65520,0,1,1,Exchange,0.000667038218429
+CLIFF,exchange,65520,1,1,1,Exchange,0.000667236279696
+CLIFF,exchange,65520,2,1,1,Exchange,0.000731465173885
+CLIFF,exchange,65520,0,4,0,Exchange,0.000239617889747
+CLIFF,exchange,65520,1,4,0,Exchange,0.000247861801957
+CLIFF,exchange,65520,2,4,0,Exchange,0.000245365158965
+CLIFF,exchange,65520,0,4,1,Exchange,0.00211689954934
+CLIFF,exchange,65520,1,4,1,Exchange,0.00164676519732
+CLIFF,exchange,65520,2,4,1,Exchange,0.00141317498249
+CLIFF,exchange,65536,0,1,0,Exchange,0.000179125384117
+CLIFF,exchange,65536,1,1,0,Exchange,0.000178892087812
+CLIFF,exchange,65536,2,1,0,Exchange,0.000177413923666
+CLIFF,exchange,65536,0,1,1,Exchange,0.000691980356351
+CLIFF,exchange,65536,1,1,1,Exchange,0.000688758756345
+CLIFF,exchange,65536,2,1,1,Exchange,0.000719924690202
+CLIFF,exchange,65536,0,4,0,Exchange,0.000241840956733
+CLIFF,exchange,65536,1,4,0,Exchange,0.000240194688862
+CLIFF,exchange,65536,2,4,0,Exchange,0.000247264358525
+CLIFF,exchange,65536,0,4,1,Exchange,0.00159335353722
+CLIFF,exchange,65536,1,4,1,Exchange,0.00171783310361
+CLIFF,exchange,65536,2,4,1,Exchange,0.00115627919634
+CLIFF,exchange,65552,0,1,0,Exchange,0.000733932014555
+CLIFF,exchange,65552,1,1,0,Exchange,0.000709404470399
+CLIFF,exchange,65552,2,1,0,Exchange,0.000768248535072
+CLIFF,exchange,65552,0,1,1,Exchange,0.000767979305238
+CLIFF,exchange,65552,1,1,1,Exchange,0.000767699132363
+CLIFF,exchange,65552,2,1,1,Exchange,0.000801401290422
+CLIFF,exchange,65552,0,4,0,Exchange,0.00130539985063
+CLIFF,exchange,65552,1,4,0,Exchange,0.00132117467001
+CLIFF,exchange,65552,2,4,0,Exchange,0.00131468963809
+CLIFF,exchange,65552,0,4,1,Exchange,0.00127806972402
+CLIFF,exchange,65552,1,4,1,Exchange,0.00129563307079
+CLIFF,exchange,65552,2,4,1,Exchange,0.00128024327569
+CLIFF,exchange,69632,0,1,0,Exchange,0.000747944694012
+CLIFF,exchange,69632,1,1,0,Exchange,0.00079063535668
+CLIFF,exchange,69632,2,1,0,Exchange,0.000791204006722
+CLIFF,exchange,69632,0,1,1,Exchange,0.000791229307652
+CLIFF,exchange,69632,1,1,1,Exchange,0.000791241259625
+CLIFF,exchange,69632,2,1,1,Exchange,0.000931286253035
+CLIFF,exchange,69632,0,4,0,Exchange,0.00131077311623
+CLIFF,exchange,69632,1,4,0,Exchange,0.00137847576601
+CLIFF,exchange,69632,2,4,0,Exchange,0.00136314355768
+CLIFF,exchange,69632,0,4,1,Exchange,0.00137196675253
+CLIFF,exchange,69632,1,4,1,Exchange,0.00138836912811
+CLIFF,exchange,69632,2,4,1,Exchange,0.00132901011966
+CLIFF,exchange,122880,0,1,0,Exchange,0.00111885361063
+CLIFF,exchange,122880,1,1,0,Exchange,0.00112866788792
+CLIFF,exchange,122880,2,1,0,Exchange,0.00112839446714
+CLIFF,exchange,122880,0,1,1,Exchange,0.00112875473375
+CLIFF,exchange,122880,1,1,1,Exchange,0.00112892206137
+CLIFF,exchange,122880,2,1,1,Exchange,0.00135984667577
+CLIFF,exchange,122880,0,4,0,Exchange,0.00228229886852
+CLIFF,exchange,122880,1,4,0,Exchange,0.00228376973731
+CLIFF,exchange,122880,2,4,0,Exchange,0.00227567747546
+CLIFF,exchange,122880,0,4,1,Exchange,0.0022476061713
+CLIFF,exchange,122880,1,4,1,Exchange,0.00235782812039
+CLIFF,exchange,122880,2,4,1,Exchange,0.00226793376108
+CLIFF,exchange,130944,0,1,0,Exchange,0.00118833733723
+CLIFF,exchange,130944,1,1,0,Exchange,0.00114498528031
+CLIFF,exchange,130944,2,1,0,Exchange,0.0012050458851
+CLIFF,exchange,130944,0,1,1,Exchange,0.00120374156783
+CLIFF,exchange,130944,1,1,1,Exchange,0.00120125610071
+CLIFF,exchange,130944,2,1,1,Exchange,0.00145019846968
+CLIFF,exchange,130944,0,4,0,Exchange,0.00250397374233
+CLIFF,exchange,130944,1,4,0,Exchange,0.00250276247971
+CLIFF,exchange,130944,2,4,0,Exchange,0.002465283731
+CLIFF,exchange,130944,0,4,1,Exchange,0.00246397747348
+CLIFF,exchange,130944,1,4,1,Exchange,0.00243690982461
+CLIFF,exchange,130944,2,4,1,Exchange,0.0024537279581
+CLIFF,exchange,131008,0,1,0,Exchange,0.00116283834601
+CLIFF,exchange,131008,1,1,0,Exchange,0.0011335988529
+CLIFF,exchange,131008,2,1,0,Exchange,0.00113510953573
+CLIFF,exchange,131008,0,1,1,Exchange,0.00125706482989
+CLIFF,exchange,131008,1,1,1,Exchange,0.00118693561914
+CLIFF,exchange,131008,2,1,1,Exchange,0.0014497419664
+CLIFF,exchange,131008,0,4,0,Exchange,0.00251021422446
+CLIFF,exchange,131008,1,4,0,Exchange,0.00246863362069
+CLIFF,exchange,131008,2,4,0,Exchange,0.0024980547217
+CLIFF,exchange,131008,0,4,1,Exchange,0.00246562141304
+CLIFF,exchange,131008,1,4,1,Exchange,0.00245154191119
+CLIFF,exchange,131008,2,4,1,Exchange,0.00244678976014
+CLIFF,exchange,131040,0,1,0,Exchange,0.00115967883418
+CLIFF,exchange,131040,1,1,0,Exchange,0.0012027307724
+CLIFF,exchange,131040,2,1,0,Exchange,0.00120226022167
+CLIFF,exchange,131040,0,1,1,Exchange,0.00120010972023
+CLIFF,exchange,131040,1,1,1,Exchange,0.00120363438812
+CLIFF,exchange,131040,2,1,1,Exchange,0.0014655480627
+CLIFF,exchange,131040,0,4,0,Exchange,0.00243145925924
+CLIFF,exchange,131040,1,4,0,Exchange,0.00247453921475
+CLIFF,exchange,131040,2,4,0,Exchange,0.00248549187866
+CLIFF,exchange,131040,0,4,1,Exchange,0.00244369963184
+CLIFF,exchange,131040,1,4,1,Exchange,0.00252777617425
+CLIFF,exchange,131040,2,4,1,Exchange,0.00245508629208
+CLIFF,exchange,131056,0,1,0,Exchange,0.00112719771763
+CLIFF,exchange,131056,1,1,0,Exchange,0.00120058694544
+CLIFF,exchange,131056,2,1,0,Exchange,0.00120012803624
+CLIFF,exchange,131056,0,1,1,Exchange,0.00116402787777
+CLIFF,exchange,131056,1,1,1,Exchange,0.00112545567875
+CLIFF,exchange,131056,2,1,1,Exchange,0.00146802010325
+CLIFF,exchange,131056,0,4,0,Exchange,0.0024596019648
+CLIFF,exchange,131056,1,4,0,Exchange,0.00246263675702
+CLIFF,exchange,131056,2,4,0,Exchange,0.00245778254854
+CLIFF,exchange,131056,0,4,1,Exchange,0.00239999087838
+CLIFF,exchange,131056,1,4,1,Exchange,0.00245331088081
+CLIFF,exchange,131056,2,4,1,Exchange,0.00248694986415
+CLIFF,exchange,131072,0,1,0,Exchange,0.00120523230483
+CLIFF,exchange,131072,1,1,0,Exchange,0.00120117887855
+CLIFF,exchange,131072,2,1,0,Exchange,0.0012090591869
+CLIFF,exchange,131072,0,1,1,Exchange,0.0012101008712
+CLIFF,exchange,131072,1,1,1,Exchange,0.00120555873339
+CLIFF,exchange,131072,2,1,1,Exchange,0.00149522853705
+CLIFF,exchange,131072,0,4,0,Exchange,0.00247644128588
+CLIFF,exchange,131072,1,4,0,Exchange,0.00244693070029
+CLIFF,exchange,131072,2,4,0,Exchange,0.00245751805293
+CLIFF,exchange,131072,0,4,1,Exchange,0.00253115935872
+CLIFF,exchange,131072,1,4,1,Exchange,0.00252660006906
+CLIFF,exchange,131072,2,4,1,Exchange,0.00247791106813
+CLIFF,exchange,139264,0,1,0,Exchange,0.00115484185517
+CLIFF,exchange,139264,1,1,0,Exchange,0.00115948667129
+CLIFF,exchange,139264,2,1,0,Exchange,0.00116006300474
+CLIFF,exchange,139264,0,1,1,Exchange,0.00119408786607
+CLIFF,exchange,139264,1,1,1,Exchange,0.00123833919254
+CLIFF,exchange,139264,2,1,1,Exchange,0.00151434657164
+CLIFF,exchange,139264,0,4,0,Exchange,0.00259959573547
+CLIFF,exchange,139264,1,4,0,Exchange,0.00261501215088
+CLIFF,exchange,139264,2,4,0,Exchange,0.00261816382408
+CLIFF,exchange,139264,0,4,1,Exchange,0.002670826468
+CLIFF,exchange,139264,1,4,1,Exchange,0.00260519220804
+CLIFF,exchange,139264,2,4,1,Exchange,0.00262451940216
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,2,auto,exchange
+CLIFFS_DONE

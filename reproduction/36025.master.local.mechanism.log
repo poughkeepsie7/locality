@@ -1,0 +1,1993 @@
+CONTROL,1,rd64,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131311] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131311] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131311] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131311] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105172] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165431] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105172] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165431] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105172] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165431] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105172] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165431] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:164796] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:164796] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:164796] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:164796] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,4,compute02.local
+PLACEMENT,13,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,5,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,6,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,7,compute02.local
+PLACEMENT,10,compute03.local
+PLACEMENT,11,compute03.local
+CLIFF,exchange,61440,0,1,0,Exchange,9.75646544248e-05
+CLIFF,exchange,61440,1,1,0,Exchange,0.000107997097075
+CLIFF,exchange,61440,2,1,0,Exchange,8.37189921488e-05
+CLIFF,exchange,61440,0,1,1,Exchange,7.97455043842e-05
+CLIFF,exchange,61440,1,1,1,Exchange,0.000111543107778
+CLIFF,exchange,61440,2,1,1,Exchange,0.00011304517587
+CLIFF,exchange,61440,0,4,0,Exchange,0.000100463706379
+CLIFF,exchange,61440,1,4,0,Exchange,0.000107881535466
+CLIFF,exchange,61440,2,4,0,Exchange,9.71519233038e-05
+CLIFF,exchange,61440,0,4,1,Exchange,0.000100441199417
+CLIFF,exchange,61440,1,4,1,Exchange,9.35680388163e-05
+CLIFF,exchange,61440,2,4,1,Exchange,0.00010419342046
+CLIFF,exchange,65408,0,1,0,Exchange,7.8724619622e-05
+CLIFF,exchange,65408,1,1,0,Exchange,7.84289247046e-05
+CLIFF,exchange,65408,2,1,0,Exchange,9.87771588067e-05
+CLIFF,exchange,65408,0,1,1,Exchange,8.03756993264e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.89103408655e-05
+CLIFF,exchange,65408,2,1,1,Exchange,0.000117597480615
+CLIFF,exchange,65408,0,4,0,Exchange,0.000124781935786
+CLIFF,exchange,65408,1,4,0,Exchange,9.85492952168e-05
+CLIFF,exchange,65408,2,4,0,Exchange,9.29431213687e-05
+CLIFF,exchange,65408,0,4,1,Exchange,9.66024429848e-05
+CLIFF,exchange,65408,1,4,1,Exchange,9.79484369357e-05
+CLIFF,exchange,65408,2,4,1,Exchange,9.6861893932e-05
+CLIFF,exchange,65472,0,1,0,Exchange,8.73031870772e-05
+CLIFF,exchange,65472,1,1,0,Exchange,0.000100577715784
+CLIFF,exchange,65472,2,1,0,Exchange,9.00494245191e-05
+CLIFF,exchange,65472,0,1,1,Exchange,9.74498689175e-05
+CLIFF,exchange,65472,1,1,1,Exchange,0.000102598763381
+CLIFF,exchange,65472,2,1,1,Exchange,9.33383125812e-05
+CLIFF,exchange,65472,0,4,0,Exchange,0.00013492644454
+CLIFF,exchange,65472,1,4,0,Exchange,0.00011846384344
+CLIFF,exchange,65472,2,4,0,Exchange,0.000122986966744
+CLIFF,exchange,65472,0,4,1,Exchange,0.000124299898744
+CLIFF,exchange,65472,1,4,1,Exchange,0.000126112252474
+CLIFF,exchange,65472,2,4,1,Exchange,0.000120058422908
+CLIFF,exchange,65504,0,1,0,Exchange,0.000187126997237
+CLIFF,exchange,65504,1,1,0,Exchange,0.00019327015616
+CLIFF,exchange,65504,2,1,0,Exchange,0.000204847582305
+CLIFF,exchange,65504,0,1,1,Exchange,0.000771882167707
+CLIFF,exchange,65504,1,1,1,Exchange,0.000691183221837
+CLIFF,exchange,65504,2,1,1,Exchange,0.000666723741839
+CLIFF,exchange,65504,0,4,0,Exchange,0.000239229140182
+CLIFF,exchange,65504,1,4,0,Exchange,0.00023864582181
+CLIFF,exchange,65504,2,4,0,Exchange,0.000256986512492
+CLIFF,exchange,65504,0,4,1,Exchange,0.00153270503506
+CLIFF,exchange,65504,1,4,1,Exchange,0.00154264457524
+CLIFF,exchange,65504,2,4,1,Exchange,0.00157515720154
+CLIFF,exchange,65520,0,1,0,Exchange,0.00019850442186
+CLIFF,exchange,65520,1,1,0,Exchange,0.000187075774496
+CLIFF,exchange,65520,2,1,0,Exchange,0.000195549645772
+CLIFF,exchange,65520,0,1,1,Exchange,0.000688126310706
+CLIFF,exchange,65520,1,1,1,Exchange,0.000600058895846
+CLIFF,exchange,65520,2,1,1,Exchange,0.00077088487645
+CLIFF,exchange,65520,0,4,0,Exchange,0.000238887344797
+CLIFF,exchange,65520,1,4,0,Exchange,0.00025342622151
+CLIFF,exchange,65520,2,4,0,Exchange,0.000252979652335
+CLIFF,exchange,65520,0,4,1,Exchange,0.0020799060973
+CLIFF,exchange,65520,1,4,1,Exchange,0.00171085687665
+CLIFF,exchange,65520,2,4,1,Exchange,0.00155705438616
+CLIFF,exchange,65536,0,1,0,Exchange,0.000189282620947
+CLIFF,exchange,65536,1,1,0,Exchange,0.00018446194008
+CLIFF,exchange,65536,2,1,0,Exchange,0.000173848355189
+CLIFF,exchange,65536,0,1,1,Exchange,0.000733064409966
+CLIFF,exchange,65536,1,1,1,Exchange,0.000742046705758
+CLIFF,exchange,65536,2,1,1,Exchange,0.000721293967217
+CLIFF,exchange,65536,0,4,0,Exchange,0.000250118784606
+CLIFF,exchange,65536,1,4,0,Exchange,0.000249493091057
+CLIFF,exchange,65536,2,4,0,Exchange,0.000254499493167
+CLIFF,exchange,65536,0,4,1,Exchange,0.00133695988916
+CLIFF,exchange,65536,1,4,1,Exchange,0.00156477598163
+CLIFF,exchange,65536,2,4,1,Exchange,0.00161867542192
+CLIFF,exchange,65552,0,1,0,Exchange,0.000760895976176
+CLIFF,exchange,65552,1,1,0,Exchange,0.000767930798853
+CLIFF,exchange,65552,2,1,0,Exchange,0.000767920399085
+CLIFF,exchange,65552,0,1,1,Exchange,0.000767901617413
+CLIFF,exchange,65552,1,1,1,Exchange,0.000767955789343
+CLIFF,exchange,65552,2,1,1,Exchange,0.000777883843208
+CLIFF,exchange,65552,0,4,0,Exchange,0.00126646528952
+CLIFF,exchange,65552,1,4,0,Exchange,0.00128167813333
+CLIFF,exchange,65552,2,4,0,Exchange,0.00126458021502
+CLIFF,exchange,65552,0,4,1,Exchange,0.00127885397524
+CLIFF,exchange,65552,1,4,1,Exchange,0.0013248193233
+CLIFF,exchange,65552,2,4,1,Exchange,0.00124523656753
+CLIFF,exchange,69632,0,1,0,Exchange,0.000784310900296
+CLIFF,exchange,69632,1,1,0,Exchange,0.000791623567541
+CLIFF,exchange,69632,2,1,0,Exchange,0.000791531366607
+CLIFF,exchange,69632,0,1,1,Exchange,0.000792847014964
+CLIFF,exchange,69632,1,1,1,Exchange,0.000793360716974
+CLIFF,exchange,69632,2,1,1,Exchange,0.000898149330169
+CLIFF,exchange,69632,0,4,0,Exchange,0.00133395645147
+CLIFF,exchange,69632,1,4,0,Exchange,0.00132961392713
+CLIFF,exchange,69632,2,4,0,Exchange,0.00135711673647
+CLIFF,exchange,69632,0,4,1,Exchange,0.00140780078558
+CLIFF,exchange,69632,1,4,1,Exchange,0.00135719861525
+CLIFF,exchange,69632,2,4,1,Exchange,0.00131944000411
+CLIFF,exchange,122880,0,1,0,Exchange,0.00106105518838
+CLIFF,exchange,122880,1,1,0,Exchange,0.00112755247392
+CLIFF,exchange,122880,2,1,0,Exchange,0.00112803412291
+CLIFF,exchange,122880,0,1,1,Exchange,0.00113078261105
+CLIFF,exchange,122880,1,1,1,Exchange,0.0011246719708
+CLIFF,exchange,122880,2,1,1,Exchange,0.00132989223736
+CLIFF,exchange,122880,0,4,0,Exchange,0.00238531377787
+CLIFF,exchange,122880,1,4,0,Exchange,0.00234378982956
+CLIFF,exchange,122880,2,4,0,Exchange,0.00244619937924
+CLIFF,exchange,122880,0,4,1,Exchange,0.00234802432048
+CLIFF,exchange,122880,1,4,1,Exchange,0.0023561300089
+CLIFF,exchange,122880,2,4,1,Exchange,0.0022073686899
+CLIFF,exchange,130944,0,1,0,Exchange,0.00120987409415
+CLIFF,exchange,130944,1,1,0,Exchange,0.00120318735329
+CLIFF,exchange,130944,2,1,0,Exchange,0.00122373349344
+CLIFF,exchange,130944,0,1,1,Exchange,0.00122315320186
+CLIFF,exchange,130944,1,1,1,Exchange,0.00122459201763
+CLIFF,exchange,130944,2,1,1,Exchange,0.0015086576653
+CLIFF,exchange,130944,0,4,0,Exchange,0.00261063221842
+CLIFF,exchange,130944,1,4,0,Exchange,0.00257057781952
+CLIFF,exchange,130944,2,4,0,Exchange,0.00255015942579
+CLIFF,exchange,130944,0,4,1,Exchange,0.00260862102732
+CLIFF,exchange,130944,1,4,1,Exchange,0.00259468867444
+CLIFF,exchange,130944,2,4,1,Exchange,0.00251314137131
+CLIFF,exchange,131008,0,1,0,Exchange,0.00121854990721
+CLIFF,exchange,131008,1,1,0,Exchange,0.0012250059129
+CLIFF,exchange,131008,2,1,0,Exchange,0.00122516214227
+CLIFF,exchange,131008,0,1,1,Exchange,0.00122327070373
+CLIFF,exchange,131008,1,1,1,Exchange,0.00122394389473
+CLIFF,exchange,131008,2,1,1,Exchange,0.00150451956627
+CLIFF,exchange,131008,0,4,0,Exchange,0.00259710576696
+CLIFF,exchange,131008,1,4,0,Exchange,0.00257701387939
+CLIFF,exchange,131008,2,4,0,Exchange,0.00265322990405
+CLIFF,exchange,131008,0,4,1,Exchange,0.00269178898695
+CLIFF,exchange,131008,1,4,1,Exchange,0.00262170447968
+CLIFF,exchange,131008,2,4,1,Exchange,0.00250725680962
+CLIFF,exchange,131040,0,1,0,Exchange,0.00121893562997
+CLIFF,exchange,131040,1,1,0,Exchange,0.00122452069384
+CLIFF,exchange,131040,2,1,0,Exchange,0.00122330570593
+CLIFF,exchange,131040,0,1,1,Exchange,0.00122443540022
+CLIFF,exchange,131040,1,1,1,Exchange,0.00122291160127
+CLIFF,exchange,131040,2,1,1,Exchange,0.00149784306996
+CLIFF,exchange,131040,0,4,0,Exchange,0.00254729366861
+CLIFF,exchange,131040,1,4,0,Exchange,0.00261628635538
+CLIFF,exchange,131040,2,4,0,Exchange,0.00261005270295
+CLIFF,exchange,131040,0,4,1,Exchange,0.00251254773078
+CLIFF,exchange,131040,1,4,1,Exchange,0.00252876166875
+CLIFF,exchange,131040,2,4,1,Exchange,0.00255856981191
+CLIFF,exchange,131056,0,1,0,Exchange,0.00121567212045
+CLIFF,exchange,131056,1,1,0,Exchange,0.0011765465606
+CLIFF,exchange,131056,2,1,0,Exchange,0.00122200891686
+CLIFF,exchange,131056,0,1,1,Exchange,0.00122338626534
+CLIFF,exchange,131056,1,1,1,Exchange,0.00122470928666
+CLIFF,exchange,131056,2,1,1,Exchange,0.00147219398059
+CLIFF,exchange,131056,0,4,0,Exchange,0.00250445042426
+CLIFF,exchange,131056,1,4,0,Exchange,0.00257694348693
+CLIFF,exchange,131056,2,4,0,Exchange,0.00254722863125
+CLIFF,exchange,131056,0,4,1,Exchange,0.00254432794948
+CLIFF,exchange,131056,1,4,1,Exchange,0.00260449565637
+CLIFF,exchange,131056,2,4,1,Exchange,0.00239654785643
+CLIFF,exchange,131072,0,1,0,Exchange,0.00121600468022
+CLIFF,exchange,131072,1,1,0,Exchange,0.0012207874873
+CLIFF,exchange,131072,2,1,0,Exchange,0.00122244811306
+CLIFF,exchange,131072,0,1,1,Exchange,0.0012243760284
+CLIFF,exchange,131072,1,1,1,Exchange,0.0012230675978
+CLIFF,exchange,131072,2,1,1,Exchange,0.00147906473527
+CLIFF,exchange,131072,0,4,0,Exchange,0.0025759213604
+CLIFF,exchange,131072,1,4,0,Exchange,0.00257652268435
+CLIFF,exchange,131072,2,4,0,Exchange,0.00261121887403
+CLIFF,exchange,131072,0,4,1,Exchange,0.00258855762271
+CLIFF,exchange,131072,1,4,1,Exchange,0.00255084503442
+CLIFF,exchange,131072,2,4,1,Exchange,0.002451472062
+CLIFF,exchange,139264,0,1,0,Exchange,0.00120083382353
+CLIFF,exchange,139264,1,1,0,Exchange,0.00116088807893
+CLIFF,exchange,139264,2,1,0,Exchange,0.00112814960691
+CLIFF,exchange,139264,0,1,1,Exchange,0.00123494964403
+CLIFF,exchange,139264,1,1,1,Exchange,0.00122017568598
+CLIFF,exchange,139264,2,1,1,Exchange,0.00150787861397
+CLIFF,exchange,139264,0,4,0,Exchange,0.00268917980914
+CLIFF,exchange,139264,1,4,0,Exchange,0.0026888611416
+CLIFF,exchange,139264,2,4,0,Exchange,0.0027166052411
+CLIFF,exchange,139264,0,4,1,Exchange,0.00275785468208
+CLIFF,exchange,139264,1,4,1,Exchange,0.00272923125885
+CLIFF,exchange,139264,2,4,1,Exchange,0.00256011363429
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,1,rd64,exchange
+CONTROL,1,rndv0,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131332] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131332] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131332] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131332] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105236] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105236] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105236] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105236] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:164849] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:164849] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:164849] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:164849] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165507] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165507] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165507] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165507] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,4,compute02.local
+PLACEMENT,13,compute06.local
+PLACEMENT,5,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,6,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,7,compute02.local
+PLACEMENT,10,compute03.local
+PLACEMENT,11,compute03.local
+CLIFF,exchange,61440,0,1,0,Exchange,9.56548998753e-05
+CLIFF,exchange,61440,1,1,0,Exchange,0.000103643940141
+CLIFF,exchange,61440,2,1,0,Exchange,8.17147859683e-05
+CLIFF,exchange,61440,0,1,1,Exchange,8.2991241167e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.17149411887e-05
+CLIFF,exchange,61440,2,1,1,Exchange,8.40192660689e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.00011670224679
+CLIFF,exchange,61440,1,4,0,Exchange,0.000100632663816
+CLIFF,exchange,61440,2,4,0,Exchange,9.93222929537e-05
+CLIFF,exchange,61440,0,4,1,Exchange,0.000100935731704
+CLIFF,exchange,61440,1,4,1,Exchange,9.77637246251e-05
+CLIFF,exchange,61440,2,4,1,Exchange,0.00010139013951
+CLIFF,exchange,65408,0,1,0,Exchange,7.92028537641e-05
+CLIFF,exchange,65408,1,1,0,Exchange,7.98772089183e-05
+CLIFF,exchange,65408,2,1,0,Exchange,7.9206811885e-05
+CLIFF,exchange,65408,0,1,1,Exchange,7.92575689654e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.90194608271e-05
+CLIFF,exchange,65408,2,1,1,Exchange,8.20451726516e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000104299591233
+CLIFF,exchange,65408,1,4,0,Exchange,9.70234007885e-05
+CLIFF,exchange,65408,2,4,0,Exchange,0.000104216781134
+CLIFF,exchange,65408,0,4,1,Exchange,0.000118998733039
+CLIFF,exchange,65408,1,4,1,Exchange,0.000123835789661
+CLIFF,exchange,65408,2,4,1,Exchange,0.000113306567073
+CLIFF,exchange,65472,0,1,0,Exchange,0.000100469216704
+CLIFF,exchange,65472,1,1,0,Exchange,8.90347485741e-05
+CLIFF,exchange,65472,2,1,0,Exchange,9.51051867257e-05
+CLIFF,exchange,65472,0,1,1,Exchange,8.82945799579e-05
+CLIFF,exchange,65472,1,1,1,Exchange,9.76777325074e-05
+CLIFF,exchange,65472,2,1,1,Exchange,0.000105690288668
+CLIFF,exchange,65472,0,4,0,Exchange,0.000136095409592
+CLIFF,exchange,65472,1,4,0,Exchange,0.000118125230074
+CLIFF,exchange,65472,2,4,0,Exchange,0.000117437991624
+CLIFF,exchange,65472,0,4,1,Exchange,0.000120979811375
+CLIFF,exchange,65472,1,4,1,Exchange,0.000117283624907
+CLIFF,exchange,65472,2,4,1,Exchange,0.000117920649548
+CLIFF,exchange,65504,0,1,0,Exchange,0.000196848840763
+CLIFF,exchange,65504,1,1,0,Exchange,0.000200596870854
+CLIFF,exchange,65504,2,1,0,Exchange,0.000196228502318
+CLIFF,exchange,65504,0,1,1,Exchange,0.000738065767412
+CLIFF,exchange,65504,1,1,1,Exchange,0.000703481724486
+CLIFF,exchange,65504,2,1,1,Exchange,0.000749909241373
+CLIFF,exchange,65504,0,4,0,Exchange,0.00024642298619
+CLIFF,exchange,65504,1,4,0,Exchange,0.000234377803281
+CLIFF,exchange,65504,2,4,0,Exchange,0.000245970130588
+CLIFF,exchange,65504,0,4,1,Exchange,0.00169141055085
+CLIFF,exchange,65504,1,4,1,Exchange,0.00166841115182
+CLIFF,exchange,65504,2,4,1,Exchange,0.00198399058233
+CLIFF,exchange,65520,0,1,0,Exchange,0.000214503224318
+CLIFF,exchange,65520,1,1,0,Exchange,0.000187410507351
+CLIFF,exchange,65520,2,1,0,Exchange,0.000210964741806
+CLIFF,exchange,65520,0,1,1,Exchange,0.000494476252546
+CLIFF,exchange,65520,1,1,1,Exchange,0.000693852857997
+CLIFF,exchange,65520,2,1,1,Exchange,0.000713038956746
+CLIFF,exchange,65520,0,4,0,Exchange,0.000240271600584
+CLIFF,exchange,65520,1,4,0,Exchange,0.000251615419984
+CLIFF,exchange,65520,2,4,0,Exchange,0.000259120327731
+CLIFF,exchange,65520,0,4,1,Exchange,0.00224486420241
+CLIFF,exchange,65520,1,4,1,Exchange,0.00232883077115
+CLIFF,exchange,65520,2,4,1,Exchange,0.0015424125207
+CLIFF,exchange,65536,0,1,0,Exchange,0.000211881085609
+CLIFF,exchange,65536,1,1,0,Exchange,0.000208986379827
+CLIFF,exchange,65536,2,1,0,Exchange,0.000209669194495
+CLIFF,exchange,65536,0,1,1,Exchange,0.000688399188221
+CLIFF,exchange,65536,1,1,1,Exchange,0.000739021459594
+CLIFF,exchange,65536,2,1,1,Exchange,0.000741951089973
+CLIFF,exchange,65536,0,4,0,Exchange,0.000256526904802
+CLIFF,exchange,65536,1,4,0,Exchange,0.000247064201782
+CLIFF,exchange,65536,2,4,0,Exchange,0.000255749638503
+CLIFF,exchange,65536,0,4,1,Exchange,0.00153072061948
+CLIFF,exchange,65536,1,4,1,Exchange,0.00162496122842
+CLIFF,exchange,65536,2,4,1,Exchange,0.00199607984784
+CLIFF,exchange,65552,0,1,0,Exchange,0.000771583756432
+CLIFF,exchange,65552,1,1,0,Exchange,0.000771841034293
+CLIFF,exchange,65552,2,1,0,Exchange,0.000771782283361
+CLIFF,exchange,65552,0,1,1,Exchange,0.000771886125828
+CLIFF,exchange,65552,1,1,1,Exchange,0.000696289973954
+CLIFF,exchange,65552,2,1,1,Exchange,0.000776011962444
+CLIFF,exchange,65552,0,4,0,Exchange,0.00131293184434
+CLIFF,exchange,65552,1,4,0,Exchange,0.00125360558741
+CLIFF,exchange,65552,2,4,0,Exchange,0.00125817558728
+CLIFF,exchange,65552,0,4,1,Exchange,0.00126774104623
+CLIFF,exchange,65552,1,4,1,Exchange,0.00129676532621
+CLIFF,exchange,65552,2,4,1,Exchange,0.00130208558403
+CLIFF,exchange,69632,0,1,0,Exchange,0.000786944990978
+CLIFF,exchange,69632,1,1,0,Exchange,0.000793520982067
+CLIFF,exchange,69632,2,1,0,Exchange,0.000793108328556
+CLIFF,exchange,69632,0,1,1,Exchange,0.000793451055263
+CLIFF,exchange,69632,1,1,1,Exchange,0.000793383922428
+CLIFF,exchange,69632,2,1,1,Exchange,0.000843406344453
+CLIFF,exchange,69632,0,4,0,Exchange,0.0013617342338
+CLIFF,exchange,69632,1,4,0,Exchange,0.00134518269139
+CLIFF,exchange,69632,2,4,0,Exchange,0.00134828081354
+CLIFF,exchange,69632,0,4,1,Exchange,0.00139326183125
+CLIFF,exchange,69632,1,4,1,Exchange,0.00137685930046
+CLIFF,exchange,69632,2,4,1,Exchange,0.00128900733156
+CLIFF,exchange,122880,0,1,0,Exchange,0.0010860178154
+CLIFF,exchange,122880,1,1,0,Exchange,0.00112954635794
+CLIFF,exchange,122880,2,1,0,Exchange,0.00112869706936
+CLIFF,exchange,122880,0,1,1,Exchange,0.00112987550286
+CLIFF,exchange,122880,1,1,1,Exchange,0.00112982047722
+CLIFF,exchange,122880,2,1,1,Exchange,0.0013344399631
+CLIFF,exchange,122880,0,4,0,Exchange,0.00239367550239
+CLIFF,exchange,122880,1,4,0,Exchange,0.0023238332166
+CLIFF,exchange,122880,2,4,0,Exchange,0.0023885560222
+CLIFF,exchange,122880,0,4,1,Exchange,0.00240635879648
+CLIFF,exchange,122880,1,4,1,Exchange,0.00236373953521
+CLIFF,exchange,122880,2,4,1,Exchange,0.00229077863817
+CLIFF,exchange,130944,0,1,0,Exchange,0.00121185408595
+CLIFF,exchange,130944,1,1,0,Exchange,0.00121837924235
+CLIFF,exchange,130944,2,1,0,Exchange,0.00121785746887
+CLIFF,exchange,130944,0,1,1,Exchange,0.00121248746291
+CLIFF,exchange,130944,1,1,1,Exchange,0.00121938235437
+CLIFF,exchange,130944,2,1,1,Exchange,0.00147859783222
+CLIFF,exchange,130944,0,4,0,Exchange,0.00258525499764
+CLIFF,exchange,130944,1,4,0,Exchange,0.00259842808979
+CLIFF,exchange,130944,2,4,0,Exchange,0.00259631763523
+CLIFF,exchange,130944,0,4,1,Exchange,0.00265432731248
+CLIFF,exchange,130944,1,4,1,Exchange,0.00261051642398
+CLIFF,exchange,130944,2,4,1,Exchange,0.00244989269413
+CLIFF,exchange,131008,0,1,0,Exchange,0.00121498286414
+CLIFF,exchange,131008,1,1,0,Exchange,0.00121700429978
+CLIFF,exchange,131008,2,1,0,Exchange,0.00121931778267
+CLIFF,exchange,131008,0,1,1,Exchange,0.00121592916548
+CLIFF,exchange,131008,1,1,1,Exchange,0.00121655648885
+CLIFF,exchange,131008,2,1,1,Exchange,0.00151046567286
+CLIFF,exchange,131008,0,4,0,Exchange,0.0025521783003
+CLIFF,exchange,131008,1,4,0,Exchange,0.00258217821829
+CLIFF,exchange,131008,2,4,0,Exchange,0.00258350349031
+CLIFF,exchange,131008,0,4,1,Exchange,0.00261677685194
+CLIFF,exchange,131008,1,4,1,Exchange,0.00256353251946
+CLIFF,exchange,131008,2,4,1,Exchange,0.00247792170073
+CLIFF,exchange,131040,0,1,0,Exchange,0.00121311206991
+CLIFF,exchange,131040,1,1,0,Exchange,0.00121581709633
+CLIFF,exchange,131040,2,1,0,Exchange,0.00122031476349
+CLIFF,exchange,131040,0,1,1,Exchange,0.00122082931921
+CLIFF,exchange,131040,1,1,1,Exchange,0.00121763690064
+CLIFF,exchange,131040,2,1,1,Exchange,0.0014969354185
+CLIFF,exchange,131040,0,4,0,Exchange,0.00256977525229
+CLIFF,exchange,131040,1,4,0,Exchange,0.00259664406379
+CLIFF,exchange,131040,2,4,0,Exchange,0.00261774061558
+CLIFF,exchange,131040,0,4,1,Exchange,0.00261528875368
+CLIFF,exchange,131040,1,4,1,Exchange,0.00257744694439
+CLIFF,exchange,131040,2,4,1,Exchange,0.00245560628052
+CLIFF,exchange,131056,0,1,0,Exchange,0.00121359853074
+CLIFF,exchange,131056,1,1,0,Exchange,0.00121995977437
+CLIFF,exchange,131056,2,1,0,Exchange,0.00121553630258
+CLIFF,exchange,131056,0,1,1,Exchange,0.00121607685772
+CLIFF,exchange,131056,1,1,1,Exchange,0.00121169242387
+CLIFF,exchange,131056,2,1,1,Exchange,0.00150347819241
+CLIFF,exchange,131056,0,4,0,Exchange,0.00255498127081
+CLIFF,exchange,131056,1,4,0,Exchange,0.00256819743663
+CLIFF,exchange,131056,2,4,0,Exchange,0.00256483388754
+CLIFF,exchange,131056,0,4,1,Exchange,0.00266406491088
+CLIFF,exchange,131056,1,4,1,Exchange,0.00276413893638
+CLIFF,exchange,131056,2,4,1,Exchange,0.00252191753437
+CLIFF,exchange,131072,0,1,0,Exchange,0.00121936644427
+CLIFF,exchange,131072,1,1,0,Exchange,0.00121777054543
+CLIFF,exchange,131072,2,1,0,Exchange,0.00121726336268
+CLIFF,exchange,131072,0,1,1,Exchange,0.00121270174471
+CLIFF,exchange,131072,1,1,1,Exchange,0.00128411703433
+CLIFF,exchange,131072,2,1,1,Exchange,0.00148496225787
+CLIFF,exchange,131072,0,4,0,Exchange,0.00251452943
+CLIFF,exchange,131072,1,4,0,Exchange,0.00256096106023
+CLIFF,exchange,131072,2,4,0,Exchange,0.00264610808032
+CLIFF,exchange,131072,0,4,1,Exchange,0.002569713785
+CLIFF,exchange,131072,1,4,1,Exchange,0.0026070511279
+CLIFF,exchange,131072,2,4,1,Exchange,0.00256902398542
+CLIFF,exchange,139264,0,1,0,Exchange,0.00114730900774
+CLIFF,exchange,139264,1,1,0,Exchange,0.00116045726463
+CLIFF,exchange,139264,2,1,0,Exchange,0.00116522928389
+CLIFF,exchange,139264,0,1,1,Exchange,0.00125248885403
+CLIFF,exchange,139264,1,1,1,Exchange,0.00116359853807
+CLIFF,exchange,139264,2,1,1,Exchange,0.00148736856257
+CLIFF,exchange,139264,0,4,0,Exchange,0.00272337347269
+CLIFF,exchange,139264,1,4,0,Exchange,0.00273262197152
+CLIFF,exchange,139264,2,4,0,Exchange,0.00274568509
+CLIFF,exchange,139264,0,4,1,Exchange,0.00273995699051
+CLIFF,exchange,139264,1,4,1,Exchange,0.00272459924842
+CLIFF,exchange,139264,2,4,1,Exchange,0.00260278776598
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,1,rndv0,exchange
+CONTROL,1,sendonly,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131354] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131354] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131354] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131354] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105291] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165560] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:164903] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105291] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165560] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:164903] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105291] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165560] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:164903] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105291] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165560] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:164903] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,13,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,14,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,15,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,11,compute03.local
+CLIFF,exchange,61440,0,1,0,Exchange,8.82518943399e-05
+PLACEMENT,4,compute02.local
+CLIFF,exchange,61440,1,1,0,Exchange,9.37141788503e-05
+PLACEMENT,5,compute02.local
+PLACEMENT,6,compute02.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,2,1,0,Exchange,9.06170656284e-05
+CLIFF,exchange,61440,0,1,1,Exchange,8.60209111124e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.5322962453e-05
+CLIFF,exchange,61440,2,1,1,Exchange,8.97804275155e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.000651271315292
+CLIFF,exchange,61440,1,4,0,Exchange,0.000111557155227
+CLIFF,exchange,61440,2,4,0,Exchange,0.000537324541559
+CLIFF,exchange,61440,0,4,1,Exchange,0.000140489156668
+CLIFF,exchange,61440,1,4,1,Exchange,0.000136487729227
+CLIFF,exchange,61440,2,4,1,Exchange,0.000638723761464
+CLIFF,exchange,65408,0,1,0,Exchange,0.000119871537512
+CLIFF,exchange,65408,1,1,0,Exchange,8.60917692383e-05
+CLIFF,exchange,65408,2,1,0,Exchange,8.66210709016e-05
+CLIFF,exchange,65408,0,1,1,Exchange,9.79216614117e-05
+CLIFF,exchange,65408,1,1,1,Exchange,8.64376003544e-05
+CLIFF,exchange,65408,2,1,1,Exchange,9.05612638841e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000110158929601
+CLIFF,exchange,65408,1,4,0,Exchange,0.000109667967384
+CLIFF,exchange,65408,2,4,0,Exchange,0.000657623478522
+CLIFF,exchange,65408,0,4,1,Exchange,0.000142975555112
+CLIFF,exchange,65408,1,4,1,Exchange,0.00012579242078
+CLIFF,exchange,65408,2,4,1,Exchange,0.000105694402009
+CLIFF,exchange,65472,0,1,0,Exchange,0.000105932898199
+CLIFF,exchange,65472,1,1,0,Exchange,9.57203252862e-05
+CLIFF,exchange,65472,2,1,0,Exchange,0.000108167451496
+CLIFF,exchange,65472,0,1,1,Exchange,0.000102632911876
+CLIFF,exchange,65472,1,1,1,Exchange,0.000105428276584
+CLIFF,exchange,65472,2,1,1,Exchange,0.00010307940344
+CLIFF,exchange,65472,0,4,0,Exchange,0.000156728861233
+CLIFF,exchange,65472,1,4,0,Exchange,0.000129783991724
+CLIFF,exchange,65472,2,4,0,Exchange,0.000128481692324
+CLIFF,exchange,65472,0,4,1,Exchange,0.000129963969812
+CLIFF,exchange,65472,1,4,1,Exchange,0.000126571084062
+CLIFF,exchange,65472,2,4,1,Exchange,0.00013428949751
+CLIFF,exchange,65504,0,1,0,Exchange,0.000666192422311
+CLIFF,exchange,65504,1,1,0,Exchange,0.000670307859158
+CLIFF,exchange,65504,2,1,0,Exchange,0.000662916883205
+CLIFF,exchange,65504,0,1,1,Exchange,0.000818784503887
+CLIFF,exchange,65504,1,1,1,Exchange,0.000885644151519
+CLIFF,exchange,65504,2,1,1,Exchange,0.00102941094277
+CLIFF,exchange,65504,0,4,0,Exchange,0.00133592084361
+CLIFF,exchange,65504,1,4,0,Exchange,0.00131790068311
+CLIFF,exchange,65504,2,4,0,Exchange,0.00127859134227
+CLIFF,exchange,65504,0,4,1,Exchange,0.00201451025593
+CLIFF,exchange,65504,1,4,1,Exchange,0.00209730203884
+CLIFF,exchange,65504,2,4,1,Exchange,0.0020212829113
+CLIFF,exchange,65520,0,1,0,Exchange,0.000645523658022
+CLIFF,exchange,65520,1,1,0,Exchange,0.000664751899118
+CLIFF,exchange,65520,2,1,0,Exchange,0.00066628974552
+CLIFF,exchange,65520,0,1,1,Exchange,0.000889422837645
+CLIFF,exchange,65520,1,1,1,Exchange,0.000854501190285
+CLIFF,exchange,65520,2,1,1,Exchange,0.000997823275005
+CLIFF,exchange,65520,0,4,0,Exchange,0.00129596749321
+CLIFF,exchange,65520,1,4,0,Exchange,0.00134285764458
+CLIFF,exchange,65520,2,4,0,Exchange,0.00128029364472
+CLIFF,exchange,65520,0,4,1,Exchange,0.00196220570554
+CLIFF,exchange,65520,1,4,1,Exchange,0.00202563366232
+CLIFF,exchange,65520,2,4,1,Exchange,0.0019896843005
+CLIFF,exchange,65536,0,1,0,Exchange,0.000649178090195
+CLIFF,exchange,65536,1,1,0,Exchange,0.000659746505941
+CLIFF,exchange,65536,2,1,0,Exchange,0.000648633266489
+CLIFF,exchange,65536,0,1,1,Exchange,0.000737876010438
+CLIFF,exchange,65536,1,1,1,Exchange,0.000770197327559
+CLIFF,exchange,65536,2,1,1,Exchange,0.000942210744446
+CLIFF,exchange,65536,0,4,0,Exchange,0.00130092523371
+CLIFF,exchange,65536,1,4,0,Exchange,0.0012997960827
+CLIFF,exchange,65536,2,4,0,Exchange,0.0012805100996
+CLIFF,exchange,65536,0,4,1,Exchange,0.00204936453762
+CLIFF,exchange,65536,1,4,1,Exchange,0.00207266917763
+CLIFF,exchange,65536,2,4,1,Exchange,0.00194863680129
+CLIFF,exchange,65552,0,1,0,Exchange,0.000654078554362
+CLIFF,exchange,65552,1,1,0,Exchange,0.000653981075933
+CLIFF,exchange,65552,2,1,0,Exchange,0.00064617410923
+CLIFF,exchange,65552,0,1,1,Exchange,0.000743752190222
+CLIFF,exchange,65552,1,1,1,Exchange,0.00073242909275
+CLIFF,exchange,65552,2,1,1,Exchange,0.000900697273513
+CLIFF,exchange,65552,0,4,0,Exchange,0.00131572806276
+CLIFF,exchange,65552,1,4,0,Exchange,0.00130987400189
+CLIFF,exchange,65552,2,4,0,Exchange,0.00128997986515
+CLIFF,exchange,65552,0,4,1,Exchange,0.00193492462859
+CLIFF,exchange,65552,1,4,1,Exchange,0.00220021846083
+CLIFF,exchange,65552,2,4,1,Exchange,0.00191156116004
+CLIFF,exchange,69632,0,1,0,Exchange,0.000746213365346
+CLIFF,exchange,69632,1,1,0,Exchange,0.000738288120677
+CLIFF,exchange,69632,2,1,0,Exchange,0.000726923113689
+CLIFF,exchange,69632,0,1,1,Exchange,0.000868627103046
+CLIFF,exchange,69632,1,1,1,Exchange,0.000903453755503
+CLIFF,exchange,69632,2,1,1,Exchange,0.00110122227731
+CLIFF,exchange,69632,0,4,0,Exchange,0.00146539874064
+CLIFF,exchange,69632,1,4,0,Exchange,0.00148419430479
+CLIFF,exchange,69632,2,4,0,Exchange,0.00145824540717
+CLIFF,exchange,69632,0,4,1,Exchange,0.00221143647407
+CLIFF,exchange,69632,1,4,1,Exchange,0.00228579823549
+CLIFF,exchange,69632,2,4,1,Exchange,0.00208082647684
+CLIFF,exchange,122880,0,1,0,Exchange,0.00128380768001
+CLIFF,exchange,122880,1,1,0,Exchange,0.00128552721192
+CLIFF,exchange,122880,2,1,0,Exchange,0.00124714104459
+CLIFF,exchange,122880,0,1,1,Exchange,0.00142804595331
+CLIFF,exchange,122880,1,1,1,Exchange,0.00140156030344
+CLIFF,exchange,122880,2,1,1,Exchange,0.00191509358895
+CLIFF,exchange,122880,0,4,0,Exchange,0.00329947052523
+CLIFF,exchange,122880,1,4,0,Exchange,0.0032530357906
+CLIFF,exchange,122880,2,4,0,Exchange,0.00328780392495
+CLIFF,exchange,122880,0,4,1,Exchange,0.00400003426087
+CLIFF,exchange,122880,1,4,1,Exchange,0.00407567752215
+CLIFF,exchange,122880,2,4,1,Exchange,0.00380104981984
+CLIFF,exchange,130944,0,1,0,Exchange,0.00138037263726
+CLIFF,exchange,130944,1,1,0,Exchange,0.00134991893234
+CLIFF,exchange,130944,2,1,0,Exchange,0.00144888359743
+CLIFF,exchange,130944,0,1,1,Exchange,0.0015301531336
+CLIFF,exchange,130944,1,1,1,Exchange,0.00158715527505
+CLIFF,exchange,130944,2,1,1,Exchange,0.00207249579641
+CLIFF,exchange,130944,0,4,0,Exchange,0.00358222137826
+CLIFF,exchange,130944,1,4,0,Exchange,0.00367453624494
+CLIFF,exchange,130944,2,4,0,Exchange,0.00362220305639
+CLIFF,exchange,130944,0,4,1,Exchange,0.00435696806138
+CLIFF,exchange,130944,1,4,1,Exchange,0.00454694187889
+CLIFF,exchange,130944,2,4,1,Exchange,0.00415390442746
+CLIFF,exchange,131008,0,1,0,Exchange,0.00138296489604
+CLIFF,exchange,131008,1,1,0,Exchange,0.00134971458465
+CLIFF,exchange,131008,2,1,0,Exchange,0.00143958209082
+CLIFF,exchange,131008,0,1,1,Exchange,0.00153531250544
+CLIFF,exchange,131008,1,1,1,Exchange,0.00154597964138
+CLIFF,exchange,131008,2,1,1,Exchange,0.00210233281056
+CLIFF,exchange,131008,0,4,0,Exchange,0.00368291465566
+CLIFF,exchange,131008,1,4,0,Exchange,0.00368031160906
+CLIFF,exchange,131008,2,4,0,Exchange,0.00364130487045
+CLIFF,exchange,131008,0,4,1,Exchange,0.00431285627807
+CLIFF,exchange,131008,1,4,1,Exchange,0.00445961176107
+CLIFF,exchange,131008,2,4,1,Exchange,0.00422968474838
+CLIFF,exchange,131040,0,1,0,Exchange,0.000925633280228
+CLIFF,exchange,131040,1,1,0,Exchange,0.000955824662621
+CLIFF,exchange,131040,2,1,0,Exchange,0.000950333895162
+CLIFF,exchange,131040,0,1,1,Exchange,0.00115251385917
+CLIFF,exchange,131040,1,1,1,Exchange,0.00120504184936
+CLIFF,exchange,131040,2,1,1,Exchange,0.0014881696552
+CLIFF,exchange,131040,0,4,0,Exchange,0.00232636905275
+CLIFF,exchange,131040,1,4,0,Exchange,0.00238322823619
+CLIFF,exchange,131040,2,4,0,Exchange,0.00236282753758
+CLIFF,exchange,131040,0,4,1,Exchange,0.00307213041621
+CLIFF,exchange,131040,1,4,1,Exchange,0.0030985865742
+CLIFF,exchange,131040,2,4,1,Exchange,0.00292700024632
+CLIFF,exchange,131056,0,1,0,Exchange,0.00098332685108
+CLIFF,exchange,131056,1,1,0,Exchange,0.00095921002018
+CLIFF,exchange,131056,2,1,0,Exchange,0.000953600586702
+CLIFF,exchange,131056,0,1,1,Exchange,0.00114306497077
+CLIFF,exchange,131056,1,1,1,Exchange,0.00120220310055
+CLIFF,exchange,131056,2,1,1,Exchange,0.00151257775724
+CLIFF,exchange,131056,0,4,0,Exchange,0.00235801834303
+CLIFF,exchange,131056,1,4,0,Exchange,0.00233702431433
+CLIFF,exchange,131056,2,4,0,Exchange,0.00237468443811
+CLIFF,exchange,131056,0,4,1,Exchange,0.00301181625885
+CLIFF,exchange,131056,1,4,1,Exchange,0.00317938175673
+CLIFF,exchange,131056,2,4,1,Exchange,0.00296296613912
+CLIFF,exchange,131072,0,1,0,Exchange,0.000958969583735
+CLIFF,exchange,131072,1,1,0,Exchange,0.000969252316281
+CLIFF,exchange,131072,2,1,0,Exchange,0.000987652533998
+CLIFF,exchange,131072,0,1,1,Exchange,0.00116474398722
+CLIFF,exchange,131072,1,1,1,Exchange,0.00122903574569
+CLIFF,exchange,131072,2,1,1,Exchange,0.00153128049957
+CLIFF,exchange,131072,0,4,0,Exchange,0.00231454816336
+CLIFF,exchange,131072,1,4,0,Exchange,0.00232776293221
+CLIFF,exchange,131072,2,4,0,Exchange,0.00232265416222
+CLIFF,exchange,131072,0,4,1,Exchange,0.00299880405267
+CLIFF,exchange,131072,1,4,1,Exchange,0.00304480083287
+CLIFF,exchange,131072,2,4,1,Exchange,0.00295653209711
+CLIFF,exchange,139264,0,1,0,Exchange,0.000942438608035
+CLIFF,exchange,139264,1,1,0,Exchange,0.00100590467143
+CLIFF,exchange,139264,2,1,0,Exchange,0.000982280277337
+CLIFF,exchange,139264,0,1,1,Exchange,0.00117228583743
+CLIFF,exchange,139264,1,1,1,Exchange,0.00122625078075
+CLIFF,exchange,139264,2,1,1,Exchange,0.00158544854882
+CLIFF,exchange,139264,0,4,0,Exchange,0.00247315666638
+CLIFF,exchange,139264,1,4,0,Exchange,0.00248584073658
+CLIFF,exchange,139264,2,4,0,Exchange,0.00247613651057
+CLIFF,exchange,139264,0,4,1,Exchange,0.00313334881018
+CLIFF,exchange,139264,1,4,1,Exchange,0.00324908131734
+CLIFF,exchange,139264,2,4,1,Exchange,0.0030230624446
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,1,sendonly,exchange
+CONTROL,1,noput,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131375] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131375] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131375] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131375] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105346] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:164964] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105346] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:164964] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105346] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:164964] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105346] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:164964] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165613] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165613] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165613] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165613] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,4,compute02.local
+PLACEMENT,13,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,5,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,6,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,11,compute03.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,0,1,0,Exchange,0.00011479225941
+CLIFF,exchange,61440,1,1,0,Exchange,9.37281486889e-05
+CLIFF,exchange,61440,2,1,0,Exchange,8.07719770819e-05
+CLIFF,exchange,61440,0,1,1,Exchange,8.11229304721e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.03740695119e-05
+CLIFF,exchange,61440,2,1,1,Exchange,8.1495847553e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.000102171907201
+CLIFF,exchange,61440,1,4,0,Exchange,0.000128807965666
+CLIFF,exchange,61440,2,4,0,Exchange,0.000100075655306
+CLIFF,exchange,61440,0,4,1,Exchange,9.62916916857e-05
+CLIFF,exchange,61440,1,4,1,Exchange,9.64602610717e-05
+CLIFF,exchange,61440,2,4,1,Exchange,0.000113217548157
+CLIFF,exchange,65408,0,1,0,Exchange,7.83988119413e-05
+CLIFF,exchange,65408,1,1,0,Exchange,9.70092757295e-05
+CLIFF,exchange,65408,2,1,0,Exchange,8.20961625626e-05
+CLIFF,exchange,65408,0,1,1,Exchange,7.92366142074e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.91251659393e-05
+CLIFF,exchange,65408,2,1,1,Exchange,8.28549576302e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000117913354188
+CLIFF,exchange,65408,1,4,0,Exchange,0.000105242710561
+CLIFF,exchange,65408,2,4,0,Exchange,0.0001223126892
+CLIFF,exchange,65408,0,4,1,Exchange,0.000112700508907
+CLIFF,exchange,65408,1,4,1,Exchange,0.000116352845604
+CLIFF,exchange,65408,2,4,1,Exchange,0.000106362160295
+CLIFF,exchange,65472,0,1,0,Exchange,8.86530615389e-05
+CLIFF,exchange,65472,1,1,0,Exchange,9.76951171954e-05
+CLIFF,exchange,65472,2,1,0,Exchange,0.000100186249862
+CLIFF,exchange,65472,0,1,1,Exchange,0.000101286374653
+CLIFF,exchange,65472,1,1,1,Exchange,8.8767381385e-05
+CLIFF,exchange,65472,2,1,1,Exchange,9.4283449774e-05
+CLIFF,exchange,65472,0,4,0,Exchange,0.000123146300515
+CLIFF,exchange,65472,1,4,0,Exchange,0.000120816364263
+CLIFF,exchange,65472,2,4,0,Exchange,0.000117415795103
+CLIFF,exchange,65472,0,4,1,Exchange,0.0001235678792
+CLIFF,exchange,65472,1,4,1,Exchange,0.000121963055183
+CLIFF,exchange,65472,2,4,1,Exchange,0.00012180628255
+CLIFF,exchange,65504,0,1,0,Exchange,0.00078557843032
+CLIFF,exchange,65504,1,1,0,Exchange,0.000788239141305
+CLIFF,exchange,65504,2,1,0,Exchange,0.00077943635794
+CLIFF,exchange,65504,0,1,1,Exchange,0.000871897287046
+CLIFF,exchange,65504,1,1,1,Exchange,0.000867716812839
+CLIFF,exchange,65504,2,1,1,Exchange,0.00104131712578
+CLIFF,exchange,65504,0,4,0,Exchange,0.00137530236195
+CLIFF,exchange,65504,1,4,0,Exchange,0.00139690795913
+CLIFF,exchange,65504,2,4,0,Exchange,0.00136054027826
+CLIFF,exchange,65504,0,4,1,Exchange,0.00210319762118
+CLIFF,exchange,65504,1,4,1,Exchange,0.00209933596974
+CLIFF,exchange,65504,2,4,1,Exchange,0.0019674016318
+CLIFF,exchange,65520,0,1,0,Exchange,0.00078433775343
+CLIFF,exchange,65520,1,1,0,Exchange,0.000772963743657
+CLIFF,exchange,65520,2,1,0,Exchange,0.000775584252551
+CLIFF,exchange,65520,0,1,1,Exchange,0.000884570569421
+CLIFF,exchange,65520,1,1,1,Exchange,0.000903718561555
+CLIFF,exchange,65520,2,1,1,Exchange,0.00103781449919
+CLIFF,exchange,65520,0,4,0,Exchange,0.00135712705863
+CLIFF,exchange,65520,1,4,0,Exchange,0.00139024395806
+CLIFF,exchange,65520,2,4,0,Exchange,0.00138180050999
+CLIFF,exchange,65520,0,4,1,Exchange,0.00216354623747
+CLIFF,exchange,65520,1,4,1,Exchange,0.0021770693517
+CLIFF,exchange,65520,2,4,1,Exchange,0.0021400062833
+CLIFF,exchange,65536,0,1,0,Exchange,0.000771228922531
+CLIFF,exchange,65536,1,1,0,Exchange,0.000775955229377
+CLIFF,exchange,65536,2,1,0,Exchange,0.000779106126477
+CLIFF,exchange,65536,0,1,1,Exchange,0.000866183002169
+CLIFF,exchange,65536,1,1,1,Exchange,0.000974580723171
+CLIFF,exchange,65536,2,1,1,Exchange,0.00109770537044
+CLIFF,exchange,65536,0,4,0,Exchange,0.0013246202531
+CLIFF,exchange,65536,1,4,0,Exchange,0.00137902866118
+CLIFF,exchange,65536,2,4,0,Exchange,0.00135848050316
+CLIFF,exchange,65536,0,4,1,Exchange,0.0021408633329
+CLIFF,exchange,65536,1,4,1,Exchange,0.00230353139341
+CLIFF,exchange,65536,2,4,1,Exchange,0.00209167087451
+CLIFF,exchange,65552,0,1,0,Exchange,0.00078859180212
+CLIFF,exchange,65552,1,1,0,Exchange,0.000779260958855
+CLIFF,exchange,65552,2,1,0,Exchange,0.000779022385056
+CLIFF,exchange,65552,0,1,1,Exchange,0.000866814826926
+CLIFF,exchange,65552,1,1,1,Exchange,0.000909813446924
+CLIFF,exchange,65552,2,1,1,Exchange,0.00107093326127
+CLIFF,exchange,65552,0,4,0,Exchange,0.00138635576392
+CLIFF,exchange,65552,1,4,0,Exchange,0.00144864432514
+CLIFF,exchange,65552,2,4,0,Exchange,0.00139724649489
+CLIFF,exchange,65552,0,4,1,Exchange,0.00206066450725
+CLIFF,exchange,65552,1,4,1,Exchange,0.00213445979171
+CLIFF,exchange,65552,2,4,1,Exchange,0.00209046341479
+CLIFF,exchange,69632,0,1,0,Exchange,0.000786260236055
+CLIFF,exchange,69632,1,1,0,Exchange,0.000776038893188
+CLIFF,exchange,69632,2,1,0,Exchange,0.000775728995601
+CLIFF,exchange,69632,0,1,1,Exchange,0.00102763390169
+CLIFF,exchange,69632,1,1,1,Exchange,0.00100672058761
+CLIFF,exchange,69632,2,1,1,Exchange,0.00121721547718
+CLIFF,exchange,69632,0,4,0,Exchange,0.00155986930865
+CLIFF,exchange,69632,1,4,0,Exchange,0.00149260127606
+CLIFF,exchange,69632,2,4,0,Exchange,0.00142728343296
+CLIFF,exchange,69632,0,4,1,Exchange,0.00233398897884
+CLIFF,exchange,69632,1,4,1,Exchange,0.00232054494942
+CLIFF,exchange,69632,2,4,1,Exchange,0.00211683901337
+CLIFF,exchange,122880,0,1,0,Exchange,0.00132570407974
+CLIFF,exchange,122880,1,1,0,Exchange,0.00127730487535
+CLIFF,exchange,122880,2,1,0,Exchange,0.00130022604329
+CLIFF,exchange,122880,0,1,1,Exchange,0.00140496653815
+CLIFF,exchange,122880,1,1,1,Exchange,0.00149859076676
+CLIFF,exchange,122880,2,1,1,Exchange,0.00193168820503
+CLIFF,exchange,122880,0,4,0,Exchange,0.00329711978945
+CLIFF,exchange,122880,1,4,0,Exchange,0.0032236672317
+CLIFF,exchange,122880,2,4,0,Exchange,0.00318696148073
+CLIFF,exchange,122880,0,4,1,Exchange,0.00397671099442
+CLIFF,exchange,122880,1,4,1,Exchange,0.003984056646
+CLIFF,exchange,122880,2,4,1,Exchange,0.00380419249025
+CLIFF,exchange,130944,0,1,0,Exchange,0.00130226851131
+CLIFF,exchange,130944,1,1,0,Exchange,0.00124171368467
+CLIFF,exchange,130944,2,1,0,Exchange,0.0013336102323
+CLIFF,exchange,130944,0,1,1,Exchange,0.00154583800274
+CLIFF,exchange,130944,1,1,1,Exchange,0.00157713424414
+CLIFF,exchange,130944,2,1,1,Exchange,0.00209191488102
+CLIFF,exchange,130944,0,4,0,Exchange,0.00352188983622
+CLIFF,exchange,130944,1,4,0,Exchange,0.00358285824768
+CLIFF,exchange,130944,2,4,0,Exchange,0.00353889144026
+CLIFF,exchange,130944,0,4,1,Exchange,0.00415916197623
+CLIFF,exchange,130944,1,4,1,Exchange,0.00428880797699
+CLIFF,exchange,130944,2,4,1,Exchange,0.00414983346127
+CLIFF,exchange,131008,0,1,0,Exchange,0.00129128992558
+CLIFF,exchange,131008,1,1,0,Exchange,0.00130351345676
+CLIFF,exchange,131008,2,1,0,Exchange,0.00143677329955
+CLIFF,exchange,131008,0,1,1,Exchange,0.00156362277145
+CLIFF,exchange,131008,1,1,1,Exchange,0.00158765671464
+CLIFF,exchange,131008,2,1,1,Exchange,0.00205670972355
+CLIFF,exchange,131008,0,4,0,Exchange,0.00356410544676
+CLIFF,exchange,131008,1,4,0,Exchange,0.00355565361679
+CLIFF,exchange,131008,2,4,0,Exchange,0.00351576910665
+CLIFF,exchange,131008,0,4,1,Exchange,0.00428598475022
+CLIFF,exchange,131008,1,4,1,Exchange,0.00430288445204
+CLIFF,exchange,131008,2,4,1,Exchange,0.00411170977168
+CLIFF,exchange,131040,0,1,0,Exchange,0.0010011109213
+CLIFF,exchange,131040,1,1,0,Exchange,0.000935379570971
+CLIFF,exchange,131040,2,1,0,Exchange,0.000941808025042
+CLIFF,exchange,131040,0,1,1,Exchange,0.00109682884067
+CLIFF,exchange,131040,1,1,1,Exchange,0.00119259899172
+CLIFF,exchange,131040,2,1,1,Exchange,0.00148631578001
+CLIFF,exchange,131040,0,4,0,Exchange,0.00229934509844
+CLIFF,exchange,131040,1,4,0,Exchange,0.00232922200424
+CLIFF,exchange,131040,2,4,0,Exchange,0.00229918591989
+CLIFF,exchange,131040,0,4,1,Exchange,0.00303474596391
+CLIFF,exchange,131040,1,4,1,Exchange,0.00300338010614
+CLIFF,exchange,131040,2,4,1,Exchange,0.00293778480651
+CLIFF,exchange,131056,0,1,0,Exchange,0.0009317980924
+CLIFF,exchange,131056,1,1,0,Exchange,0.000908626398693
+CLIFF,exchange,131056,2,1,0,Exchange,0.000931126453603
+CLIFF,exchange,131056,0,1,1,Exchange,0.0011600725508
+CLIFF,exchange,131056,1,1,1,Exchange,0.00119562190957
+CLIFF,exchange,131056,2,1,1,Exchange,0.00144308013842
+CLIFF,exchange,131056,0,4,0,Exchange,0.00229807275658
+CLIFF,exchange,131056,1,4,0,Exchange,0.00233011685001
+CLIFF,exchange,131056,2,4,0,Exchange,0.0023078940964
+CLIFF,exchange,131056,0,4,1,Exchange,0.00299380657574
+CLIFF,exchange,131056,1,4,1,Exchange,0.00294096566116
+CLIFF,exchange,131056,2,4,1,Exchange,0.00286357430741
+CLIFF,exchange,131072,0,1,0,Exchange,0.000931699372207
+CLIFF,exchange,131072,1,1,0,Exchange,0.000926774150381
+CLIFF,exchange,131072,2,1,0,Exchange,0.000933092708389
+CLIFF,exchange,131072,0,1,1,Exchange,0.00114201474935
+CLIFF,exchange,131072,1,1,1,Exchange,0.00115879198226
+CLIFF,exchange,131072,2,1,1,Exchange,0.00145910843275
+CLIFF,exchange,131072,0,4,0,Exchange,0.00236960997184
+CLIFF,exchange,131072,1,4,0,Exchange,0.00232465324613
+CLIFF,exchange,131072,2,4,0,Exchange,0.00234048084045
+CLIFF,exchange,131072,0,4,1,Exchange,0.00293862967131
+CLIFF,exchange,131072,1,4,1,Exchange,0.0029859651501
+CLIFF,exchange,131072,2,4,1,Exchange,0.00286774143266
+CLIFF,exchange,139264,0,1,0,Exchange,0.000984254603585
+CLIFF,exchange,139264,1,1,0,Exchange,0.000985857564956
+CLIFF,exchange,139264,2,1,0,Exchange,0.000966096762568
+CLIFF,exchange,139264,0,1,1,Exchange,0.00112754122044
+CLIFF,exchange,139264,1,1,1,Exchange,0.00119256701631
+CLIFF,exchange,139264,2,1,1,Exchange,0.0015930638959
+CLIFF,exchange,139264,0,4,0,Exchange,0.00248541225058
+CLIFF,exchange,139264,1,4,0,Exchange,0.00253179941016
+CLIFF,exchange,139264,2,4,0,Exchange,0.00247434906972
+CLIFF,exchange,139264,0,4,1,Exchange,0.00308185598503
+CLIFF,exchange,139264,1,4,1,Exchange,0.0031492903363
+CLIFF,exchange,139264,2,4,1,Exchange,0.00311980776799
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,1,noput,exchange
+CONTROL,2,noput,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131396] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131396] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131396] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131396] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105402] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105402] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105402] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105402] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165666] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165666] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165666] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165666] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:165017] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:165017] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:165017] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:165017] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,4,compute02.local
+PLACEMENT,13,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,5,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,11,compute03.local
+PLACEMENT,6,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,0,1,0,Exchange,8.12388801326e-05
+CLIFF,exchange,61440,1,1,0,Exchange,8.34104139358e-05
+CLIFF,exchange,61440,2,1,0,Exchange,8.21040788045e-05
+CLIFF,exchange,61440,0,1,1,Exchange,8.02184610317e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.07837738345e-05
+CLIFF,exchange,61440,2,1,1,Exchange,8.59666615725e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.00011294024686
+CLIFF,exchange,61440,1,4,0,Exchange,0.000109324697405
+CLIFF,exchange,61440,2,4,0,Exchange,0.000107831321657
+CLIFF,exchange,61440,0,4,1,Exchange,0.000118787089984
+CLIFF,exchange,61440,1,4,1,Exchange,0.000120500801131
+CLIFF,exchange,61440,2,4,1,Exchange,0.000108844445397
+CLIFF,exchange,65408,0,1,0,Exchange,8.57398069153e-05
+CLIFF,exchange,65408,1,1,0,Exchange,9.59255266935e-05
+CLIFF,exchange,65408,2,1,0,Exchange,8.38732812554e-05
+CLIFF,exchange,65408,0,1,1,Exchange,0.000127242334808
+CLIFF,exchange,65408,1,1,1,Exchange,0.000124056823552
+CLIFF,exchange,65408,2,1,1,Exchange,8.29929485917e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000107396937286
+CLIFF,exchange,65408,1,4,0,Exchange,9.87551175058e-05
+CLIFF,exchange,65408,2,4,0,Exchange,9.47897012035e-05
+CLIFF,exchange,65408,0,4,1,Exchange,0.000126692544048
+CLIFF,exchange,65408,1,4,1,Exchange,9.58336361994e-05
+CLIFF,exchange,65408,2,4,1,Exchange,0.000113433382163
+CLIFF,exchange,65472,0,1,0,Exchange,0.00011638388969
+CLIFF,exchange,65472,1,1,0,Exchange,0.00010516641972
+CLIFF,exchange,65472,2,1,0,Exchange,9.47347531716e-05
+CLIFF,exchange,65472,0,1,1,Exchange,9.51513648033e-05
+CLIFF,exchange,65472,1,1,1,Exchange,9.77939926088e-05
+CLIFF,exchange,65472,2,1,1,Exchange,9.95419298609e-05
+CLIFF,exchange,65472,0,4,0,Exchange,0.000128076489394
+CLIFF,exchange,65472,1,4,0,Exchange,0.000127284321934
+CLIFF,exchange,65472,2,4,0,Exchange,0.000121186254546
+CLIFF,exchange,65472,0,4,1,Exchange,0.000118275328229
+CLIFF,exchange,65472,1,4,1,Exchange,0.000130717254554
+CLIFF,exchange,65472,2,4,1,Exchange,0.000120020005852
+CLIFF,exchange,65504,0,1,0,Exchange,0.000724020491665
+CLIFF,exchange,65504,1,1,0,Exchange,0.000700689541797
+CLIFF,exchange,65504,2,1,0,Exchange,0.000691212092837
+CLIFF,exchange,65504,0,1,1,Exchange,0.000773389901345
+CLIFF,exchange,65504,1,1,1,Exchange,0.000807391634832
+CLIFF,exchange,65504,2,1,1,Exchange,0.000971206308653
+CLIFF,exchange,65504,0,4,0,Exchange,0.00138709569971
+CLIFF,exchange,65504,1,4,0,Exchange,0.00144871890855
+CLIFF,exchange,65504,2,4,0,Exchange,0.00139100158898
+CLIFF,exchange,65504,0,4,1,Exchange,0.00214034194748
+CLIFF,exchange,65504,1,4,1,Exchange,0.00214091478847
+CLIFF,exchange,65504,2,4,1,Exchange,0.00207722194803
+CLIFF,exchange,65520,0,1,0,Exchange,0.000709198337669
+CLIFF,exchange,65520,1,1,0,Exchange,0.000708505511284
+CLIFF,exchange,65520,2,1,0,Exchange,0.000712863790492
+CLIFF,exchange,65520,0,1,1,Exchange,0.00080900421987
+CLIFF,exchange,65520,1,1,1,Exchange,0.000815614049012
+CLIFF,exchange,65520,2,1,1,Exchange,0.000979421427473
+CLIFF,exchange,65520,0,4,0,Exchange,0.00134103450303
+CLIFF,exchange,65520,1,4,0,Exchange,0.00138744432479
+CLIFF,exchange,65520,2,4,0,Exchange,0.00131438059422
+CLIFF,exchange,65520,0,4,1,Exchange,0.00217487181847
+CLIFF,exchange,65520,1,4,1,Exchange,0.00212143408135
+CLIFF,exchange,65520,2,4,1,Exchange,0.00206401812223
+CLIFF,exchange,65536,0,1,0,Exchange,0.000712698170294
+CLIFF,exchange,65536,1,1,0,Exchange,0.000714384640257
+CLIFF,exchange,65536,2,1,0,Exchange,0.000699291859443
+CLIFF,exchange,65536,0,1,1,Exchange,0.000773070923363
+CLIFF,exchange,65536,1,1,1,Exchange,0.000818771698202
+CLIFF,exchange,65536,2,1,1,Exchange,0.000947237092381
+CLIFF,exchange,65536,0,4,0,Exchange,0.00134533690289
+CLIFF,exchange,65536,1,4,0,Exchange,0.00136904550406
+CLIFF,exchange,65536,2,4,0,Exchange,0.00134810913975
+CLIFF,exchange,65536,0,4,1,Exchange,0.00200932977411
+CLIFF,exchange,65536,1,4,1,Exchange,0.00216206357193
+CLIFF,exchange,65536,2,4,1,Exchange,0.00204993916365
+CLIFF,exchange,65552,0,1,0,Exchange,0.000708586381127
+CLIFF,exchange,65552,1,1,0,Exchange,0.000670123069237
+CLIFF,exchange,65552,2,1,0,Exchange,0.000707543998336
+CLIFF,exchange,65552,0,1,1,Exchange,0.000827114563435
+CLIFF,exchange,65552,1,1,1,Exchange,0.000881733372808
+CLIFF,exchange,65552,2,1,1,Exchange,0.000950783723965
+CLIFF,exchange,65552,0,4,0,Exchange,0.0013755618905
+CLIFF,exchange,65552,1,4,0,Exchange,0.00138653519874
+CLIFF,exchange,65552,2,4,0,Exchange,0.00139210132572
+CLIFF,exchange,65552,0,4,1,Exchange,0.00215772547138
+CLIFF,exchange,65552,1,4,1,Exchange,0.00222368096001
+CLIFF,exchange,65552,2,4,1,Exchange,0.0020360534545
+CLIFF,exchange,69632,0,1,0,Exchange,0.000774592161179
+CLIFF,exchange,69632,1,1,0,Exchange,0.000773046010484
+CLIFF,exchange,69632,2,1,0,Exchange,0.000789704422156
+CLIFF,exchange,69632,0,1,1,Exchange,0.000982388698806
+CLIFF,exchange,69632,1,1,1,Exchange,0.000997989050423
+CLIFF,exchange,69632,2,1,1,Exchange,0.00116402935237
+CLIFF,exchange,69632,0,4,0,Exchange,0.00143341883086
+CLIFF,exchange,69632,1,4,0,Exchange,0.00149497327705
+CLIFF,exchange,69632,2,4,0,Exchange,0.00144664772476
+CLIFF,exchange,69632,0,4,1,Exchange,0.00215035878743
+CLIFF,exchange,69632,1,4,1,Exchange,0.00230530587335
+CLIFF,exchange,69632,2,4,1,Exchange,0.00212702325856
+CLIFF,exchange,122880,0,1,0,Exchange,0.00142536715915
+CLIFF,exchange,122880,1,1,0,Exchange,0.00124129986701
+CLIFF,exchange,122880,2,1,0,Exchange,0.00120902542646
+CLIFF,exchange,122880,0,1,1,Exchange,0.00149787124246
+CLIFF,exchange,122880,1,1,1,Exchange,0.0014407094568
+CLIFF,exchange,122880,2,1,1,Exchange,0.00191922703137
+CLIFF,exchange,122880,0,4,0,Exchange,0.00331528166619
+CLIFF,exchange,122880,1,4,0,Exchange,0.00331892794929
+CLIFF,exchange,122880,2,4,0,Exchange,0.0032604225756
+CLIFF,exchange,122880,0,4,1,Exchange,0.00395775206077
+CLIFF,exchange,122880,1,4,1,Exchange,0.00391403151055
+CLIFF,exchange,122880,2,4,1,Exchange,0.00384493110081
+CLIFF,exchange,130944,0,1,0,Exchange,0.00125119485892
+CLIFF,exchange,130944,1,1,0,Exchange,0.00123839996134
+CLIFF,exchange,130944,2,1,0,Exchange,0.00145910967452
+CLIFF,exchange,130944,0,1,1,Exchange,0.00154874217696
+CLIFF,exchange,130944,1,1,1,Exchange,0.00156652772178
+CLIFF,exchange,130944,2,1,1,Exchange,0.00204648760458
+CLIFF,exchange,130944,0,4,0,Exchange,0.00363814248703
+CLIFF,exchange,130944,1,4,0,Exchange,0.00369730087308
+CLIFF,exchange,130944,2,4,0,Exchange,0.00365771073848
+CLIFF,exchange,130944,0,4,1,Exchange,0.00426691242804
+CLIFF,exchange,130944,1,4,1,Exchange,0.00437466637231
+CLIFF,exchange,130944,2,4,1,Exchange,0.0042243367061
+CLIFF,exchange,131008,0,1,0,Exchange,0.00129846002286
+CLIFF,exchange,131008,1,1,0,Exchange,0.00131295644678
+CLIFF,exchange,131008,2,1,0,Exchange,0.00129302645413
+CLIFF,exchange,131008,0,1,1,Exchange,0.00150993598315
+CLIFF,exchange,131008,1,1,1,Exchange,0.00155030773021
+CLIFF,exchange,131008,2,1,1,Exchange,0.00200682226568
+CLIFF,exchange,131008,0,4,0,Exchange,0.00357473432086
+CLIFF,exchange,131008,1,4,0,Exchange,0.00369125705523
+CLIFF,exchange,131008,2,4,0,Exchange,0.00363714123766
+CLIFF,exchange,131008,0,4,1,Exchange,0.00431649115247
+CLIFF,exchange,131008,1,4,1,Exchange,0.00454064000708
+CLIFF,exchange,131008,2,4,1,Exchange,0.00427068164572
+CLIFF,exchange,131040,0,1,0,Exchange,0.000985170636947
+CLIFF,exchange,131040,1,1,0,Exchange,0.00101409146252
+CLIFF,exchange,131040,2,1,0,Exchange,0.000967871941005
+CLIFF,exchange,131040,0,1,1,Exchange,0.00113770055274
+CLIFF,exchange,131040,1,1,1,Exchange,0.00114954519086
+CLIFF,exchange,131040,2,1,1,Exchange,0.00150850174638
+CLIFF,exchange,131040,0,4,0,Exchange,0.00238013127819
+CLIFF,exchange,131040,1,4,0,Exchange,0.00235357903875
+CLIFF,exchange,131040,2,4,0,Exchange,0.00236456810186
+CLIFF,exchange,131040,0,4,1,Exchange,0.00302828980299
+CLIFF,exchange,131040,1,4,1,Exchange,0.00300924673987
+CLIFF,exchange,131040,2,4,1,Exchange,0.00296686310321
+CLIFF,exchange,131056,0,1,0,Exchange,0.000943161081523
+CLIFF,exchange,131056,1,1,0,Exchange,0.000945227996757
+CLIFF,exchange,131056,2,1,0,Exchange,0.000940281044071
+CLIFF,exchange,131056,0,1,1,Exchange,0.00114853796549
+CLIFF,exchange,131056,1,1,1,Exchange,0.001218255066
+CLIFF,exchange,131056,2,1,1,Exchange,0.00146118924022
+CLIFF,exchange,131056,0,4,0,Exchange,0.00236080144532
+CLIFF,exchange,131056,1,4,0,Exchange,0.00241455598734
+CLIFF,exchange,131056,2,4,0,Exchange,0.00237223606867
+CLIFF,exchange,131056,0,4,1,Exchange,0.0029857151676
+CLIFF,exchange,131056,1,4,1,Exchange,0.00312420888804
+CLIFF,exchange,131056,2,4,1,Exchange,0.00300165824592
+CLIFF,exchange,131072,0,1,0,Exchange,0.000912585839008
+CLIFF,exchange,131072,1,1,0,Exchange,0.000915267815193
+CLIFF,exchange,131072,2,1,0,Exchange,0.000937322232251
+CLIFF,exchange,131072,0,1,1,Exchange,0.00115321056607
+CLIFF,exchange,131072,1,1,1,Exchange,0.00113956304267
+CLIFF,exchange,131072,2,1,1,Exchange,0.00152978192394
+CLIFF,exchange,131072,0,4,0,Exchange,0.00238605518825
+CLIFF,exchange,131072,1,4,0,Exchange,0.00242740668667
+CLIFF,exchange,131072,2,4,0,Exchange,0.00235501366357
+CLIFF,exchange,131072,0,4,1,Exchange,0.00304620712996
+CLIFF,exchange,131072,1,4,1,Exchange,0.00300710462034
+CLIFF,exchange,131072,2,4,1,Exchange,0.00294083675059
+CLIFF,exchange,139264,0,1,0,Exchange,0.000942484087621
+CLIFF,exchange,139264,1,1,0,Exchange,0.000987649041538
+CLIFF,exchange,139264,2,1,0,Exchange,0.00102609046735
+CLIFF,exchange,139264,0,1,1,Exchange,0.00121364113875
+CLIFF,exchange,139264,1,1,1,Exchange,0.00125882394301
+CLIFF,exchange,139264,2,1,1,Exchange,0.00153676203142
+CLIFF,exchange,139264,0,4,0,Exchange,0.00263742326448
+CLIFF,exchange,139264,1,4,0,Exchange,0.00252295091438
+CLIFF,exchange,139264,2,4,0,Exchange,0.00265920270855
+CLIFF,exchange,139264,0,4,1,Exchange,0.00319439646167
+CLIFF,exchange,139264,1,4,1,Exchange,0.00335057056509
+CLIFF,exchange,139264,2,4,1,Exchange,0.0031060250476
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,2,noput,exchange
+CONTROL,2,sendonly,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131417] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131417] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131417] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131417] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105457] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165719] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105457] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165719] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105457] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165719] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105457] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165719] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:165071] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:165071] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:165071] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:165071] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,13,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,14,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,15,compute06.local
+PLACEMENT,11,compute03.local
+CLIFF,exchange,61440,0,1,0,Exchange,9.03385225683e-05
+CLIFF,exchange,61440,1,1,0,Exchange,9.03309943775e-05
+PLACEMENT,4,compute02.local
+PLACEMENT,5,compute02.local
+PLACEMENT,6,compute02.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,2,1,0,Exchange,8.93790274858e-05
+CLIFF,exchange,61440,0,1,1,Exchange,8.91225257268e-05
+CLIFF,exchange,61440,1,1,1,Exchange,8.94916399072e-05
+CLIFF,exchange,61440,2,1,1,Exchange,9.0165141349e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.000654737232253
+CLIFF,exchange,61440,1,4,0,Exchange,0.000103390698011
+CLIFF,exchange,61440,2,4,0,Exchange,0.000107029996191
+CLIFF,exchange,61440,0,4,1,Exchange,0.000109198813637
+CLIFF,exchange,61440,1,4,1,Exchange,0.000113550806418
+CLIFF,exchange,61440,2,4,1,Exchange,9.9726797392e-05
+CLIFF,exchange,65408,0,1,0,Exchange,8.80604299406e-05
+CLIFF,exchange,65408,1,1,0,Exchange,9.08377114683e-05
+CLIFF,exchange,65408,2,1,0,Exchange,8.68080339084e-05
+CLIFF,exchange,65408,0,1,1,Exchange,9.03855543584e-05
+CLIFF,exchange,65408,1,1,1,Exchange,8.80043177555e-05
+CLIFF,exchange,65408,2,1,1,Exchange,9.4151434799e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000103052317475
+CLIFF,exchange,65408,1,4,0,Exchange,0.000104860014593
+CLIFF,exchange,65408,2,4,0,Exchange,0.000107821387549
+CLIFF,exchange,65408,0,4,1,Exchange,0.0001032781632
+CLIFF,exchange,65408,1,4,1,Exchange,0.000112136049817
+CLIFF,exchange,65408,2,4,1,Exchange,0.000104611739516
+CLIFF,exchange,65472,0,1,0,Exchange,0.000103251542896
+CLIFF,exchange,65472,1,1,0,Exchange,0.000103516038507
+CLIFF,exchange,65472,2,1,0,Exchange,0.000103819494446
+CLIFF,exchange,65472,0,1,1,Exchange,0.000119612319395
+CLIFF,exchange,65472,1,1,1,Exchange,0.000105244650816
+CLIFF,exchange,65472,2,1,1,Exchange,0.000108212698251
+CLIFF,exchange,65472,0,4,0,Exchange,0.000123966407652
+CLIFF,exchange,65472,1,4,0,Exchange,0.000125450004513
+CLIFF,exchange,65472,2,4,0,Exchange,0.000131281015153
+CLIFF,exchange,65472,0,4,1,Exchange,0.000123614522939
+CLIFF,exchange,65472,1,4,1,Exchange,0.000123314016188
+CLIFF,exchange,65472,2,4,1,Exchange,0.000126795299972
+CLIFF,exchange,65504,0,1,0,Exchange,0.000818155628319
+CLIFF,exchange,65504,1,1,0,Exchange,0.000788523427521
+CLIFF,exchange,65504,2,1,0,Exchange,0.000791069197779
+CLIFF,exchange,65504,0,1,1,Exchange,0.000818041153252
+CLIFF,exchange,65504,1,1,1,Exchange,0.000852994853631
+CLIFF,exchange,65504,2,1,1,Exchange,0.00104161545945
+CLIFF,exchange,65504,0,4,0,Exchange,0.00139870153119
+CLIFF,exchange,65504,1,4,0,Exchange,0.00140104737754
+CLIFF,exchange,65504,2,4,0,Exchange,0.00136958442939
+CLIFF,exchange,65504,0,4,1,Exchange,0.00215489106874
+CLIFF,exchange,65504,1,4,1,Exchange,0.00218551411914
+CLIFF,exchange,65504,2,4,1,Exchange,0.0019559202871
+CLIFF,exchange,65520,0,1,0,Exchange,0.000790974823758
+CLIFF,exchange,65520,1,1,0,Exchange,0.000789168368404
+CLIFF,exchange,65520,2,1,0,Exchange,0.000788994909575
+CLIFF,exchange,65520,0,1,1,Exchange,0.000858128148442
+CLIFF,exchange,65520,1,1,1,Exchange,0.000854011237
+CLIFF,exchange,65520,2,1,1,Exchange,0.00102890570027
+CLIFF,exchange,65520,0,4,0,Exchange,0.0014124228619
+CLIFF,exchange,65520,1,4,0,Exchange,0.00147453967171
+CLIFF,exchange,65520,2,4,0,Exchange,0.00151470831285
+CLIFF,exchange,65520,0,4,1,Exchange,0.00228392286226
+CLIFF,exchange,65520,1,4,1,Exchange,0.00230276507015
+CLIFF,exchange,65520,2,4,1,Exchange,0.00202720472589
+CLIFF,exchange,65536,0,1,0,Exchange,0.000788465840742
+CLIFF,exchange,65536,1,1,0,Exchange,0.000789586997901
+CLIFF,exchange,65536,2,1,0,Exchange,0.000790758989751
+CLIFF,exchange,65536,0,1,1,Exchange,0.000836340788131
+CLIFF,exchange,65536,1,1,1,Exchange,0.00083459704183
+CLIFF,exchange,65536,2,1,1,Exchange,0.00101395168652
+CLIFF,exchange,65536,0,4,0,Exchange,0.00149000141149
+CLIFF,exchange,65536,1,4,0,Exchange,0.00140424724668
+CLIFF,exchange,65536,2,4,0,Exchange,0.00159779889509
+CLIFF,exchange,65536,0,4,1,Exchange,0.00217024679296
+CLIFF,exchange,65536,1,4,1,Exchange,0.00221209057296
+CLIFF,exchange,65536,2,4,1,Exchange,0.00196116417646
+CLIFF,exchange,65552,0,1,0,Exchange,0.000780090689659
+CLIFF,exchange,65552,1,1,0,Exchange,0.000789167592302
+CLIFF,exchange,65552,2,1,0,Exchange,0.000788973644376
+CLIFF,exchange,65552,0,1,1,Exchange,0.000807708051677
+CLIFF,exchange,65552,1,1,1,Exchange,0.000855949396888
+CLIFF,exchange,65552,2,1,1,Exchange,0.00100723654032
+CLIFF,exchange,65552,0,4,0,Exchange,0.00148031519105
+CLIFF,exchange,65552,1,4,0,Exchange,0.00148199141646
+CLIFF,exchange,65552,2,4,0,Exchange,0.00148934482907
+CLIFF,exchange,65552,0,4,1,Exchange,0.00227326441867
+CLIFF,exchange,65552,1,4,1,Exchange,0.00213551094445
+CLIFF,exchange,65552,2,4,1,Exchange,0.00204652206351
+CLIFF,exchange,69632,0,1,0,Exchange,0.00081990674759
+CLIFF,exchange,69632,1,1,0,Exchange,0.000773118265594
+CLIFF,exchange,69632,2,1,0,Exchange,0.000784750794992
+CLIFF,exchange,69632,0,1,1,Exchange,0.00103174049097
+CLIFF,exchange,69632,1,1,1,Exchange,0.00104200552839
+CLIFF,exchange,69632,2,1,1,Exchange,0.00120914207461
+CLIFF,exchange,69632,0,4,0,Exchange,0.00157597490276
+CLIFF,exchange,69632,1,4,0,Exchange,0.00163262803108
+CLIFF,exchange,69632,2,4,0,Exchange,0.001595512731
+CLIFF,exchange,69632,0,4,1,Exchange,0.00233453038769
+CLIFF,exchange,69632,1,4,1,Exchange,0.00237223187772
+CLIFF,exchange,69632,2,4,1,Exchange,0.00219073177626
+CLIFF,exchange,122880,0,1,0,Exchange,0.00125459907576
+CLIFF,exchange,122880,1,1,0,Exchange,0.00126644123035
+CLIFF,exchange,122880,2,1,0,Exchange,0.00131451222114
+CLIFF,exchange,122880,0,1,1,Exchange,0.00144847226329
+CLIFF,exchange,122880,1,1,1,Exchange,0.00147306616418
+CLIFF,exchange,122880,2,1,1,Exchange,0.00181488273665
+CLIFF,exchange,122880,0,4,0,Exchange,0.00342267759455
+CLIFF,exchange,122880,1,4,0,Exchange,0.0034458922067
+CLIFF,exchange,122880,2,4,0,Exchange,0.0035256325112
+CLIFF,exchange,122880,0,4,1,Exchange,0.00420322308006
+CLIFF,exchange,122880,1,4,1,Exchange,0.00443184484417
+CLIFF,exchange,122880,2,4,1,Exchange,0.00389836045603
+CLIFF,exchange,130944,0,1,0,Exchange,0.00140056052866
+CLIFF,exchange,130944,1,1,0,Exchange,0.00149799021892
+CLIFF,exchange,130944,2,1,0,Exchange,0.00128483717951
+CLIFF,exchange,130944,0,1,1,Exchange,0.00156686330835
+CLIFF,exchange,130944,1,1,1,Exchange,0.00157235617129
+CLIFF,exchange,130944,2,1,1,Exchange,0.00208138930611
+CLIFF,exchange,130944,0,4,0,Exchange,0.00368486329292
+CLIFF,exchange,130944,1,4,0,Exchange,0.00381316485194
+CLIFF,exchange,130944,2,4,0,Exchange,0.00386806973256
+CLIFF,exchange,130944,0,4,1,Exchange,0.0044892403918
+CLIFF,exchange,130944,1,4,1,Exchange,0.00452137218478
+CLIFF,exchange,130944,2,4,1,Exchange,0.00417546842558
+CLIFF,exchange,131008,0,1,0,Exchange,0.00132248636025
+CLIFF,exchange,131008,1,1,0,Exchange,0.0013122347494
+CLIFF,exchange,131008,2,1,0,Exchange,0.00129179221888
+CLIFF,exchange,131008,0,1,1,Exchange,0.00157005518364
+CLIFF,exchange,131008,1,1,1,Exchange,0.00158862986912
+CLIFF,exchange,131008,2,1,1,Exchange,0.00210681689593
+CLIFF,exchange,131008,0,4,0,Exchange,0.00370279334796
+CLIFF,exchange,131008,1,4,0,Exchange,0.00378857521961
+CLIFF,exchange,131008,2,4,0,Exchange,0.00380913121626
+CLIFF,exchange,131008,0,4,1,Exchange,0.0045560048117
+CLIFF,exchange,131008,1,4,1,Exchange,0.00446569601384
+CLIFF,exchange,131008,2,4,1,Exchange,0.00427480018698
+CLIFF,exchange,131040,0,1,0,Exchange,0.000954350378985
+CLIFF,exchange,131040,1,1,0,Exchange,0.000934100166584
+CLIFF,exchange,131040,2,1,0,Exchange,0.000909301452339
+CLIFF,exchange,131040,0,1,1,Exchange,0.00111361624052
+CLIFF,exchange,131040,1,1,1,Exchange,0.0011898848849
+CLIFF,exchange,131040,2,1,1,Exchange,0.00147209836481
+CLIFF,exchange,131040,0,4,0,Exchange,0.00247451468992
+CLIFF,exchange,131040,1,4,0,Exchange,0.00239556453501
+CLIFF,exchange,131040,2,4,0,Exchange,0.00246929540299
+CLIFF,exchange,131040,0,4,1,Exchange,0.00304381580402
+CLIFF,exchange,131040,1,4,1,Exchange,0.00312385188105
+CLIFF,exchange,131040,2,4,1,Exchange,0.00296082138084
+CLIFF,exchange,131056,0,1,0,Exchange,0.00092475496543
+CLIFF,exchange,131056,1,1,0,Exchange,0.000930351515611
+CLIFF,exchange,131056,2,1,0,Exchange,0.000912756814311
+CLIFF,exchange,131056,0,1,1,Exchange,0.00111517449841
+CLIFF,exchange,131056,1,1,1,Exchange,0.00122277516251
+CLIFF,exchange,131056,2,1,1,Exchange,0.00153178356898
+CLIFF,exchange,131056,0,4,0,Exchange,0.00239656524112
+CLIFF,exchange,131056,1,4,0,Exchange,0.00241476988109
+CLIFF,exchange,131056,2,4,0,Exchange,0.00242487333405
+CLIFF,exchange,131056,0,4,1,Exchange,0.00317860332628
+CLIFF,exchange,131056,1,4,1,Exchange,0.0033096858145
+CLIFF,exchange,131056,2,4,1,Exchange,0.00296315054099
+CLIFF,exchange,131072,0,1,0,Exchange,0.000909917677442
+CLIFF,exchange,131072,1,1,0,Exchange,0.000902368299042
+CLIFF,exchange,131072,2,1,0,Exchange,0.00096262867252
+CLIFF,exchange,131072,0,1,1,Exchange,0.00121389050037
+CLIFF,exchange,131072,1,1,1,Exchange,0.00118108706859
+CLIFF,exchange,131072,2,1,1,Exchange,0.00153770740144
+CLIFF,exchange,131072,0,4,0,Exchange,0.0023983065815
+CLIFF,exchange,131072,1,4,0,Exchange,0.0025343085484
+CLIFF,exchange,131072,2,4,0,Exchange,0.00239743059501
+CLIFF,exchange,131072,0,4,1,Exchange,0.00301457157669
+CLIFF,exchange,131072,1,4,1,Exchange,0.00316794798709
+CLIFF,exchange,131072,2,4,1,Exchange,0.00295271840878
+CLIFF,exchange,139264,0,1,0,Exchange,0.000988137520229
+CLIFF,exchange,139264,1,1,0,Exchange,0.00100047715629
+CLIFF,exchange,139264,2,1,0,Exchange,0.000962758281579
+CLIFF,exchange,139264,0,1,1,Exchange,0.00123676323953
+CLIFF,exchange,139264,1,1,1,Exchange,0.0011835055581
+CLIFF,exchange,139264,2,1,1,Exchange,0.00155238108709
+CLIFF,exchange,139264,0,4,0,Exchange,0.00262735333915
+CLIFF,exchange,139264,1,4,0,Exchange,0.00262863002717
+CLIFF,exchange,139264,2,4,0,Exchange,0.00258078744325
+CLIFF,exchange,139264,0,4,1,Exchange,0.00335985468701
+CLIFF,exchange,139264,1,4,1,Exchange,0.00332264811732
+CLIFF,exchange,139264,2,4,1,Exchange,0.00313922475713
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,2,sendonly,exchange
+CONTROL,2,rndv0,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131438] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131438] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131438] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131438] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165773] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165773] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165773] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165773] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105537] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105537] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105537] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105537] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:165125] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:165125] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:165125] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:165125] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,13,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,4,compute02.local
+PLACEMENT,14,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,7,compute02.local
+PLACEMENT,15,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,5,compute02.local
+PLACEMENT,11,compute03.local
+PLACEMENT,6,compute02.local
+CLIFF,exchange,61440,0,1,0,Exchange,9.0659984077e-05
+CLIFF,exchange,61440,1,1,0,Exchange,9.41095252832e-05
+CLIFF,exchange,61440,2,1,0,Exchange,8.36645097782e-05
+CLIFF,exchange,61440,0,1,1,Exchange,0.000125129551937
+CLIFF,exchange,61440,1,1,1,Exchange,8.43338202685e-05
+CLIFF,exchange,61440,2,1,1,Exchange,8.39195369432e-05
+CLIFF,exchange,61440,0,4,0,Exchange,0.000116305658594
+CLIFF,exchange,61440,1,4,0,Exchange,0.000109575300788
+CLIFF,exchange,61440,2,4,0,Exchange,0.000117926703145
+CLIFF,exchange,61440,0,4,1,Exchange,0.000108719104901
+CLIFF,exchange,61440,1,4,1,Exchange,0.000104231061414
+CLIFF,exchange,61440,2,4,1,Exchange,0.000111032277346
+CLIFF,exchange,65408,0,1,0,Exchange,8.13362809519e-05
+CLIFF,exchange,65408,1,1,0,Exchange,7.87635799497e-05
+CLIFF,exchange,65408,2,1,0,Exchange,7.90222547948e-05
+CLIFF,exchange,65408,0,1,1,Exchange,7.90667254478e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.87635799497e-05
+CLIFF,exchange,65408,2,1,1,Exchange,8.32170868913e-05
+CLIFF,exchange,65408,0,4,0,Exchange,0.000120511744171
+CLIFF,exchange,65408,1,4,0,Exchange,0.000110170183082
+CLIFF,exchange,65408,2,4,0,Exchange,0.000117580794419
+CLIFF,exchange,65408,0,4,1,Exchange,0.000114451861009
+CLIFF,exchange,65408,1,4,1,Exchange,0.000105752842501
+CLIFF,exchange,65408,2,4,1,Exchange,0.000119719343881
+CLIFF,exchange,65472,0,1,0,Exchange,9.72470734268e-05
+CLIFF,exchange,65472,1,1,0,Exchange,9.79809556156e-05
+CLIFF,exchange,65472,2,1,0,Exchange,0.000101934497555
+CLIFF,exchange,65472,0,1,1,Exchange,9.68085757146e-05
+CLIFF,exchange,65472,1,1,1,Exchange,8.75603097181e-05
+CLIFF,exchange,65472,2,1,1,Exchange,9.33262053877e-05
+CLIFF,exchange,65472,0,4,0,Exchange,0.000131804107999
+CLIFF,exchange,65472,1,4,0,Exchange,0.000135848453889
+CLIFF,exchange,65472,2,4,0,Exchange,0.000132698332891
+CLIFF,exchange,65472,0,4,1,Exchange,0.00012916396372
+CLIFF,exchange,65472,1,4,1,Exchange,0.000129309793313
+CLIFF,exchange,65472,2,4,1,Exchange,0.000129072849328
+CLIFF,exchange,65504,0,1,0,Exchange,0.000190604866172
+CLIFF,exchange,65504,1,1,0,Exchange,0.000190815500294
+CLIFF,exchange,65504,2,1,0,Exchange,0.000181346200407
+CLIFF,exchange,65504,0,1,1,Exchange,0.000171545427293
+CLIFF,exchange,65504,1,1,1,Exchange,0.000493547568719
+CLIFF,exchange,65504,2,1,1,Exchange,0.000730588411291
+CLIFF,exchange,65504,0,4,0,Exchange,0.000258021134262
+CLIFF,exchange,65504,1,4,0,Exchange,0.000251293803255
+CLIFF,exchange,65504,2,4,0,Exchange,0.000240749136234
+CLIFF,exchange,65504,0,4,1,Exchange,0.00163122460557
+CLIFF,exchange,65504,1,4,1,Exchange,0.00172691248978
+CLIFF,exchange,65504,2,4,1,Exchange,0.00135722220875
+CLIFF,exchange,65520,0,1,0,Exchange,0.000191041656459
+CLIFF,exchange,65520,1,1,0,Exchange,0.000184335745871
+CLIFF,exchange,65520,2,1,0,Exchange,0.000187089744334
+CLIFF,exchange,65520,0,1,1,Exchange,0.000568655319512
+CLIFF,exchange,65520,1,1,1,Exchange,0.000737967823322
+CLIFF,exchange,65520,2,1,1,Exchange,0.000735798617825
+CLIFF,exchange,65520,0,4,0,Exchange,0.000258211822559
+CLIFF,exchange,65520,1,4,0,Exchange,0.000245951116085
+CLIFF,exchange,65520,2,4,0,Exchange,0.000247292453423
+CLIFF,exchange,65520,0,4,1,Exchange,0.00160542875528
+CLIFF,exchange,65520,1,4,1,Exchange,0.0013753081051
+CLIFF,exchange,65520,2,4,1,Exchange,0.00139667590459
+CLIFF,exchange,65536,0,1,0,Exchange,0.000196677477409
+CLIFF,exchange,65536,1,1,0,Exchange,0.00016878801398
+CLIFF,exchange,65536,2,1,0,Exchange,0.000182642679041
+CLIFF,exchange,65536,0,1,1,Exchange,0.000712919281796
+CLIFF,exchange,65536,1,1,1,Exchange,0.000736822917437
+CLIFF,exchange,65536,2,1,1,Exchange,0.00073387621281
+CLIFF,exchange,65536,0,4,0,Exchange,0.000242580582077
+CLIFF,exchange,65536,1,4,0,Exchange,0.000254163596158
+CLIFF,exchange,65536,2,4,0,Exchange,0.000253796655064
+CLIFF,exchange,65536,0,4,1,Exchange,0.00158834697989
+CLIFF,exchange,65536,1,4,1,Exchange,0.00158617451477
+CLIFF,exchange,65536,2,4,1,Exchange,0.00216306303628
+CLIFF,exchange,65552,0,1,0,Exchange,0.000725393959632
+CLIFF,exchange,65552,1,1,0,Exchange,0.000767699830855
+CLIFF,exchange,65552,2,1,0,Exchange,0.000767415001368
+CLIFF,exchange,65552,0,1,1,Exchange,0.000767902471125
+CLIFF,exchange,65552,1,1,1,Exchange,0.000767867546529
+CLIFF,exchange,65552,2,1,1,Exchange,0.00087215572906
+CLIFF,exchange,65552,0,4,0,Exchange,0.00133140167842
+CLIFF,exchange,65552,1,4,0,Exchange,0.00122133176774
+CLIFF,exchange,65552,2,4,0,Exchange,0.00133578075717
+CLIFF,exchange,65552,0,4,1,Exchange,0.00126563967206
+CLIFF,exchange,65552,1,4,1,Exchange,0.00132405734621
+CLIFF,exchange,65552,2,4,1,Exchange,0.001262119816
+CLIFF,exchange,69632,0,1,0,Exchange,0.000772671230758
+CLIFF,exchange,69632,1,1,0,Exchange,0.000792128732428
+CLIFF,exchange,69632,2,1,0,Exchange,0.000792316781978
+CLIFF,exchange,69632,0,1,1,Exchange,0.000792931610097
+CLIFF,exchange,69632,1,1,1,Exchange,0.000792279839516
+CLIFF,exchange,69632,2,1,1,Exchange,0.000898227716486
+CLIFF,exchange,69632,0,4,0,Exchange,0.00137564082009
+CLIFF,exchange,69632,1,4,0,Exchange,0.00142842950299
+CLIFF,exchange,69632,2,4,0,Exchange,0.00135608677131
+CLIFF,exchange,69632,0,4,1,Exchange,0.00132393619666
+CLIFF,exchange,69632,1,4,1,Exchange,0.0013145726795
+CLIFF,exchange,69632,2,4,1,Exchange,0.00134588459817
+CLIFF,exchange,122880,0,1,0,Exchange,0.00111623806879
+CLIFF,exchange,122880,1,1,0,Exchange,0.00112678180449
+CLIFF,exchange,122880,2,1,0,Exchange,0.00112685017909
+CLIFF,exchange,122880,0,1,1,Exchange,0.00112656131387
+CLIFF,exchange,122880,1,1,1,Exchange,0.00112692072677
+CLIFF,exchange,122880,2,1,1,Exchange,0.00134546573584
+CLIFF,exchange,122880,0,4,0,Exchange,0.00238530174829
+CLIFF,exchange,122880,1,4,0,Exchange,0.00247222891388
+CLIFF,exchange,122880,2,4,0,Exchange,0.00247323831233
+CLIFF,exchange,122880,0,4,1,Exchange,0.00246389086048
+CLIFF,exchange,122880,1,4,1,Exchange,0.00242423110952
+CLIFF,exchange,122880,2,4,1,Exchange,0.00226212797376
+CLIFF,exchange,130944,0,1,0,Exchange,0.00119595012317
+CLIFF,exchange,130944,1,1,0,Exchange,0.00119075171339
+CLIFF,exchange,130944,2,1,0,Exchange,0.00119417579845
+CLIFF,exchange,130944,0,1,1,Exchange,0.00119197453993
+CLIFF,exchange,130944,1,1,1,Exchange,0.00119379566362
+CLIFF,exchange,130944,2,1,1,Exchange,0.00146677112207
+CLIFF,exchange,130944,0,4,0,Exchange,0.00271275872365
+CLIFF,exchange,130944,1,4,0,Exchange,0.0026431272272
+CLIFF,exchange,130944,2,4,0,Exchange,0.00270339093792
+CLIFF,exchange,130944,0,4,1,Exchange,0.00267955497839
+CLIFF,exchange,130944,1,4,1,Exchange,0.00264956623626
+CLIFF,exchange,130944,2,4,1,Exchange,0.00247979986792
+CLIFF,exchange,131008,0,1,0,Exchange,0.00119807415952
+CLIFF,exchange,131008,1,1,0,Exchange,0.00119672211198
+CLIFF,exchange,131008,2,1,0,Exchange,0.00120098679326
+CLIFF,exchange,131008,0,1,1,Exchange,0.00118943940227
+CLIFF,exchange,131008,1,1,1,Exchange,0.00118774323103
+CLIFF,exchange,131008,2,1,1,Exchange,0.00151607580483
+CLIFF,exchange,131008,0,4,0,Exchange,0.00271926897888
+CLIFF,exchange,131008,1,4,0,Exchange,0.00269507430494
+CLIFF,exchange,131008,2,4,0,Exchange,0.00271175537879
+CLIFF,exchange,131008,0,4,1,Exchange,0.00264054350555
+CLIFF,exchange,131008,1,4,1,Exchange,0.00269904810314
+CLIFF,exchange,131008,2,4,1,Exchange,0.00242942005085
+CLIFF,exchange,131040,0,1,0,Exchange,0.00119624558526
+CLIFF,exchange,131040,1,1,0,Exchange,0.00119213402892
+CLIFF,exchange,131040,2,1,0,Exchange,0.00119191796208
+CLIFF,exchange,131040,0,1,1,Exchange,0.00119283430589
+CLIFF,exchange,131040,1,1,1,Exchange,0.00122054425689
+CLIFF,exchange,131040,2,1,1,Exchange,0.00160470046103
+CLIFF,exchange,131040,0,4,0,Exchange,0.00262152310461
+CLIFF,exchange,131040,1,4,0,Exchange,0.0025911089809
+CLIFF,exchange,131040,2,4,0,Exchange,0.00253618415445
+CLIFF,exchange,131040,0,4,1,Exchange,0.00264783180319
+CLIFF,exchange,131040,1,4,1,Exchange,0.00259984532992
+CLIFF,exchange,131040,2,4,1,Exchange,0.00249508776081
+CLIFF,exchange,131056,0,1,0,Exchange,0.00119512807578
+CLIFF,exchange,131056,1,1,0,Exchange,0.00119301513769
+CLIFF,exchange,131056,2,1,0,Exchange,0.00120916504723
+CLIFF,exchange,131056,0,1,1,Exchange,0.00118851762575
+CLIFF,exchange,131056,1,1,1,Exchange,0.00118993587481
+CLIFF,exchange,131056,2,1,1,Exchange,0.00148857835059
+CLIFF,exchange,131056,0,4,0,Exchange,0.00266062561423
+CLIFF,exchange,131056,1,4,0,Exchange,0.00264596077614
+CLIFF,exchange,131056,2,4,0,Exchange,0.0026918304308
+CLIFF,exchange,131056,0,4,1,Exchange,0.00258835148998
+CLIFF,exchange,131056,1,4,1,Exchange,0.00266359761978
+CLIFF,exchange,131056,2,4,1,Exchange,0.00247534162675
+CLIFF,exchange,131072,0,1,0,Exchange,0.00119678955525
+CLIFF,exchange,131072,1,1,0,Exchange,0.00119120573315
+CLIFF,exchange,131072,2,1,0,Exchange,0.00119622183653
+CLIFF,exchange,131072,0,1,1,Exchange,0.00119337633563
+CLIFF,exchange,131072,1,1,1,Exchange,0.00117820353868
+CLIFF,exchange,131072,2,1,1,Exchange,0.00150256503063
+CLIFF,exchange,131072,0,4,0,Exchange,0.00262527136753
+CLIFF,exchange,131072,1,4,0,Exchange,0.00263205139587
+CLIFF,exchange,131072,2,4,0,Exchange,0.0026198620908
+CLIFF,exchange,131072,0,4,1,Exchange,0.00269153395978
+CLIFF,exchange,131072,1,4,1,Exchange,0.00268697350596
+CLIFF,exchange,131072,2,4,1,Exchange,0.0025404409195
+CLIFF,exchange,139264,0,1,0,Exchange,0.00119883109195
+CLIFF,exchange,139264,1,1,0,Exchange,0.00118779569554
+CLIFF,exchange,139264,2,1,0,Exchange,0.00119773492528
+CLIFF,exchange,139264,0,1,1,Exchange,0.00119095101642
+CLIFF,exchange,139264,1,1,1,Exchange,0.00122900803884
+CLIFF,exchange,139264,2,1,1,Exchange,0.00159522836717
+CLIFF,exchange,139264,0,4,0,Exchange,0.00269151556616
+CLIFF,exchange,139264,1,4,0,Exchange,0.00281454149323
+CLIFF,exchange,139264,2,4,0,Exchange,0.00269996382607
+CLIFF,exchange,139264,0,4,1,Exchange,0.00280196910414
+CLIFF,exchange,139264,1,4,1,Exchange,0.00278285929623
+CLIFF,exchange,139264,2,4,1,Exchange,0.00262607665112
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,2,rndv0,exchange
+CONTROL,2,rd64,exchange
+--------------------------------------------------------------------------
+WARNING: a request was made to bind a process. While the system
+supports binding the process itself, at least one node does NOT
+support binding memory to the process location.
+
+  Node:  compute01
+
+Open MPI uses the "hwloc" library to perform process and memory
+binding. This error message means that hwloc has indicated that
+processor binding support is not available on this machine.
+
+On OS X, processor and memory binding is not available at all (i.e.,
+the OS does not expose this functionality).
+
+On Linux, lack of the functionality can mean that you are on a
+platform where processor and memory affinity is not supported in Linux
+itself, or that hwloc was built without NUMA and/or processor affinity
+support. When building hwloc (which, depending on your Open MPI
+installation, may be embedded in Open MPI itself), it is important to
+have the libnuma header and library files available. Different linux
+distributions package these files under different names; look for
+packages with the word "numa" in them. You may also need a developer
+version of the package (e.g., with "dev" or "devel" in the name) to
+obtain the relevant header files.
+
+If you are getting this message on a non-OS X, non-Linux platform,
+then hwloc does not support processor / memory affinity on this
+platform. If the OS/platform does actually support processor / memory
+affinity, then you should contact the hwloc maintainers:
+https://github.com/open-mpi/hwloc.
+
+This is a warning only; your job will continue, though performance may
+be degraded.
+--------------------------------------------------------------------------
+[compute01.local:131460] MCW rank 0 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute01.local:131460] MCW rank 1 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute01.local:131460] MCW rank 2 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute01.local:131460] MCW rank 3 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute06.local:105592] MCW rank 12 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute03.local:165826] MCW rank 8 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute02.local:165178] MCW rank 4 bound to socket 0[core 0[hwt 0]]: [B/././././././././.][./././././././././.]
+[compute06.local:105592] MCW rank 13 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute03.local:165826] MCW rank 9 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute02.local:165178] MCW rank 5 bound to socket 0[core 1[hwt 0]]: [./B/./././././././.][./././././././././.]
+[compute06.local:105592] MCW rank 14 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute03.local:165826] MCW rank 10 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute02.local:165178] MCW rank 6 bound to socket 0[core 2[hwt 0]]: [././B/././././././.][./././././././././.]
+[compute06.local:105592] MCW rank 15 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute03.local:165826] MCW rank 11 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+[compute02.local:165178] MCW rank 7 bound to socket 0[core 3[hwt 0]]: [./././B/./././././.][./././././././././.]
+PLACEMENT,0,compute01.local
+PLACEMENT,1,compute01.local
+PLACEMENT,2,compute01.local
+PLACEMENT,3,compute01.local
+PLACEMENT,12,compute06.local
+PLACEMENT,8,compute03.local
+PLACEMENT,13,compute06.local
+PLACEMENT,9,compute03.local
+PLACEMENT,14,compute06.local
+PLACEMENT,10,compute03.local
+PLACEMENT,15,compute06.local
+PLACEMENT,11,compute03.local
+CLIFF,exchange,61440,0,1,0,Exchange,8.12905685355e-05
+CLIFF,exchange,61440,1,1,0,Exchange,8.17383794735e-05
+PLACEMENT,4,compute02.local
+PLACEMENT,5,compute02.local
+PLACEMENT,6,compute02.local
+PLACEMENT,7,compute02.local
+CLIFF,exchange,61440,2,1,0,Exchange,8.01829931637e-05
+CLIFF,exchange,61440,0,1,1,Exchange,0.000125942751765
+CLIFF,exchange,61440,1,1,1,Exchange,8.24738914768e-05
+CLIFF,exchange,61440,2,1,1,Exchange,0.00011793578354
+CLIFF,exchange,61440,0,4,0,Exchange,0.000958283198997
+CLIFF,exchange,61440,1,4,0,Exchange,0.000110187955822
+CLIFF,exchange,61440,2,4,0,Exchange,9.79007066538e-05
+CLIFF,exchange,61440,0,4,1,Exchange,0.000102424295619
+CLIFF,exchange,61440,1,4,1,Exchange,9.6576831614e-05
+CLIFF,exchange,61440,2,4,1,Exchange,9.60575416684e-05
+CLIFF,exchange,65408,0,1,0,Exchange,7.78834801167e-05
+CLIFF,exchange,65408,1,1,0,Exchange,7.68371392041e-05
+CLIFF,exchange,65408,2,1,0,Exchange,7.68743144969e-05
+CLIFF,exchange,65408,0,1,1,Exchange,7.70972110331e-05
+CLIFF,exchange,65408,1,1,1,Exchange,7.68081905941e-05
+CLIFF,exchange,65408,2,1,1,Exchange,0.000117854292815
+CLIFF,exchange,65408,0,4,0,Exchange,0.000103973861163
+CLIFF,exchange,65408,1,4,0,Exchange,0.000102666361878
+CLIFF,exchange,65408,2,4,0,Exchange,0.000104370216529
+CLIFF,exchange,65408,0,4,1,Exchange,0.000134177816411
+CLIFF,exchange,65408,1,4,1,Exchange,0.00013654322053
+CLIFF,exchange,65408,2,4,1,Exchange,0.000127504579723
+CLIFF,exchange,65472,0,1,0,Exchange,9.30440146476e-05
+CLIFF,exchange,65472,1,1,0,Exchange,8.76442839702e-05
+CLIFF,exchange,65472,2,1,0,Exchange,8.74225515872e-05
+CLIFF,exchange,65472,0,1,1,Exchange,9.20717138797e-05
+CLIFF,exchange,65472,1,1,1,Exchange,9.04832656185e-05
+CLIFF,exchange,65472,2,1,1,Exchange,0.000102952510739
+CLIFF,exchange,65472,0,4,0,Exchange,0.000126289126153
+CLIFF,exchange,65472,1,4,0,Exchange,0.000116485559071
+CLIFF,exchange,65472,2,4,0,Exchange,0.000125535375749
+CLIFF,exchange,65472,0,4,1,Exchange,0.000125268319001
+CLIFF,exchange,65472,1,4,1,Exchange,0.000123915572961
+CLIFF,exchange,65472,2,4,1,Exchange,0.000123359340553
+CLIFF,exchange,65504,0,1,0,Exchange,0.000197525213783
+CLIFF,exchange,65504,1,1,0,Exchange,0.000202590599656
+CLIFF,exchange,65504,2,1,0,Exchange,0.00019215590631
+CLIFF,exchange,65504,0,1,1,Exchange,0.000690785702318
+CLIFF,exchange,65504,1,1,1,Exchange,0.000734458910301
+CLIFF,exchange,65504,2,1,1,Exchange,0.000836094142869
+CLIFF,exchange,65504,0,4,0,Exchange,0.000247362690667
+CLIFF,exchange,65504,1,4,0,Exchange,0.000244221029182
+CLIFF,exchange,65504,2,4,0,Exchange,0.000241743943964
+CLIFF,exchange,65504,0,4,1,Exchange,0.00150438095443
+CLIFF,exchange,65504,1,4,1,Exchange,0.00181277492084
+CLIFF,exchange,65504,2,4,1,Exchange,0.00177218105334
+CLIFF,exchange,65520,0,1,0,Exchange,0.000199015795564
+CLIFF,exchange,65520,1,1,0,Exchange,0.000196007390817
+CLIFF,exchange,65520,2,1,0,Exchange,0.000196774878229
+CLIFF,exchange,65520,0,1,1,Exchange,0.000734248819451
+CLIFF,exchange,65520,1,1,1,Exchange,0.000747756799683
+CLIFF,exchange,65520,2,1,1,Exchange,0.000741198348502
+CLIFF,exchange,65520,0,4,0,Exchange,0.000244834615539
+CLIFF,exchange,65520,1,4,0,Exchange,0.000252249573047
+CLIFF,exchange,65520,2,4,0,Exchange,0.000248940040668
+CLIFF,exchange,65520,0,4,1,Exchange,0.00260718772188
+CLIFF,exchange,65520,1,4,1,Exchange,0.00155524544728
+CLIFF,exchange,65520,2,4,1,Exchange,0.0016877312058
+CLIFF,exchange,65536,0,1,0,Exchange,0.000195803586394
+CLIFF,exchange,65536,1,1,0,Exchange,0.000196502000714
+CLIFF,exchange,65536,2,1,0,Exchange,0.000196009563903
+CLIFF,exchange,65536,0,1,1,Exchange,0.000734282735114
+CLIFF,exchange,65536,1,1,1,Exchange,0.000743216524522
+CLIFF,exchange,65536,2,1,1,Exchange,0.000738321027408
+CLIFF,exchange,65536,0,4,0,Exchange,0.000244856191178
+CLIFF,exchange,65536,1,4,0,Exchange,0.000235874749099
+CLIFF,exchange,65536,2,4,0,Exchange,0.000253256565581
+CLIFF,exchange,65536,0,4,1,Exchange,0.00188714537459
+CLIFF,exchange,65536,1,4,1,Exchange,0.00209059317907
+CLIFF,exchange,65536,2,4,1,Exchange,0.00209429107296
+CLIFF,exchange,65552,0,1,0,Exchange,0.000759964498381
+CLIFF,exchange,65552,1,1,0,Exchange,0.000767658775051
+CLIFF,exchange,65552,2,1,0,Exchange,0.000728842259074
+CLIFF,exchange,65552,0,1,1,Exchange,0.000760454684496
+CLIFF,exchange,65552,1,1,1,Exchange,0.000768084855129
+CLIFF,exchange,65552,2,1,1,Exchange,0.000812606653199
+CLIFF,exchange,65552,0,4,0,Exchange,0.00123833562247
+CLIFF,exchange,65552,1,4,0,Exchange,0.00131534226239
+CLIFF,exchange,65552,2,4,0,Exchange,0.00125607390267
+CLIFF,exchange,65552,0,4,1,Exchange,0.00126276654191
+CLIFF,exchange,65552,1,4,1,Exchange,0.00125760794617
+CLIFF,exchange,65552,2,4,1,Exchange,0.00127406790853
+CLIFF,exchange,69632,0,1,0,Exchange,0.000792245535801
+CLIFF,exchange,69632,1,1,0,Exchange,0.00079242613477
+CLIFF,exchange,69632,2,1,0,Exchange,0.000792356906459
+CLIFF,exchange,69632,0,1,1,Exchange,0.000781223488351
+CLIFF,exchange,69632,1,1,1,Exchange,0.000790984602645
+CLIFF,exchange,69632,2,1,1,Exchange,0.000926947919652
+CLIFF,exchange,69632,0,4,0,Exchange,0.00134266579213
+CLIFF,exchange,69632,1,4,0,Exchange,0.00136054446921
+CLIFF,exchange,69632,2,4,0,Exchange,0.00136944822346
+CLIFF,exchange,69632,0,4,1,Exchange,0.00138991357138
+CLIFF,exchange,69632,1,4,1,Exchange,0.00134101735118
+CLIFF,exchange,69632,2,4,1,Exchange,0.00128944784713
+CLIFF,exchange,122880,0,1,0,Exchange,0.00105858244933
+CLIFF,exchange,122880,1,1,0,Exchange,0.00112729364385
+CLIFF,exchange,122880,2,1,0,Exchange,0.00112731731497
+CLIFF,exchange,122880,0,1,1,Exchange,0.00112731157181
+CLIFF,exchange,122880,1,1,1,Exchange,0.00112793928323
+CLIFF,exchange,122880,2,1,1,Exchange,0.00132033593642
+CLIFF,exchange,122880,0,4,0,Exchange,0.00236706350309
+CLIFF,exchange,122880,1,4,0,Exchange,0.00224973618363
+CLIFF,exchange,122880,2,4,0,Exchange,0.00223891235267
+CLIFF,exchange,122880,0,4,1,Exchange,0.00222632708028
+CLIFF,exchange,122880,1,4,1,Exchange,0.00223286752589
+CLIFF,exchange,122880,2,4,1,Exchange,0.00233200021709
+CLIFF,exchange,130944,0,1,0,Exchange,0.00119702292917
+CLIFF,exchange,130944,1,1,0,Exchange,0.0011813150874
+CLIFF,exchange,130944,2,1,0,Exchange,0.00118992128409
+CLIFF,exchange,130944,0,1,1,Exchange,0.00120676363197
+CLIFF,exchange,130944,1,1,1,Exchange,0.00117765126439
+CLIFF,exchange,130944,2,1,1,Exchange,0.00150524607549
+CLIFF,exchange,130944,0,4,0,Exchange,0.00249258894473
+CLIFF,exchange,130944,1,4,0,Exchange,0.002479917525
+CLIFF,exchange,130944,2,4,0,Exchange,0.0025061283571
+CLIFF,exchange,130944,0,4,1,Exchange,0.00247050340598
+CLIFF,exchange,130944,1,4,1,Exchange,0.00249308689187
+CLIFF,exchange,130944,2,4,1,Exchange,0.00260316743515
+CLIFF,exchange,131008,0,1,0,Exchange,0.00119563339589
+CLIFF,exchange,131008,1,1,0,Exchange,0.00117682595737
+CLIFF,exchange,131008,2,1,0,Exchange,0.00120228490171
+CLIFF,exchange,131008,0,1,1,Exchange,0.00121048480893
+CLIFF,exchange,131008,1,1,1,Exchange,0.00120404859384
+CLIFF,exchange,131008,2,1,1,Exchange,0.00151296813662
+CLIFF,exchange,131008,0,4,0,Exchange,0.0025377223889
+CLIFF,exchange,131008,1,4,0,Exchange,0.00250083417632
+CLIFF,exchange,131008,2,4,0,Exchange,0.00250807870179
+CLIFF,exchange,131008,0,4,1,Exchange,0.00259266972231
+CLIFF,exchange,131008,1,4,1,Exchange,0.00257626346623
+CLIFF,exchange,131008,2,4,1,Exchange,0.00250572431833
+CLIFF,exchange,131040,0,1,0,Exchange,0.00119816884398
+CLIFF,exchange,131040,1,1,0,Exchange,0.001163421742
+CLIFF,exchange,131040,2,1,0,Exchange,0.00119882449508
+CLIFF,exchange,131040,0,1,1,Exchange,0.00122323989247
+CLIFF,exchange,131040,1,1,1,Exchange,0.00120159758565
+CLIFF,exchange,131040,2,1,1,Exchange,0.00150398917807
+CLIFF,exchange,131040,0,4,0,Exchange,0.0025142095983
+CLIFF,exchange,131040,1,4,0,Exchange,0.0024617833551
+CLIFF,exchange,131040,2,4,0,Exchange,0.00247937285652
+CLIFF,exchange,131040,0,4,1,Exchange,0.00264151759135
+CLIFF,exchange,131040,1,4,1,Exchange,0.00253426089572
+CLIFF,exchange,131040,2,4,1,Exchange,0.00252335712624
+CLIFF,exchange,131056,0,1,0,Exchange,0.0011906150418
+CLIFF,exchange,131056,1,1,0,Exchange,0.00119086354971
+CLIFF,exchange,131056,2,1,0,Exchange,0.00119973245698
+CLIFF,exchange,131056,0,1,1,Exchange,0.00119901479532
+CLIFF,exchange,131056,1,1,1,Exchange,0.00118608043219
+CLIFF,exchange,131056,2,1,1,Exchange,0.00150007894263
+CLIFF,exchange,131056,0,4,0,Exchange,0.00248292507604
+CLIFF,exchange,131056,1,4,0,Exchange,0.00252498934666
+CLIFF,exchange,131056,2,4,0,Exchange,0.00245741661638
+CLIFF,exchange,131056,0,4,1,Exchange,0.002512956659
+CLIFF,exchange,131056,1,4,1,Exchange,0.00256343799022
+CLIFF,exchange,131056,2,4,1,Exchange,0.00248924503103
+CLIFF,exchange,131072,0,1,0,Exchange,0.00118815650543
+CLIFF,exchange,131072,1,1,0,Exchange,0.00118913478218
+CLIFF,exchange,131072,2,1,0,Exchange,0.00120322103612
+CLIFF,exchange,131072,0,1,1,Exchange,0.00115893796707
+CLIFF,exchange,131072,1,1,1,Exchange,0.00117365736514
+CLIFF,exchange,131072,2,1,1,Exchange,0.00150360524034
+CLIFF,exchange,131072,0,4,0,Exchange,0.00245954631828
+CLIFF,exchange,131072,1,4,0,Exchange,0.0024991844936
+CLIFF,exchange,131072,2,4,0,Exchange,0.002551549968
+CLIFF,exchange,131072,0,4,1,Exchange,0.00248422302927
+CLIFF,exchange,131072,1,4,1,Exchange,0.00245837991436
+CLIFF,exchange,131072,2,4,1,Exchange,0.00252948064978
+CLIFF,exchange,139264,0,1,0,Exchange,0.00120878863769
+CLIFF,exchange,139264,1,1,0,Exchange,0.00120806857012
+CLIFF,exchange,139264,2,1,0,Exchange,0.00121489330195
+CLIFF,exchange,139264,0,1,1,Exchange,0.00121553769956
+CLIFF,exchange,139264,1,1,1,Exchange,0.001215422526
+CLIFF,exchange,139264,2,1,1,Exchange,0.00150813511573
+CLIFF,exchange,139264,0,4,0,Exchange,0.00257395619216
+CLIFF,exchange,139264,1,4,0,Exchange,0.00256752866941
+CLIFF,exchange,139264,2,4,0,Exchange,0.00258195671874
+CLIFF,exchange,139264,0,4,1,Exchange,0.00259635977757
+CLIFF,exchange,139264,1,4,1,Exchange,0.00270058059444
+CLIFF,exchange,139264,2,4,1,Exchange,0.00258303185304
+CLIFF_VERIFIED,exchange
+CONTROL_DONE,2,rd64,exchange
+CLIFFS_DONE
