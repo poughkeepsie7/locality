@@ -13,5 +13,3 @@
 - Check whether the repository includes the steps needed to reproduce both experiments and the tests claimed in the report. Add the missing instructions.
 
 - Keep the commands for the original reproduction and the uneven-rank extension separate.
-
-- In MPIX_Uneven_allgather_bruck, show the code for the initial local Allgather, inter-node exchange loops, local MPI_Allgatherv, and restore_rank_order so that each stage can be explained during the project demonstration.
